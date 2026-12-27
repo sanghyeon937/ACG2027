@@ -1,0 +1,88 @@
+01:18:10 start
+01:20:43 c4 pH 1 train 146s all 152s
+01:21:07 ot pH 1 train 163s all 177s
+01:22:01 c4 pL 1 train 49s all 55s
+01:22:27 ot zL 1 train 11s all 26s
+01:22:48 ot pL 1 train 6s all 21s
+01:23:22 c4 zH 1 train 306s all 312s
+01:25:28 c4 zL 1 train 280s all 286s
+01:25:38 c4 pH 2 train 131s all 136s
+01:27:39 c4 zH 2 train 286s all 291s
+01:28:22 ot pH 2 train 150s all 164s
+01:29:22 c4 zL 2 train 95s all 102s
+01:29:50 ot zL 2 train 13s all 28s
+01:30:03 c4 pL 2 train 94s all 101s
+01:30:14 ot pL 2 train 6s all 24s
+01:31:27 ot zH 2 train 340s all 358s
+01:32:34 c4 pH 3 train 135s all 140s
+01:33:37 ot zH 1 train 909s all 927s
+01:34:55 c4 zH 3 train 286s all 292s
+01:35:18 ot pH 3 train 147s all 164s
+01:35:19 c4 zL 3 train 95s all 102s
+01:35:42 ot pL 3 train 6s all 23s
+01:35:44 ot zL 3 train 11s all 26s
+01:35:49 c4 pL 3 train 50s all 55s
+01:38:05 c4 pH 4 train 134s all 140s
+01:40:36 c4 zH 4 train 288s all 294s
+01:40:52 ot pH 4 train 153s all 168s
+01:41:25 ot zH 4 train 321s all 336s
+01:41:46 c4 pL 4 train 49s all 53s
+01:41:52 ot zL 4 train 11s all 27s
+01:42:07 ot pL 4 train 6s all 22s
+01:42:20 c4 zL 4 train 98s all 103s
+01:44:28 c4 pH 5 train 135s all 141s
+01:46:26 ot zH 3 train 884s all 900s
+01:46:45 c4 zH 5 train 288s all 293s
+01:47:14 ot pH 5 train 153s all 165s
+01:47:40 c4 pL 5 train 49s all 55s
+01:47:44 ot zL 5 train 15s all 31s
+01:47:58 ot zH 5 train 323s all 338s
+01:48:07 ot pL 5 train 11s all 27s
+01:48:13 c4 zL 5 train 102s all 107s
+01:50:17 c4 pH 6 train 134s all 139s
+01:51:58 c4 zL 6 train 96s all 101s
+01:52:52 c4 pL 6 train 49s all 54s
+01:53:00 c4 zH 6 train 310s all 315s
+01:53:18 ot zL 6 train 11s all 26s
+01:53:26 ot pL 6 train 11s all 26s
+01:53:55 ot zH 6 train 329s all 348s
+01:53:59 ot pH 6 train 331s all 346s
+01:57:50 c4 pH 7 train 259s all 264s
+01:58:08 c4 zH 7 train 285s all 290s
+01:59:06 c4 pL 7 train 52s all 57s
+01:59:24 ot zH 7 train 314s all 329s
+01:59:29 ot pH 7 train 317s all 330s
+01:59:33 c4 zL 7 train 96s all 103s
+01:59:33 ot zL 7 train 11s all 27s
+01:59:49 ot pL 7 train 10s all 25s
+02:01:50 c4 pH 8 train 132s all 137s
+02:03:33 c4 zL 8 train 98s all 103s
+02:03:55 ot pH 8 train 232s all 246s
+02:04:23 ot zL 8 train 12s all 28s
+02:04:26 c4 pL 8 train 47s all 53s
+02:04:45 ot pL 8 train 6s all 22s
+02:04:50 c4 zH 8 train 313s all 320s
+02:05:13 ot zH 8 train 322s all 340s
+02:07:54 c4 pH 9 train 184s all 190s
+02:07:56 ot pH 9 train 149s all 163s
+02:08:47 c4 pL 9 train 46s all 51s
+02:09:14 ot zL 9 train 12s all 27s
+02:09:17 c4 zH 9 train 285s all 291s
+02:09:36 ot pL 9 train 6s all 22s
+02:09:51 c4 zL 9 train 112s all 117s
+02:15:37 ot zH 9 train 632s all 647s
+02:15:37 agents done
+02:28:48 chess lc0-703810 791s
+02:29:03 chess lc0-744204 806s
+02:29:06 chess lc0-591226 809s
+02:31:55 chess maia-1100 187s
+02:32:08 chess maia-1200 185s
+02:32:11 chess maia-1300 185s
+02:34:57 chess maia-1400 182s
+02:35:11 chess maia-1500 182s
+02:35:13 chess maia-1600 182s
+02:38:03 chess maia-1700 187s
+02:38:15 chess maia-1800 184s
+02:38:18 chess maia-1900 185s
+02:43:22 chess lc0-752187 1665s
+02:43:22 ALL DONE

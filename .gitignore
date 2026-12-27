@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.so
+*.tnet
+chess/*.pb.gz
+chess/lc_*.py
+chess/syzygy/
+stockfish/stockfish

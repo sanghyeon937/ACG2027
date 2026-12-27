@@ -1,0 +1,5 @@
+* -text
+*.net binary
+*.set binary
+*.pkl binary
+*.npz binary

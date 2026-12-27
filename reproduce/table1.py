@@ -1,0 +1,82 @@
+"""Table 1 of the paper: agents graded by their own search (Experiments 1 and 2, 56 networks).
+
+Compiles the search program and runs every network again. Needs gcc and numpy, no GPU.
+usage: python reproduce/table1.py [number of processes]
+"""
+import os, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+
+H = os.path.dirname(os.path.abspath(__file__)) + '/../'
+sys.path.insert(0, H + 'two_games/'); sys.path.insert(0, H + 'followup3/')
+import acg                          # rset: reads a position file
+import win_check                    # immed: which moves win at once in Connect Four
+
+NET, POS, TMP = H + 'two_games/networks/', H + 'two_games/positions/', tempfile.mkdtemp() + '/'
+ACT = dict(c4=7, ot=36); INP = dict(c4=84, ot=72)
+EXP = {1: ('', 128, 8), 2: ('w', 256, 6)}     # experiment: file mark, hidden units, agents per method
+NAME = {('c4', 1): 'Connect Four, Exp. 1', ('ot', 1): 'Othello, Exp. 1', ('c4', 2): 'Connect Four, Exp. 2', ('ot', 2): 'Othello, Exp. 2'}
+
+
+def build(g, h):
+    f = TMP + f'{g}{h}'
+    subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', f'-DGAME={1 if g == "c4" else 2}', f'-DHID={h}', '-o', f,
+                    H + 'test5/settings_and_measures/gxs.c', '-lm'], check=True)
+
+
+def ready(g, h, name):
+    """The 128-unit program reads the second layer transposed."""
+    f = NET + name + '.net'
+    if h == 256: return f
+    x = np.fromfile(f, '<f4'); p = INP[g] * h + h; x[p:p + h * h] = x[p:p + h * h].reshape(h, h).T.copy().ravel()
+    x.tofile(TMP + name + '.tnet'); return TMP + name + '.tnet'
+
+
+def search(g, h, net, sets, visits, check):
+    """The network's own search: its move, and the visits of every move for each number of visits."""
+    n = os.path.getsize(sets) // 72; f = tempfile.mktemp(dir=TMP); A = ACT[g]
+    subprocess.run([TMP + f'{g}{h}', 'dump', net, sets, f, str(n)] + [str(v) for v in visits], check=True,
+                   env=dict(os.environ, WINCHK='1' if check else '0'))
+    z = np.fromfile(f, '<f4').reshape(n, -1); os.remove(f)
+    return z[:, :A].argmax(1), [z[:, A * (1 + 2 * k):A * (2 + 2 * k)] for k in range(len(visits))]
+
+
+def credit(N, a):
+    """Same-move rule: 1 if the agent's move has the most visits, ties shared."""
+    top = N == N.max(1, keepdims=True); return top[np.arange(len(a)), a] / top.sum(1)
+
+
+def job(x):
+    g, e, m, i = x; w, h, _ = EXP[e]; net = ready(g, h, f'{g}{w}_{m}_{i}'); o = {}
+    S = acg.rset(POS + g + '_T.set', g); a, (N,) = search(g, h, net, POS + g + '_T.set', [100], False)
+    c = S['v'][np.arange(len(a)), a] == S['best']; s = credit(N, a)
+    o.update(true=c.mean(), score=s.mean(), shared=(s * ~c).mean(), missed=((1 - s) * c).mean())
+    f = POS + f'{g}{w}_O.set'; S = acg.rset(f, g); a, Ns = search(g, h, net, f, [100, 1000], g == 'c4')
+    o['true_own'] = (S['v'][np.arange(len(a)), a] == S['best']).mean()
+    for k, N in zip((100, 1000), Ns):
+        s = credit(N, a)
+        if g == 'c4':               # the program checks the positions below the graded one; the graded position is checked here
+            W = win_check.immed(f); s = np.where(W.any(1), credit(np.where(W, N + 1e-3, -1.), a), s)
+        o[f'own{k}'] = s.mean()
+    return x, o
+
+
+def pairs(t, s):                    # z and p: scores of the AlphaZero-style and the PPO agents
+    return sum((s['z'][i] - s['p'][j]) * (t['z'].mean() - t['p'].mean()) > 0 for i in range(len(s['z'])) for j in range(len(s['p'])))
+
+
+if __name__ == '__main__':
+    for g in ACT:
+        for h in (128, 256): build(g, h)
+    J = [(g, e, m, i) for e in EXP for g in ACT for m in 'zp' for i in range(1, EXP[e][2] + 1)]
+    with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else os.cpu_count()) as ex: R = dict(ex.map(job, J))
+    print('accuracy and score in %, gaps and biases in points; AZ is the AlphaZero-style method')
+    print(f'{"":22}{"accuracy":>14}{"own search":>14}{"pairs":>8}{"bias toward PPO":>24}{"own games: true, 100, 1,000 visits":>38}')
+    print(f'{"":22}{"PPO":>7}{"AZ":>7}{"PPO":>7}{"AZ":>7}{"right":>8}{"total":>8}{"shared":>8}{"missed":>8}{"":>8}{"(pairs right)":>30}')
+    for e in EXP:
+        for g in ACT:
+            n = EXP[e][2]; v = lambda k: {m: 100 * np.array([R[g, e, m, i][k] for i in range(1, n + 1)]) for m in 'zp'}
+            d = lambda k: v(k)['z'].mean() - v(k)['p'].mean(); t, s = v('true'), v('score'); to = v('true_own')
+            print(f'{NAME[g, e]:22}{t["p"].mean():7.1f}{t["z"].mean():7.1f}{s["p"].mean():7.1f}{s["z"].mean():7.1f}{pairs(t, s):5d}/{n * n}'
+                  f'{d("true") - d("score"):8.1f}{-d("shared"):8.1f}{d("missed"):8.1f}'
+                  f'{d("true_own"):12.1f}{d("own100"):7.1f} ({pairs(to, v("own100"))}/{n * n}){d("own1000"):7.1f} ({pairs(to, v("own1000"))}/{n * n})')

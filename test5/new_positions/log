@@ -1,0 +1,26 @@
+06:08:52 top maia-1300 2s exit 0
+06:08:52 top maia-1400 2s exit 0
+06:08:52 top maia-1100 2s exit 0
+06:08:52 top maia-1200 3s exit 0
+06:08:55 top maia-1500 2s exit 0
+06:08:55 top maia-1600 2s exit 0
+06:08:55 top maia-1700 2s exit 0
+06:08:55 top maia-1800 2s exit 0
+06:08:57 top maia-1900 3s exit 0
+06:09:04 top lc0-703810 9s exit 0
+06:09:04 top lc0-744204 9s exit 0
+06:09:04 top lc0-591226 9s exit 0
+06:09:19 top lc0-752187 22s exit 0
+06:11:44 own maia-1100 160s exit 0
+06:11:46 own maia-1300 162s exit 0
+06:11:47 own maia-1500 163s exit 0
+06:11:58 own maia-1900 159s exit 0
+06:25:15 sep maia-1100 811s exit 0
+06:25:16 sep maia-1300 810s exit 0
+06:25:21 sep maia-1500 814s exit 0
+06:25:40 sep maia-1900 822s exit 0
+06:39:25 flat maia-1100 850s exit 0
+06:39:29 flat maia-1300 853s exit 0
+06:39:30 flat maia-1500 849s exit 0
+06:39:36 flat maia-1900 836s exit 0
+06:39:36 DONE

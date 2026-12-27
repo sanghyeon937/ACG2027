@@ -1,0 +1,194 @@
+positions,part,n,grading,Leela minus Maia (points; value units x100 for mean loss),low,high,pairs right,pairs
+"first 2,000 (seed 2027)",all,2000,exact,1.467,0.85,2.1,36,36
+"first 2,000 (seed 2027)",all,2000,own search,8.629,7.53,9.75,32,36
+"first 2,000 (seed 2027)",all,2000,"nine Maia, same move, 100",-16.255,-17.55,-14.95,4,36
+"first 2,000 (seed 2027)",all,2000,"four Leela, same move, 100",4.094,3.05,5.15,23,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, same move, 100",-16.501,-17.85,-15.15,4,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, same move, 500",-12.819,-14.25,-11.46,4,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, same move, 1000",-11.326,-12.74,-9.95,4,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, no preference, 500",0.171,-0.59,0.92,20,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, no preference + tolerance, 500",1.46,0.76,2.17,32,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, separate search",2.329,1.48,3.18,28,36
+"first 2,000 (seed 2027)",all,2000,"four Maia, mean loss",0.82,0.38,1.26,33,36
+"first 2,000 (seed 2027)",all,2000,Stockfish best move,2.958,1.56,4.35,23,36
+"first 2,000 (seed 2027)",all,2000,Stockfish win probability,2.215,1.44,2.98,32,36
+"first 2,000 (seed 2027)",all,2000,Stockfish mean loss,0.684,0.4,0.97,33,36
+"first 2,000 (seed 2027)",drawn,600,exact,3.773,2.54,5.1,36,36
+"first 2,000 (seed 2027)",drawn,600,own search,-3.305,-5.45,-1.14,1,36
+"first 2,000 (seed 2027)",drawn,600,"nine Maia, same move, 100",-13.62,-16.23,-11.05,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Leela, same move, 100",4.697,2.9,6.57,36,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, same move, 100",-13.923,-16.55,-11.32,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, same move, 500",-11.49,-14.25,-8.81,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, same move, 1000",-10.46,-13.16,-7.85,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, same move, 3000",-7.673,-10.23,-5.21,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, same move, 10000",-5.218,-7.66,-2.95,0,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, no preference, 500",0.134,-1.86,2.17,20,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, no preference + tolerance, 500",3.932,2.31,5.61,36,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, separate search",3.509,1.96,5.1,36,36
+"first 2,000 (seed 2027)",drawn,600,"four Maia, mean loss",1.897,1.25,2.59,36,36
+"first 2,000 (seed 2027)",drawn,600,Stockfish best move,-0.583,-3.22,2.0,12,36
+"first 2,000 (seed 2027)",drawn,600,Stockfish win probability,3.773,2.54,5.1,36,36
+"first 2,000 (seed 2027)",drawn,600,Stockfish mean loss,1.446,0.96,1.97,36,36
+"first 2,000 (seed 2027)",won,1400,exact,0.478,-0.23,1.19,35,35
+"first 2,000 (seed 2027)",won,1400,own search,13.743,12.56,14.91,20,35
+"first 2,000 (seed 2027)",won,1400,"nine Maia, same move, 100",-17.384,-18.88,-15.88,15,35
+"first 2,000 (seed 2027)",won,1400,"four Leela, same move, 100",3.836,2.55,5.13,11,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, same move, 100",-17.606,-19.16,-16.06,15,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, same move, 500",-13.389,-14.97,-11.8,15,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, same move, 1000",-11.697,-13.24,-10.11,15,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, no preference, 500",0.188,-0.44,0.82,10,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, no preference + tolerance, 500",0.401,-0.29,1.11,26,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, separate search",1.824,0.8,2.84,11,35
+"first 2,000 (seed 2027)",won,1400,"four Maia, mean loss",0.359,-0.21,0.92,35,35
+"first 2,000 (seed 2027)",won,1400,Stockfish best move,4.476,2.81,6.15,11,35
+"first 2,000 (seed 2027)",won,1400,Stockfish win probability,1.548,0.6,2.49,12,35
+"first 2,000 (seed 2027)",won,1400,Stockfish mean loss,0.357,0.01,0.7,29,35
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,exact,0.842,0.03,1.85,30,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,own search,-22.74,-27.19,-18.26,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"nine Maia, same move, 100",-38.645,-44.01,-33.26,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Leela, same move, 100",2.215,-0.72,5.32,27,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, same move, 100",-38.643,-44.06,-33.22,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, same move, 500",-35.412,-41.5,-29.2,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, same move, 1000",-32.738,-38.74,-27.05,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, same move, 3000",-25.11,-30.71,-19.41,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, same move, 10000",-19.134,-24.47,-13.69,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, no preference, 500",-1.747,-5.83,2.24,12,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, no preference + tolerance, 500",7.511,3.31,11.81,28,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, separate search",1.434,-1.75,4.68,27,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,"four Maia, mean loss",0.864,0.12,1.67,28,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,Stockfish best move,-11.145,-17.54,-4.78,2,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,Stockfish win probability,0.842,0.03,1.85,30,30
+"first 2,000 (seed 2027)","drawn, 9 or more right",165,Stockfish mean loss,0.286,0.01,0.64,30,30
+"first 2,000 (seed 2027)","won, 9 or more right",1057,exact,-0.704,-1.46,0.03,35,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,own search,16.801,15.42,18.22,14,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"nine Maia, same move, 100",-22.419,-24.17,-20.65,21,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Leela, same move, 100",3.995,2.51,5.53,5,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, same move, 100",-22.834,-24.68,-21.0,21,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, same move, 500",-17.56,-19.48,-15.69,21,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, same move, 1000",-15.381,-17.4,-13.42,21,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, no preference, 500",-0.174,-0.81,0.47,7,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, no preference + tolerance, 500",-0.041,-0.86,0.8,22,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, separate search",1.036,-0.16,2.25,7,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,"four Maia, mean loss",-0.276,-0.96,0.39,31,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,Stockfish best move,5.18,3.1,7.26,5,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,Stockfish win probability,0.752,-0.34,1.86,11,35
+"first 2,000 (seed 2027)","won, 9 or more right",1057,Stockfish mean loss,-0.135,-0.53,0.25,27,35
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,exact,4.885,3.26,6.63,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,own search,4.067,2.06,6.11,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"nine Maia, same move, 100",-4.128,-6.54,-1.76,0,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Leela, same move, 100",5.638,3.42,7.97,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, same move, 100",-4.546,-7.03,-2.12,0,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, same move, 500",-2.416,-4.98,0.24,2,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, same move, 1000",-2.01,-4.56,0.6,3,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, same move, 3000",-1.059,-3.59,1.43,9,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, same move, 10000",0.06,-2.4,2.47,17,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, no preference, 500",0.847,-1.43,3.14,28,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, no preference + tolerance, 500",2.574,1.09,4.18,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, separate search",4.297,2.54,6.12,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,"four Maia, mean loss",2.289,1.46,3.2,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,Stockfish best move,3.423,0.92,5.98,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,Stockfish win probability,4.885,3.26,6.63,36,36
+"first 2,000 (seed 2027)","drawn, fewer than 9",435,Stockfish mean loss,1.886,1.24,2.61,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,exact,4.122,2.52,5.83,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,own search,4.319,2.49,6.18,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"nine Maia, same move, 100",-1.867,-4.1,0.34,12,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Leela, same move, 100",3.349,1.15,5.66,31,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Maia, same move, 100",-1.496,-3.74,0.7,17,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Maia, no preference, 500",1.301,-0.34,2.9,30,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Maia, no preference + tolerance, 500",1.761,0.46,3.13,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Maia, separate search",4.251,2.54,6.11,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,"four Maia, mean loss",2.317,1.41,3.3,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,Stockfish best move,2.308,-0.09,4.7,28,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,Stockfish win probability,4.001,2.26,5.83,36,36
+"first 2,000 (seed 2027)","won, fewer than 9",343,Stockfish mean loss,1.874,1.14,2.65,36,36
+"second 2,000 (seed 2028)",all,2000,exact,2.299,1.67,2.96,36,36
+"second 2,000 (seed 2028)",all,2000,Stockfish best move,2.715,1.35,4.11,27,36
+"second 2,000 (seed 2028)",all,2000,Stockfish win probability,2.965,2.18,3.74,36,36
+"second 2,000 (seed 2028)",all,2000,Stockfish mean loss,1.07,0.77,1.38,36,36
+"second 2,000 (seed 2028)",drawn,569,exact,4.477,3.27,5.79,36,36
+"second 2,000 (seed 2028)",drawn,569,Stockfish best move,-0.454,-2.97,2.07,13,36
+"second 2,000 (seed 2028)",drawn,569,Stockfish win probability,4.477,3.27,5.79,36,36
+"second 2,000 (seed 2028)",drawn,569,Stockfish mean loss,1.724,1.25,2.23,36,36
+"second 2,000 (seed 2028)",won,1431,exact,1.433,0.71,2.19,36,36
+"second 2,000 (seed 2028)",won,1431,Stockfish best move,3.975,2.38,5.6,20,36
+"second 2,000 (seed 2028)",won,1431,Stockfish win probability,2.364,1.39,3.36,25,36
+"second 2,000 (seed 2028)",won,1431,Stockfish mean loss,0.81,0.45,1.19,31,36
+"second 2,000 (seed 2028)","drawn, 9 or more right",150,exact,0.204,-0.33,0.72,17,17
+"second 2,000 (seed 2028)","drawn, 9 or more right",150,Stockfish best move,-9.463,-15.72,-3.33,6,17
+"second 2,000 (seed 2028)","drawn, 9 or more right",150,Stockfish win probability,0.204,-0.33,0.72,17,17
+"second 2,000 (seed 2028)","drawn, 9 or more right",150,Stockfish mean loss,0.084,-0.14,0.31,17,17
+"second 2,000 (seed 2028)","won, 9 or more right",1069,exact,-0.148,-0.83,0.55,35,35
+"second 2,000 (seed 2028)","won, 9 or more right",1069,Stockfish best move,3.996,2.04,5.95,8,35
+"second 2,000 (seed 2028)","won, 9 or more right",1069,Stockfish win probability,1.099,0.03,2.2,12,35
+"second 2,000 (seed 2028)","won, 9 or more right",1069,Stockfish mean loss,0.182,-0.18,0.56,24,35
+"second 2,000 (seed 2028)","drawn, fewer than 9",419,exact,6.006,4.38,7.74,36,36
+"second 2,000 (seed 2028)","drawn, fewer than 9",419,Stockfish best move,2.771,0.24,5.3,36,36
+"second 2,000 (seed 2028)","drawn, fewer than 9",419,Stockfish win probability,6.006,4.38,7.74,36,36
+"second 2,000 (seed 2028)","drawn, fewer than 9",419,Stockfish mean loss,2.311,1.69,3.0,36,36
+"second 2,000 (seed 2028)","won, fewer than 9",362,exact,6.1,4.14,8.22,36,36
+"second 2,000 (seed 2028)","won, fewer than 9",362,Stockfish best move,3.913,1.26,6.63,27,36
+"second 2,000 (seed 2028)","won, fewer than 9",362,Stockfish win probability,6.1,4.02,8.29,36,36
+"second 2,000 (seed 2028)","won, fewer than 9",362,Stockfish mean loss,2.662,1.74,3.63,36,36
+"new 2,000 (seed 2029)",all,2000,exact,2.426,1.75,3.12,35,35
+"new 2,000 (seed 2029)",all,2000,own search,10.059,9.01,11.14,35,35
+"new 2,000 (seed 2029)",all,2000,"nine Maia, same move, 100",-14.764,-16.04,-13.47,0,35
+"new 2,000 (seed 2029)",all,2000,"four Leela, same move, 100",4.662,3.59,5.75,26,35
+"new 2,000 (seed 2029)",all,2000,"four Maia, same move, 100",-14.856,-16.18,-13.52,0,35
+"new 2,000 (seed 2029)",all,2000,"four Maia, no preference, 500",1.264,0.49,2.04,32,35
+"new 2,000 (seed 2029)",all,2000,"four Maia, no preference + tolerance, 500",2.421,1.68,3.17,35,35
+"new 2,000 (seed 2029)",all,2000,"four Maia, separate search",3.278,2.4,4.2,33,35
+"new 2,000 (seed 2029)",all,2000,"four Maia, mean loss",1.592,1.07,2.12,35,35
+"new 2,000 (seed 2029)",drawn,578,exact,4.594,3.34,5.94,36,36
+"new 2,000 (seed 2029)",drawn,578,own search,-0.506,-2.55,1.53,14,36
+"new 2,000 (seed 2029)",drawn,578,"nine Maia, same move, 100",-10.968,-13.37,-8.65,0,36
+"new 2,000 (seed 2029)",drawn,578,"four Leela, same move, 100",6.122,4.22,8.09,36,36
+"new 2,000 (seed 2029)",drawn,578,"four Maia, same move, 100",-11.12,-13.6,-8.73,0,36
+"new 2,000 (seed 2029)",drawn,578,"four Maia, no preference, 500",2.275,0.27,4.27,33,36
+"new 2,000 (seed 2029)",drawn,578,"four Maia, no preference + tolerance, 500",5.124,3.45,6.84,36,36
+"new 2,000 (seed 2029)",drawn,578,"four Maia, separate search",5.29,3.75,6.93,36,36
+"new 2,000 (seed 2029)",drawn,578,"four Maia, mean loss",2.636,1.91,3.45,36,36
+"new 2,000 (seed 2029)",won,1422,exact,1.545,0.74,2.36,35,35
+"new 2,000 (seed 2029)",won,1422,own search,14.353,13.17,15.53,26,35
+"new 2,000 (seed 2029)",won,1422,"nine Maia, same move, 100",-16.307,-17.86,-14.8,9,35
+"new 2,000 (seed 2029)",won,1422,"four Leela, same move, 100",4.069,2.78,5.37,17,35
+"new 2,000 (seed 2029)",won,1422,"four Maia, same move, 100",-16.375,-17.96,-14.82,9,35
+"new 2,000 (seed 2029)",won,1422,"four Maia, no preference, 500",0.852,0.16,1.56,21,35
+"new 2,000 (seed 2029)",won,1422,"four Maia, no preference + tolerance, 500",1.323,0.54,2.11,26,35
+"new 2,000 (seed 2029)",won,1422,"four Maia, separate search",2.46,1.4,3.53,17,35
+"new 2,000 (seed 2029)",won,1422,"four Maia, mean loss",1.168,0.5,1.84,32,35
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,exact,1.179,0.24,2.48,34,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,own search,-18.163,-23.49,-12.87,0,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"nine Maia, same move, 100",-34.049,-39.24,-28.8,0,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Leela, same move, 100",1.862,-1.53,5.46,31,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Maia, same move, 100",-35.169,-40.59,-29.74,0,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Maia, no preference, 500",-3.271,-7.71,1.02,6,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Maia, no preference + tolerance, 500",8.311,3.26,13.36,34,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Maia, separate search",4.213,0.74,7.94,34,34
+"new 2,000 (seed 2029)","drawn, 9 or more right",139,"four Maia, mean loss",1.528,0.59,2.56,34,34
+"new 2,000 (seed 2029)","won, 9 or more right",1052,exact,-0.161,-1.01,0.66,36,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,own search,16.764,15.42,18.13,18,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"nine Maia, same move, 100",-22.256,-24.02,-20.51,18,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Leela, same move, 100",3.169,1.65,4.68,9,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Maia, same move, 100",-22.557,-24.36,-20.76,18,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Maia, no preference, 500",0.16,-0.38,0.72,12,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Maia, no preference + tolerance, 500",0.538,-0.31,1.38,27,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Maia, separate search",1.057,-0.15,2.27,11,36
+"new 2,000 (seed 2029)","won, 9 or more right",1052,"four Maia, mean loss",0.117,-0.64,0.86,35,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,exact,5.676,4.06,7.43,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,own search,5.084,3.35,6.89,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"nine Maia, same move, 100",-3.66,-5.94,-1.42,0,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Leela, same move, 100",7.47,5.24,9.83,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Maia, same move, 100",-3.505,-5.85,-1.21,0,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Maia, no preference, 500",4.032,1.85,6.23,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Maia, no preference + tolerance, 500",4.114,2.64,5.69,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Maia, separate search",5.631,3.94,7.42,36,36
+"new 2,000 (seed 2029)","drawn, fewer than 9",439,"four Maia, mean loss",2.987,2.1,4.0,36,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,exact,6.396,4.55,8.45,36,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,own search,7.496,5.36,9.7,36,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"nine Maia, same move, 100",0.606,-1.81,3.05,27,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Leela, same move, 100",6.629,4.29,9.11,36,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Maia, same move, 100",1.201,-1.2,3.64,27,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Maia, no preference, 500",2.82,0.72,5.06,35,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Maia, no preference + tolerance, 500",3.555,1.81,5.39,35,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Maia, separate search",6.449,4.32,8.72,36,36
+"new 2,000 (seed 2029)","won, fewer than 9",370,"four Maia, mean loss",4.158,2.82,5.61,36,36
