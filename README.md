@@ -24,7 +24,7 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 
 ## Criteria written down before the results
 
-[`criteria/`](criteria/) holds the ten plans and a table of the 50 criteria: 40 were met, 10 were not. The plans are the original Korean files, unchanged. The table gives every criterion in English. Five plans record the SHA-256 prefixes of the code and positions that they refer to; `python criteria/check_fingerprints.py` compares them with the files here. The plans have no independent time stamp.
+[`criteria/`](criteria/) holds the ten plans and a table of the 50 criteria: 40 were met, 10 were not. The plans are the original Korean files; in four of them the sentences that say why the test was added were reworded after the results, and their conditions, criteria and numbers were not changed (see [`criteria/README.md`](criteria/README.md)). The table gives every criterion in English. Five plans record the SHA-256 prefixes of the code and positions that they refer to; `python criteria/check_fingerprints.py` compares them with the files here. The plans have no independent time stamp.
 
 ## Folders
 

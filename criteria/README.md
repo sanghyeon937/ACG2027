@@ -2,7 +2,7 @@
 
 `criteria.csv` lists the 50 criteria with the result and the outcome of each. `(F)` marks the ten that were not met; the last column names the section of the paper that says so.
 
-`plans_ko/` holds the plans as they were written, in Korean and unchanged. Only their file names are new. All were written on 27 December 2026 (Korean time or the clock of the computer, as each file says), before the results that they concern. They have no independent time stamp.
+`plans_ko/` holds the plans in Korean. All were written on 27 December 2026 (Korean time or the clock of the computer, as each file says), before the results that they concern. They have no independent time stamp. Six plans are unchanged except for their file names. In four (`plan4_matched_concentration.md`, `plan5_new_chess_positions.md`, `plan6_chess_own_search.md`, `plan7_longer_chess_search.md`), the sentences that say why the test was added were reworded or shortened on 27 and 28 December 2026, after the results; their conditions, criteria, numbers and SHA-256 prefixes were not changed.
 
 | Plan | Original file name | About | Criteria | Met |
 |---|---|---|---|---|
