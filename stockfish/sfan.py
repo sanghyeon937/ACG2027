@@ -1,6 +1,6 @@
 
 # Stockfish as the judge of 13 public chess networks, against exact endgame tables
-import sys,os,pickle,glob,numpy as np,pandas as pd
+import sys,os,pickle,glob,numpy as np
 H=os.path.dirname(os.path.abspath(__file__))+'/'; C=H+'../chess/'
 CN=[f'maia-{r}' for r in range(1100,2000,100)]+['lc0-591226','lc0-703810','lc0-744204','lc0-752187']; N=13; mai=np.arange(9); lc=np.arange(9,13)
 def win(x):                                    # ChessBench rule: centipawns to win percentage, mate = 100 or 0

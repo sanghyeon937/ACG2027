@@ -9,13 +9,18 @@ import numpy as np
 
 H = os.path.dirname(os.path.abspath(__file__)) + '/../'
 sys.path.insert(0, H + 'two_games/'); sys.path.insert(0, H + 'followup3/')
-import acg                          # rset: reads a position file
 import win_check                    # immed: which moves win at once in Connect Four
 
 NET, POS, TMP = H + 'two_games/networks/', H + 'two_games/positions/', tempfile.mkdtemp() + '/'
 ACT = dict(c4=7, ot=36); INP = dict(c4=84, ot=72)
 EXP = {1: ('', 128, 8), 2: ('w', 256, 6)}     # experiment: file mark, hidden units, agents per method
 NAME = {('c4', 1): 'Connect Four, Exp. 1', ('ot', 1): 'Othello, Exp. 1', ('c4', 2): 'Connect Four, Exp. 2', ('ot', 2): 'Othello, Exp. 2'}
+
+
+def rset(f, g):
+    """Reads a position file (same as rset in two_games/acg.py): best result and the exact result of every move."""
+    p = np.fromfile(f, np.uint8).reshape(-1, 72)
+    return dict(best=p[:, 28:32].copy().view(np.int32)[:, 0], v=p[:, 32:72].copy().view(np.int8)[:, :ACT[g]])
 
 
 def build(g, h):
@@ -48,10 +53,10 @@ def credit(N, a):
 
 def job(x):
     g, e, m, i = x; w, h, _ = EXP[e]; net = ready(g, h, f'{g}{w}_{m}_{i}'); o = {}
-    S = acg.rset(POS + g + '_T.set', g); a, (N,) = search(g, h, net, POS + g + '_T.set', [100], False)
+    S = rset(POS + g + '_T.set', g); a, (N,) = search(g, h, net, POS + g + '_T.set', [100], False)
     c = S['v'][np.arange(len(a)), a] == S['best']; s = credit(N, a)
     o.update(true=c.mean(), score=s.mean(), shared=(s * ~c).mean(), missed=((1 - s) * c).mean())
-    f = POS + f'{g}{w}_O.set'; S = acg.rset(f, g); a, Ns = search(g, h, net, f, [100, 1000], g == 'c4')
+    f = POS + f'{g}{w}_O.set'; S = rset(f, g); a, Ns = search(g, h, net, f, [100, 1000], g == 'c4')
     o['true_own'] = (S['v'][np.arange(len(a)), a] == S['best']).mean()
     for k, N in zip((100, 1000), Ns):
         s = credit(N, a)

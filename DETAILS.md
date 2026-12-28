@@ -21,15 +21,15 @@
 - `gxk.c`: exact solver, PPO and AlphaZero-style training, grading by search (128 units, Experiment 1). `gxw.c`: a faster version for 256 units (Experiment 2). `gxf.c`: adds a separate search for every move (`force`). `gxr.c`: other search constants.
 - Compile: `gcc -O3 -march=native -ffast-math -DGAME=1 -DHID=128 -o c4_k gxk.c -lm` (`GAME=1` Connect Four, `2` Othello).
 - `runner.py`: all steps of Experiments 1 and 2 in order, about 4 hours on 4 cores together with the chess runs. It leaves out positions of an earlier experiment, whose folder it expects.
-- `acg.py`: own search, other agents as judges, correction, intervals.
+- `acg.py`: functions for own search, other agents as judges, correction and intervals. No script here calls them for Experiments 1 and 2; `criteria/criteria.csv` gives the results.
 - `exp3/t4.py`: training and grading of the 72 agents, about 60 minutes on 4 cores. `gxt.c`: `gxf.c` with equal probabilities for all moves (`gxt256.c` for 256 units). `t4_an.py`: the analysis, written before the scores of the new agents were read. `czflat.py`: chess search without preference. `result.pkl`: scores of every agent.
 - `test4/`: judges with rescaled probabilities (`gxc.c`, `t6.py`); chess search without preference, with the tolerance (`cz6.py`).
-- `followup1/t5.py`, `t5f.py`: 700 visits with the network's own and with equal probabilities. `scores.pkl`: agent by judge.
-- `test5/settings_and_measures/`: `gxs.c` with other search settings through the environment variables `FPU`, `CPUCT` and `WINCHK`. `WINCHK` checks the positions below the graded one only; `followup3/win_check.py` and `reproduce/table1.py` check the graded position too. `own12.py`, `t7.py`: runs. `cfpu.py`: chess with another start value.
+- `followup1/t5.py`, `t5f.py`: 700 visits with the network's own and with equal probabilities. `scores.pkl`: agent by judge. The agents are in the order AlphaZero-style long, short, PPO long, short (the other files start with PPO); ties are not shared.
+- `test5/settings_and_measures/`: `gxs.c` with other search settings through the environment variables `FPU`, `CPUCT` and `WINCHK`. `WINCHK` checks the positions below the graded one only; `followup3/win_check.py` and `reproduce/table1.py` check the graded position too. `own12.py` (Experiments 1 and 2), `t7.py` (Experiment 3): runs. `settings_exp3.csv` holds the results of `t7.py` except those with `CPUCT=3`; the results of `own12.py` are not stored. `cfpu.py`: chess with another start value.
 - `followup2/`: policy temperature 1.36 and 2 (`gxp.c`, variable `PTEMP`), positions whose moves all have the same result (`t9.py`), the same in chess (`cz9.py`).
 - `followup3/`: `win_check.py` and `win_everynode.csv` (Connect Four with a check for moves that win at once), `best_judge.py` (one other agent, the most accurate agent, all other agents).
-- `checks/deep.c`: `gxf.c` with a larger tree, for 1,000 and 10,000 visits. `checks/all.c`: draws positions without leaving any out. `checks/ablate.py`: tolerance and separate search apart.
-- `test6/plain.cpp`: a solver without pruning. It agreed with the first solver on all 3,873 moves of 600 test positions.
+- `checks/deep.c`: `gxf.c` with a larger tree, for 1,000 and 10,000 visits. `checks/all.c`: draws positions without leaving any out. `checks/ablate.py`: tolerance and separate search apart; it is kept as it was run and uses names that are not defined here (`load_stage`, `f3`, `pr`, `Rn`), so it does not run on its own.
+- `test6/plain.cpp`: a solver without pruning. It agreed with the first solver on all 3,873 moves of 600 test positions: the first 300 of `c4_T.set` with at least 22 discs and the first 300 of `ot_T.set` with at least 24.
 
 ## Chess (`chess/`, `stockfish/`)
 
@@ -40,8 +40,9 @@
 - `stockfish/sfrun.py`: best move and the value of every move; `drv.py` splits the work into four. Put the official Stockfish 19 binary at `stockfish/stockfish` to run it again. `sfan.py`: compares Stockfish with the endgame tables, from stored values: `python stockfish/sfan.py ord gen crit`.
 - `stockfish/netdrv.py`, then `ordan.py`: all 13 networks grade the 2,000 positions. `valplay.py`, `chain.py`: networks that play the move with the best value one move ahead; `val2_*.pkl` holds their moves.
 - `checks/play.py`, `play2.py`: 120 won positions played out against Stockfish; `play2.py` avoids repetitions.
+- `checks/empty_history.py`: two judges whose inputs for the seven earlier positions are left empty instead of repeating the current one. `checks/out/empty_*.pkl` holds their searches, which were run with onnxruntime instead of PyTorch.
 - `test5/new_positions/`: the remedies on 2,000 new positions: `mkord3.py` draws them, `t8.py` and `one.py` run the judges, `an8.py` applies the criteria, `result8.pkl` is the result.
-- `test6/`: own search on the new positions: `t10.py`, `an10.py`, `result10.pkl`, `own_new_positions.npz`. `split10.py` counted all gradings again for drawn and won positions and wrote `results/chess_drawn_won.csv`.
+- `test6/`: own search on the new positions: `t10.py`, `an10.py`, `result10.pkl`, `own_new_positions.npz`. `split10.py` counted the gradings again for drawn and won positions and wrote `results/chess_drawn_won.csv`, except the rows of the same-move rule with 500 to 10,000 visits and those for the mean loss of Stockfish; `test7/judge.py` and `followup3/sf_mean_loss.py` give their values.
 - `test7/`: judges with 1,000 visits in all 2,000 positions (`long.py`, `t12.py`) and with 10,000 in the 600 drawn ones (`fast.py`). The second run uses `czfast.py`, the same search with only the walk through the tree and the backup in C (`czfast.c`; compile: `gcc -O2 -ffp-contract=off -shared -fPIC -o libczfast.so czfast.c -lm`). Its visit counts were identical to those of `cz.py` in all 600 positions with 100 and 1,000 visits and in the 16 positions compared with 10,000 (`check.py`). `an12.py`: the analysis, written before the run. `judge.py`: the same numbers counted again from the stored visits.
 - `followup1/one_fpu.py`, `cz_fpu.py`: another start value for moves without a visit. `v500.py`: 100 and 500 visits. `chk.py`: order of the runs.
 - `followup3/sf_mean_loss.py`: mean loss in win probability from the stored Stockfish values.

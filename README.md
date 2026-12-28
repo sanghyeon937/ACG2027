@@ -17,10 +17,11 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | Table 3 and Fig. 3: chess, judges and number of right moves | `python reproduce/chess.py` | the stored searches in `chess/main/` | 10 s |
 | Sect. 5.4: the same judges with up to 10,000 visits | `python test7/judge.py` | the stored visit counts in `test7/` | 5 s |
 | Sect. 5.4: mean loss from Stockfish | `python followup3/sf_mean_loss.py` | the stored values in `stockfish/out/` | 5 s |
+| Sect. 4: chess judges with empty inputs for earlier positions | `python checks/empty_history.py` | the stored searches in `checks/out/` | 5 s |
 | Figs. 2 and 3 | `python figures/draw_figures.py results/chess_drawn_won.csv exp3/result.pkl <folder>` (needs matplotlib) | the tables | 5 s |
 | The 50 criteria and their outcomes | [`criteria/criteria.csv`](criteria/criteria.csv) | | |
 
-`results/chess_drawn_won.csv` holds every chess gap of the paper with its interval and the number of correctly ordered pairs, for all, drawn and won positions.
+`results/chess_drawn_won.csv` holds the chess gaps of Fig. 3 and most of those in Sect. 5.4, with intervals over positions and the number of correctly ordered pairs, for all, drawn and won positions. Table 3 comes from `reproduce/chess.py`.
 
 ## Criteria written down before the results
 
@@ -37,7 +38,7 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | `exp3/` | Experiment 3: training and grading of 72 agents, analysis written before the scores were read |
 | `chess/` | reading the networks, search, positions; `main/` holds the searches of 13 networks |
 | `stockfish/` | grading with Stockfish 19; `out/` holds its stored values |
-| `checks/` | larger search trees, value tolerance against separate search, games from won chess positions against Stockfish (`out/`) |
+| `checks/` | larger search trees, value tolerance against separate search, games from won chess positions against Stockfish and chess judges with empty inputs for earlier positions (`out/`) |
 | `test4/` | matched concentration in Experiment 3; chess search without preference and with the tolerance |
 | `test5/` | the chess remedies on 2,000 new positions; other search settings |
 | `test6/` | own search of the chess networks on the new positions; a second solver without pruning (`plain.cpp`) |
@@ -51,6 +52,9 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 
 - License: MIT, see [`LICENSE`](LICENSE). It covers the files in this repository.
 - The chess networks are not included. `python chess/get_files.py` downloads them and the endgame tables from their official sources; their own licenses apply. Stockfish 19 is the official release `sf_19`.
+- Times: the experiments ran on a computer whose clock is set to UTC. The log files (`exp3/t4.log`, `test5/new_positions/log`, `test6/log`, `test7/log`) and plans 3 and 4 give this clock; plans 1, 2, 6 and 7 and the first chess plan give Korean time (UTC+9); the other three give only the date. So plan 3 (01:18 UTC) was written at 10:18 Korean time, after Experiment 2. Plans 6 and 7 were written at 17:51 and 19:44 Korean time, and their runs started at 08:51 and 10:44 UTC, within the same minute.
+- Fig. 1 shows position 3920 (counting from 0) of `two_games/positions/c4_T.set`; the judge is `two_games/networks/c4_z_7.net` with 100 visits.
+- `figures/draw_figures.py` saves Fig. 2 as `fig3_remedies.pdf` and Fig. 3 as `fig2_chess.pdf`.
 - Some files are Python pickles. Load pickles only from sources that you trust.
 - The driver scripts (`runner.py`, `t4.py` to `t12.py` and others) are kept as they were run. They take the folders of their intermediate files as arguments and show the exact order of the runs.
 - The commands and seeds that drew the first chess position sets (`crit`, `gen`, `gold`, `dev3`, `dev4`) were not kept; the sets themselves are here. The later sets were drawn by `chess/mkord.py`, `chess/mkord2.py` and `test5/new_positions/mkord3.py`.
