@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+
+# only for making the chess data again
+chess==1.11.2
+onnx
+onnxruntime

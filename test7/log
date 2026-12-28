@@ -1,6 +1,0 @@
-10:44:35 start
-11:29:42 maia-1100 all 2707s exit 0
-11:29:51 maia-1300 all 2716s exit 0
-11:29:57 maia-1500 all 2723s exit 0
-11:29:59 maia-1900 all 2724s exit 0
-11:47:09 second stage restarted with the faster program (t12fast/fast.py), the slow one stopped after 16 positions

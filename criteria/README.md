@@ -1,20 +1,22 @@
-# Criteria and plans
+# Criteria written down before the results
 
-`criteria.csv` lists the 50 criteria with the result and the outcome of each. `(F)` marks the ten that were not met; the last column names the section of the paper that says so.
+[`criteria.csv`](criteria.csv) lists the 50 criteria with their results: 40 were met, 10 were not. The last column gives the section of the paper that uses the result; it is empty where the paper does not mention it.
 
-`plans_ko/` holds the plans in Korean. All were written on 27 December 2026, before the results that they concern. Plans 1, 2, 6 and 7 and the first chess plan give Korean time (UTC+9), plans 3 and 4 the clock of the computer that ran the experiments (UTC), and the other three only the date. They have no independent time stamp. Six plans are unchanged except for their file names. In four (`plan4_matched_concentration.md`, `plan5_new_chess_positions.md`, `plan6_chess_own_search.md`, `plan7_longer_chess_search.md`), the sentences that say why the test was added were reworded or shortened on 27 and 28 December 2026, after the results; their conditions, criteria, numbers and SHA-256 prefixes were not changed.
+`plans/` holds the ten original plans, in Korean. All were written on 27 December 2026, each before the results that it concerns. They have no independent time stamp.
 
-| Plan | Original file name | About | Criteria | Met |
-|---|---|---|---|---|
-| `plan1_two_games.md` | 자기채점-계획.md | Experiments 1 and 2: own search, other agents as judges, correction with solved late positions, matched concentration | 14 | 11 |
-| `plan2_separate_search.md` | 자기채점-추가계획.md | a separate search for every move, in Experiment 2 and in chess; added after Experiment 1 | 3 | 3 |
-| `plan3_experiment3.md` | 자기채점-추가계획3.md | Experiment 3: agents trained for different lengths, search without the judge's preference; one chess criterion | 7 | 3 |
-| `plan4_matched_concentration.md` | 자기채점-추가계획4.md | matched concentration in Experiment 3; chess search without preference and with the tolerance | 3 | 1 |
-| `plan_chess1_networks.md` | 체스-계획.md | 13 public chess networks | 4 | 4 |
-| `plan_chess2_new_positions_and_stockfish.md` | 체스-추가계획.md | the 2,000 test positions; Stockfish as judge | 6 | 6 |
-| `plan_chess3_two_uses.md` | 체스-추가계획2.md | two ways to use the same networks, on another 2,000 positions | 4 | 3 |
-| `plan5_new_chess_positions.md` | 자기채점-추가계획5.md | the chess remedies on 2,000 new positions | 5 | 5 |
-| `plan6_chess_own_search.md` | 자기채점-추가계획6.md | own search in chess on the new positions | 2 | 2 |
-| `plan7_longer_chess_search.md` | 자기채점-추가계획7.md | chess judges with 1,000 and 10,000 visits | 2 | 2 |
+| Plan | About | Criteria | Met |
+|---|---|---|---|
+| `plan1_two_games.md` | Experiments 1 and 2: own search, other agents as judges, matched top probability, correction with solved positions | 14 | 11 |
+| `plan2_separate_search.md` | separate searches in Experiment 2 and in chess; added after Experiment 1 | 3 | 3 |
+| `plan3_experiment3.md` | Experiment 3: long and short training, search with equal probabilities; one chess criterion | 7 | 3 |
+| `plan4_matched_concentration.md` | matched top probability in Experiment 3; equal probabilities and tolerance in chess | 3 | 1 |
+| `plan_chess1_networks.md` | the 13 chess networks, on earlier positions | 4 | 4 |
+| `plan_chess2_new_positions_and_stockfish.md` | the 2,000 test positions (set A), Stockfish as judge | 6 | 6 |
+| `plan_chess3_two_uses.md` | play by policy and by value, on another 2,000 positions (set C) | 4 | 3 |
+| `plan5_new_chess_positions.md` | the remedies on 2,000 new chess positions (set B) | 5 | 5 |
+| `plan6_chess_own_search.md` | own search in chess, on set B | 2 | 2 |
+| `plan7_longer_chess_search.md` | chess judges with 1,000 and 10,000 visits | 2 | 2 |
 
-`python criteria/check_fingerprints.py` compares the SHA-256 prefixes written in the plans with the files of this repository.
+- Times: plans 1, 2, 6 and 7 and the first chess plan give Korean time (UTC+9), plans 3 and 4 the clock of the computer that ran the experiments (UTC), the other three only the date.
+- In plans 4 to 7, the sentences that say why the test was added were reworded or shortened on 27 and 28 December 2026, after the results. Their conditions, criteria and numbers were not changed. The other six are unchanged except for their file names.
+- File names and SHA-256 prefixes in the plans refer to the programs and positions of that time. They are in the [full record](https://github.com/sanghyeon937/ACG2027/tree/02f825c9d5f5fc663f8aca044c8b6d2eea6de996); its `criteria/check_fingerprints.py` compares the prefixes with the files.
