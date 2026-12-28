@@ -1,4 +1,4 @@
-# Scripts, file formats and running everything
+# Scripts and file formats
 
 ## File formats
 
@@ -30,7 +30,7 @@
 - `followup2/`: policy temperature 1.359 and 2 (`gxp.c`, variable `PTEMP`), positions whose moves all have the same result (`t9.py`), the same in chess (`cz9.py`). `own12.pkl`: own search of the 56 agents of Experiments 1 and 2 with temperatures 1, 1.359 and 2 on the first 6,000 positions (agent, score, accuracy, mean top probability).
 - `followup3/`: `win_check.py` and `win_everynode.csv` (Connect Four with a check for moves that win at once: accuracy and own-search score of every agent without the check, with the check below the graded position only, and with the check at every node; Table 1 of the paper uses the last one for positions from the agents' own games), `best_judge.py` (one other agent, the most accurate agent, all other agents).
 - `followup4/entropy.py`: 90 PPO agents, trained like the short-trained ones of Experiment 3 but with entropy coefficients from 0.005 to 0.2 (nine runs each, both games), and graded by their own search. `networks/<game>_p_e<coefficient>_<run>.net` has the format of `two_games/networks/`; `entropy.csv` gives the seed, accuracy, mean top probability and own-search score of every agent. `python followup4/entropy.py grade` grades the networks again, `run` trains them again first. `entropy_more.py` compares these agents with the short-trained AlphaZero-style agents of Experiment 3, prints their own-search scores with matched concentration (`matched.csv`, one row per agent, scores at 45, 60, 75 and 90%) and the direct games between the agents with the smallest and the largest coefficient (`games.csv`, one row per pair: games won, drawn and lost by the agent with the smallest); `matched` and `games` make the two tables again.
-- `checks/deep.c`: `gxw.c` with a larger tree, for 1,000 and 10,000 visits. `checks/all.c`: draws positions without leaving any out. `checks/ablate.py`: tolerance and separate search apart; it is kept as it was run and uses names that are not defined here (`load_stage`, `f3`, `pr`, `Rn`), so it does not run on its own.
+- `checks/deep.c`: `gxw.c` with a larger tree, for 1,000 and 10,000 visits. `checks/all.c`: draws positions without leaving any out. `checks/tolerance.py`: Experiments 1 to 3 graded by separate searches with value tolerances from 0.02 to 0.3; `python checks/tolerance.py 2 1000` uses two processes and only the first 1,000 positions.
 - `test6/plain.cpp`: a solver without pruning. It agreed with the first solver on all 3,873 moves of 600 test positions: the first 300 of `c4_T.set` with at least 22 discs and the first 300 of `ot_T.set` with at least 24.
 
 ## Chess (`chess/`, `stockfish/`)
