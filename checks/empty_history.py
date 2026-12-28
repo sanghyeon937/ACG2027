@@ -1,4 +1,4 @@
-"""Do chess judges still reverse the order when their inputs for earlier positions are left empty? (Sect. 4, post hoc)
+"""Do chess judges still reverse the order when their inputs for earlier positions are left empty? (Sect. 5.4, post hoc)
 
 The networks expect the last eight positions. In the paper the earlier ones repeat the current position (chess/cz.py); here they are left empty.
 usage: python checks/empty_history.py        counts the gaps from the stored searches (needs numpy only)

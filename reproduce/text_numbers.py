@@ -129,7 +129,7 @@ for e in '12':
 print('Sect. 5.1, Connect Four, positions from own games: pairs that own search orders correctly, without and with the win check')
 for e in '12':
     for visits in ('100', '1000'):
-        T, *S = [both(k, e, 'own games', visits) for k in ('true', 'paper', 'win check every node')]; sign = np.sign(T[0].mean() - T[1].mean())
+        T, *S = [both(k, e, 'own games', visits) for k in ('true', 'without win check', 'win check every node')]; sign = np.sign(T[0].mean() - T[1].mean())
         print('  Experiment %s, %4s visits: %s' % (e, visits, ' and '.join('%d of %d' % (((z[:, None] - p[None]) * sign > 0).sum(), len(z) * len(p)) for z, p in S)))
 print('Sect. 5.2, Experiment 3: gap AZ minus PPO seen by AZ judges, minus the same gap seen by PPO judges')
 for rule in ('same 100', 'separate'):

@@ -1,4 +1,4 @@
-experiment,positions,method,agent,visits,true,paper,win check below root,win check every node,true (no immediate win),paper (no immediate win),every node (no immediate win)
+experiment,positions,method,agent,visits,true,without win check,win check below root,win check every node,true (no immediate win),without win check (no immediate win),every node (no immediate win)
 1,own games,PPO,1,100,0.63275,0.77788,0.75128,0.70484,0.59659,0.79408,0.75232
 1,own games,PPO,1,1000,0.63275,0.68056,0.67105,0.63162,0.59659,0.67648,0.65547
 1,own games,PPO,2,100,0.62886,0.76812,0.74152,0.69746,0.58468,0.77200,0.73288
