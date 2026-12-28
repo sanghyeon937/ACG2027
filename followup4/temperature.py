@@ -1,7 +1,8 @@
 """Do the chess judges still reverse the order with other policy temperatures? (Sect. 5.4, post hoc)
 
 Four Maia judges grade the 600 drawn positions of chess/ord.pkl with 100 visits, as in the paper, but the move probabilities of every node are taken
-at a higher softmax temperature: 1.359 and 2 (the values of followup2/) and 2.2 (the default of Leela Chess Zero's PolicyTemperature in 2026).
+at a higher softmax temperature: 1.359 (the default of PolicyTemperature in the source of Leela Chess Zero in December 2026), 2 and 2.2 (an earlier
+default, still given in the project's wiki). followup2/ used 1.359 and 2, too.
 usage: python followup4/temperature.py        counts the gaps from the stored visits (needs numpy only)
        python followup4/temperature.py run    searches again; needs the networks (chess/get_files.py) and PyTorch, about 15 minutes
 A gap is the mean score of the four Leela networks minus that of the nine Maia networks, in percentage points; a judge never grades itself.
