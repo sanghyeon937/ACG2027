@@ -35,7 +35,7 @@
 
 ## Chess (`chess/`, `stockfish/`)
 
-- Python packages: `numpy`, `scipy`, `pandas`, `chess` (python-chess), `torch` (CPU is enough).
+- Python packages: `numpy`, `scipy`, `pandas`, `chess` (python-chess) 1.11.2, `torch` (CPU is enough). The version of `chess` matters for drawing the positions again (`mkord*.py`): 1.11.2 gives exactly the stored sets, while 2.1.0 judges the legality of some positions differently and gives slightly different ones. The stored positions themselves can be read with either.
 - `get_files.py`: downloads the Maia networks (CSSLab), the Leela networks (LeelaChessZero release) and the endgame tables (python-chess repository).
 - `cz.py`: reads the networks and searches. `czrun.py`: searches for the same-move rule. `czforce.py`: a separate search for every move. `cana.py`, `cfinal.py`: analysis of the first chess experiment, from stored searches: `python chess/cfinal.py 2000` (the number of resamples). `tables.pkl`: accuracies and scores of the 13 networks, written by `cfinal.py`.
 - `pos.py`: draws positions. `mkord.py`, `mkord2.py`: the original and the second 2,000.
