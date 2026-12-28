@@ -4,7 +4,7 @@ Code, trained networks, positions and criteria for the paper
 
 > Sanghyeon An: **Who Judges the Player? Grading Moves by Search Agreement Can Reverse the Ranking of Game Agents.** Manuscript for Advances in Computer Games (ACG) 2027.
 
-When the right move is unknown, game agents are often graded by whether a search picks the same move. The paper tests this same-move rule in Connect Four, 6×6 Othello and four-piece chess endgames, where exact answers exist. The rule can reverse a ranking. What worked in all three games was one judge for all agents that searches each played move separately, with the mean loss in value as the score.
+When the right move is unknown, game agents are sometimes graded by whether a search picks the same move. The paper tests this same-move rule in Connect Four, 6×6 Othello and four-piece chess endgames, where exact answers exist. The rule can reverse a ranking. What worked in all three games was one judge for all agents that searches each played move separately, with the mean loss in value as the score.
 
 ## Check the numbers of the paper
 
@@ -17,8 +17,8 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | Table 3 and Fig. 3: chess, judges and number of right moves | `python reproduce/chess.py` | the stored searches in `chess/main/` | 10 s |
 | Sect. 5.4: the same judges with up to 10,000 visits | `python test7/judge.py` | the stored visit counts in `test7/` | 5 s |
 | Sect. 5.4: mean loss from Stockfish | `python followup3/sf_mean_loss.py` | the stored values in `stockfish/out/` | 5 s |
-| Sects. 5.1, 5.3 and 5.4: numbers that only the text gives (matched concentration, Stockfish's rules, two uses of the networks, games) | `python reproduce/text_numbers.py` | `followup3/exp3_scores.npz` and the stored values in `stockfish/` and `checks/out/` | 5 s |
-| Sect. 4: chess judges with empty inputs for earlier positions | `python checks/empty_history.py` | the stored searches in `checks/out/` | 5 s |
+| Sects. 5.1 to 5.4: numbers that only the text gives (concentration, judges of one kind, accuracies and pieces in chess, won positions, Stockfish's rules, two uses of the networks, games) | `python reproduce/text_numbers.py` | the networks and positions in `two_games/`, the stored scores in `followup3/` and `results/`, the stored searches and values in `chess/main/`, `stockfish/` and `checks/out/` | 10 s |
+| Sect. 5.4: chess judges with empty inputs for earlier positions | `python checks/empty_history.py` | the stored searches in `checks/out/` | 5 s |
 | Sect. 5.4: chess judges with other policy temperatures | `python followup4/temperature.py` | the stored visit counts in `followup4/` | 5 s |
 | Sect. 5.1: PPO agents trained with other entropy coefficients | `python followup4/entropy.py` | `followup4/entropy.csv` | 1 s |
 | Figs. 2 and 3 | `python figures/draw_figures.py results/chess_drawn_won.csv exp3/result.pkl <folder>` (needs matplotlib) | the tables | 5 s |
