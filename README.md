@@ -17,6 +17,7 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | Table 3 and Fig. 3: chess, judges and number of right moves | `python reproduce/chess.py` | the stored searches in `chess/main/` | 10 s |
 | Sect. 5.4: the same judges with up to 10,000 visits | `python test7/judge.py` | the stored visit counts in `test7/` | 5 s |
 | Sect. 5.4: mean loss from Stockfish | `python followup3/sf_mean_loss.py` | the stored values in `stockfish/out/` | 5 s |
+| Sects. 5.1, 5.3 and 5.4: numbers that only the text gives (matched concentration, Stockfish's rules, two uses of the networks, games) | `python reproduce/text_numbers.py` | `followup3/exp3_scores.npz` and the stored values in `stockfish/` and `checks/out/` | 5 s |
 | Sect. 4: chess judges with empty inputs for earlier positions | `python checks/empty_history.py` | the stored searches in `checks/out/` | 5 s |
 | Figs. 2 and 3 | `python figures/draw_figures.py results/chess_drawn_won.csv exp3/result.pkl <folder>` (needs matplotlib) | the tables | 5 s |
 | The 50 criteria and their outcomes | [`criteria/criteria.csv`](criteria/criteria.csv) | | |
