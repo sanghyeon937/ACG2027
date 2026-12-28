@@ -19,6 +19,8 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | Sect. 5.4: mean loss from Stockfish | `python followup3/sf_mean_loss.py` | the stored values in `stockfish/out/` | 5 s |
 | Sects. 5.1, 5.3 and 5.4: numbers that only the text gives (matched concentration, Stockfish's rules, two uses of the networks, games) | `python reproduce/text_numbers.py` | `followup3/exp3_scores.npz` and the stored values in `stockfish/` and `checks/out/` | 5 s |
 | Sect. 4: chess judges with empty inputs for earlier positions | `python checks/empty_history.py` | the stored searches in `checks/out/` | 5 s |
+| Sect. 5.4: chess judges with other policy temperatures | `python followup4/temperature.py` | the stored visit counts in `followup4/` | 5 s |
+| Sect. 5.1: PPO agents trained with other entropy coefficients | `python followup4/entropy.py` | `followup4/entropy.csv` | 1 s |
 | Figs. 2 and 3 | `python figures/draw_figures.py results/chess_drawn_won.csv exp3/result.pkl <folder>` (needs matplotlib) | the tables | 5 s |
 | The 50 criteria and their outcomes | [`criteria/criteria.csv`](criteria/criteria.csv) | | |
 
@@ -45,6 +47,7 @@ These commands need only Python 3 with numpy (the first one also gcc). No GPU, n
 | `test6/` | own search of the chess networks on the new positions; a second solver without pruning (`plain.cpp`) |
 | `test7/` | chess judges with 1,000 and 10,000 visits |
 | `followup1/`, `followup2/`, `followup3/` | post hoc checks: 700 visits, start value of unvisited moves, policy temperature, positions whose moves all have the same result, a check for immediate wins, the most accurate judge |
+| `followup4/` | post hoc: 90 more PPO agents, trained with five entropy coefficients (`networks/`), and their own-search scores; chess judges with policy temperatures 1.359, 2 and 2.2 |
 | `figures/` | Figs. 2 and 3 of the paper |
 
 [`DETAILS.md`](DETAILS.md) describes every script and file format, and how to run everything from the start.
