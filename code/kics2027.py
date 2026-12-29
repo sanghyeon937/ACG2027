@@ -39,7 +39,7 @@ def rho(score, S):
 
 
 def share(score, S, use=None):
-    """쌍별 정확도: 신경망 13개의 모든 쌍 가운데 실제 정답률 순서를 맞힌 비율. use: 쓸 국면(없으면 전부)"""
+    """쌍별 정확도: 실제 정답률이 다른 모든 신경망 쌍 가운데 그 순서를 맞힌 비율. use: 쓸 국면(없으면 전부)"""
     right, total = pairs(score, S, S.all if use is None else use, every=True)
     return f"{100 * right / total:.1f}% ({right}/{total})"
 
@@ -265,7 +265,7 @@ def figure2(same, loss):
     print("\n그림 2: Leela − Maia [95% 신뢰구간], 정답의 개수 1, 2–3, 4–8, 9 이상")
     for score, label, style, shift in ((B.accuracy, "실제 차이", dict(fmt="D-", color=DARK, ms=4.2), -0.10),
                                        (same, "일치 채점이 본 차이", dict(fmt="o-", color=OLD, ms=4.8), 0.0),
-                                       (loss, "평균 손실의 차이(×100)", dict(fmt="s--", color=NEW, ms=4.2, mfc="white"), 0.10)):
+                                       (loss, "평균 손실의 차이(×\u2212100)", dict(fmt="s--", color=NEW, ms=4.2, mfc="white"), 0.10)):
         y = np.array([interval(lead(score, use)) for use in uses])
         print(f"  {label}:", ", ".join("%+.1f [%+.1f, %+.1f]" % tuple(v) for v in y))
         ax.errorbar(np.arange(4) + shift, y[:, 0], yerr=[y[:, 0] - y[:, 1], y[:, 2] - y[:, 0]], lw=1.1, elinewidth=0.8, capsize=0, label=label, zorder=3, mew=0.9, **style)
