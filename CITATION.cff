@@ -1,20 +1,19 @@
 cff-version: 1.2.0
-message: If you use this code or these data, please cite the paper.
-title: "Who Judges the Player? Code, networks, positions and results"
+message: "이 코드나 데이터를 쓰면 아래 논문을 인용해 주십시오."
+title: "정답률 99% AI 채점기의 순위 역전: 코드, 신경망, 국면, 결과"
 type: software
-version: "1.0"
 license: MIT
-repository-code: https://github.com/sanghyeon937/ACG2027
+repository-code: https://github.com/sanghyeon937/KICS2027
 authors:
   - family-names: An
     given-names: Sanghyeon
     affiliation: Seoil University
 preferred-citation:
   type: unpublished
-  title: "Who Judges the Player? Grading Moves by Search Agreement Can Reverse the Ranking of Game Agents"
+  title: "정답률 99% AI 채점기의 순위 역전: 일치율 기반 게임 AI 평가의 편향 분석과 개별 탐색 기법"
   authors:
     - family-names: An
       given-names: Sanghyeon
       affiliation: Seoil University
   year: 2026
-  notes: Manuscript for Advances in Computer Games (ACG) 2027
+  notes: 2027년도 한국통신학회 동계종합학술발표회 학부논문경진대회 투고 원고
