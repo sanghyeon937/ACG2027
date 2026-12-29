@@ -118,13 +118,16 @@ if __name__ == "__main__":
             means = ", ".join(f"{group} {100 * value[g][m].mean():.1f}" for group, m in MEMBERS.items())
             print(f"  {name + ', ' + GAMES[g]:31}{means}")
 
-    right = 0
-    for g in GAMES:
-        own = np.diag(scores("same move 100")[g])
-        for method in ("ppo", "az"):
-            long, short = MEMBERS[f"{method}_long"], MEMBERS[f"{method}_short"]
-            right += pairs(accuracy[g][long], accuracy[g][short], own[long], own[short])
-    print(f"\nOwn search (same move, 100 visits), long against short training of one method: {right}/324 pairs")
+    print("\nOwn search, long against short training of one method: correctly ordered pairs")
+    for rule in ("same move 100", "separate, tolerance 0.1", "mean loss"):
+        line = f"  {rule:26}"
+        for g in GAMES:
+            own, right = np.diag(scores(rule)[g]), 0
+            for method in ("ppo", "az"):
+                long, short = MEMBERS[f"{method}_long"], MEMBERS[f"{method}_short"]
+                right += pairs(accuracy[g][long], accuracy[g][short], own[long], own[short])
+            line += f"{GAMES[g]} {right}/162".ljust(23)
+        print(line.rstrip())
 
     print("\nBias: seen minus true gap, AlphaZero-style minus PPO, in points")
     print("  A: both long training, B: both short, C: AlphaZero-style short, PPO long")

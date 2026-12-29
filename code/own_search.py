@@ -10,14 +10,16 @@ from two_games import *
 RUNS = {"exp1": 8, "exp2": 6}  # agents per method and game
 CONDITIONS = [(e, g) for g in GAMES for e in RUNS]
 LEVELS = (0.45, 0.60, 0.75, 0.90)  # mean top probability after rescaling
-SCORES = ["games: accuracy", "games: own search 100", "games: own search 1000"]
+SCORES = ["games: accuracy", "games: own search 100", "games: own search 1000", "games: own search 100, no win check"]
 SCORES += ["random: accuracy", "random: top probability", "random: own search 100", "random: own search 1000"]
 SCORES += ["random: own search 100, win check"] + [f"random: own search 100, matched {x:.2f}" for x in LEVELS]
 SCORES += ["random: other judges 100", "random: shared mistakes, own search", "random: shared mistakes, other judges"]
+SCORES += ["games: other judges 100", "games: PPO judges 100"]
 
 
 def grade(agent):
-    """An agent's scores (all but the last three), its moves in the random positions and its table as a judge there."""
+    """An agent's scores (all but the last five), and its moves and its table as a judge: in the random positions and in
+    those from own games."""
     experiment, game, method, i = agent
     network = f"{experiment}/{game}_{method}_{i}"
     checked = "search-wins" if game == "connect4" else "search"  # the search with the win check
@@ -27,6 +29,8 @@ def grade(agent):
     P, searches = search(network, positions, 100, 1000, command=checked)
     move = P.argmax(1)
     scores = [pick(right_moves(game, positions), move).mean()] + [own(N, move) for N, _ in searches]
+    scores += [own(search(network, positions, 100)[1][0][0], move)]
+    games = move, same_move(searches[0][0])
 
     positions = POSITIONS / f"{game}_random.set"
     P, searches = search(network, positions, 100, 1000)
@@ -35,18 +39,20 @@ def grade(agent):
     scores += [own(N, move) for N, _ in searches]
     scores += [own(search(network, positions, 100, command=checked)[1][0][0], move)]
     scores += [own(N, move) for N in matched(network, positions, 100, LEVELS)]
-    return scores, move, same_move(searches[0][0])
+    return scores, (move, same_move(searches[0][0])), games
 
 
 def grade_all():
     agents = [(e, g, m, i) for e, g in CONDITIONS for m in ("ppo", "az") for i in range(1, RUNS[e] + 1)]
     graded = dict(zip(agents, parallel(grade, agents)))
     lines = []
-    for agent, (scores, move, table) in graded.items():
+    for agent, (scores, (move, table), (game_move, _)) in graded.items():
         wrong = ~pick(right_moves(agent[1], POSITIONS / f"{agent[1]}_random.set"), move)
-        others = [pick(t, move) for a, (_, _, t) in graded.items() if a[:2] == agent[:2] and a != agent]
-        own, others = pick(table, move), np.mean(others, 0)
+        judges = {a: x for a, x in graded.items() if a[:2] == agent[:2] and a != agent}
+        own, others = pick(table, move), np.mean([pick(t, move) for _, (_, t), _ in judges.values()], 0)
         scores += [others.mean(), (own * wrong).mean(), (others * wrong).mean()]
+        seen = {a: pick(t, game_move).mean() for a, (_, _, (_, t)) in judges.items()}  # positions from own games
+        scores += [np.mean(list(seen.values())), np.mean([x for a, x in seen.items() if a[2] == "ppo"])]
         lines.append([*agent, *(f"{100 * x:.4f}" for x in scores)])
     write_csv("own_search.csv", ["experiment", "game", "method", "run", *SCORES], lines)
 
@@ -88,6 +94,7 @@ if __name__ == "__main__":
     parts = [("Random positions", "random", "", CONDITIONS)]
     parts += [("Random positions, win check", "random", ", win check", CONDITIONS[:2])]
     parts += [("Own games (Connect Four: win check)", "games", "", CONDITIONS)]
+    parts += [("Own games, no win check", "games", ", no win check", CONDITIONS[:2])]
     for name, where, check, conditions in parts:
         print(name)
         for e, g in conditions:
@@ -96,10 +103,14 @@ if __name__ == "__main__":
             print(title(e, g) + f"{text(gap(*true)):22}" + "".join(f"{text(gap(*s)):22}" for s in seen), end="")
             print(" " * 22 * bool(check) + ", ".join(f"{pairs(*true, *s)}/{RUNS[e] ** 2}" for s in seen))
 
-    print("\nOther agents as judges, random positions, 100 visits")
+    print("\nOther agents as judges, 100 visits: gap and pairs")
+    print(f"{'':25}{'random positions, all':31}{'own games, all':31}own games, PPO judges only")
     for e, g in CONDITIONS:
-        true, seen = scores(e, g, "random: accuracy"), scores(e, g, "random: other judges 100")
-        print(title(e, g) + f"{text(gap(*seen)):20}pairs {pairs(*true, *seen)}/{RUNS[e] ** 2}")
+        line = title(e, g)
+        for column in ("random: other judges 100", "games: other judges 100", "games: PPO judges 100"):
+            true, seen = scores(e, g, column.split(":")[0] + ": accuracy"), scores(e, g, column)
+            line += f"{text(gap(*seen))}  {pairs(*true, *seen)}/{RUNS[e] ** 2}".ljust(31)
+        print(line.rstrip())
 
     print("\nWhy: random positions, 100 visits")
     print(f"{'':25}{'accuracy':16}{'top probability':18}{'wrong moves that own search / others pick, too':48}", end="")
