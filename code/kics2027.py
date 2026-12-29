@@ -89,6 +89,9 @@ def numbers(same, tolerance, loss):
     for x in FOUR_MAIA:
         s = B.judged("visits100_B", same_move, [x]).mean(1)
         print(f"  채점기 {x} 하나만: 나머지 12개 중 {int(np.nansum(s > s[TOP])) + 1}위")
+    for name, use in (("정답이 하나뿐인", B.right == 1), ("정답이 둘 이상인", B.right > 1), ("최선이 무승부인(논문에는 없음)", B.drawn)):
+        s, t = same[:, use].mean(1), B.accuracy[:, use].mean(1)
+        print(f"  {name} 국면 {use.sum():,}개: 일치 채점 {100 * s[TOP]:.1f}점으로 {rank(s)}위, 실제 정답률 {100 * t[TOP]:.2f}%로 {rank(t)}위")
     for name, s in (("일치 채점", same), ("+개별 탐색", tolerance), ("+평균 손실", loss)):
         print(f"  {name}: 쌍별 정확도 {share(s, B)}, 순위상관 {rho(s, B):.2f}, 95% 신뢰구간 {bootstrap(B, s)}")
     print("평균 손실이 순서를 틀린 쌍:")
@@ -145,6 +148,7 @@ def numbers(same, tolerance, loss):
 CM = 1 / 2.54
 MAIA_COLOR, LEELA_COLOR, DARK, GRAY = "#2166AC", "#C8620F", "#222222", "#6B6B6B"
 OLD, NEW = "#7B3294", "#00783C"  # 일치 채점, 제안 기법
+SMALL, LARGE = 8.5, 9  # 그림 2, 3의 글자 크기(pt): 눈금과 범례, 축 제목. 본문은 9pt
 
 
 def set_style():
@@ -254,7 +258,8 @@ def figure2(same, loss):
     groups = [("1", 1, 1), ("2–3", 2, 3), ("4–8", 4, 8), ("9 이상", 9, 99)]
     uses = [(B.right >= low) & (B.right <= high) for _, low, high in groups]
     fig = plt.figure(figsize=(8.3 * CM, 4.0 * CM))
-    ax = fig.add_axes([0.135, 0.28, 0.855, 0.70])
+    ax = fig.add_axes([0.155, 0.33, 0.835, 0.65])
+    ax.tick_params(labelsize=SMALL)
     ax.axhspan(-31, 0, color="#F0F0F0", lw=0, zorder=0)
     ax.axhline(0, color=GRAY, lw=0.6, zorder=1)
     print("\n그림 2: Leela − Maia [95% 신뢰구간], 정답의 개수 1, 2–3, 4–8, 9 이상")
@@ -268,10 +273,10 @@ def figure2(same, loss):
     ax.set_xlim(-0.4, 3.35)
     ax.set_ylim(-29.5, 12)
     ax.set_yticks([-20, -10, 0, 10])
-    ax.set_xlabel("정답의 개수 (괄호 안은 국면 수)", labelpad=1.5)
-    ax.set_ylabel("Leela \u2212 Maia (%p)", labelpad=1)
-    ax.text(-0.30, -26.6, "회색: 순서가 뒤집힌 영역", fontsize=7, color=GRAY, va="center")
-    ax.legend(loc="lower left", bbox_to_anchor=(0.012, 0.10), fontsize=7.5, handlelength=1.9, labelspacing=0.25, borderaxespad=0.1)
+    ax.set_xlabel("정답의 개수 (괄호 안은 국면 수)", labelpad=1.5, fontsize=LARGE)
+    ax.set_ylabel("Leela \u2212 Maia (%p)", labelpad=1, fontsize=SMALL)
+    ax.text(-0.30, -26.6, "회색: 순서가 뒤집힌 영역", fontsize=8, color=GRAY, va="center")
+    ax.legend(loc="lower left", bbox_to_anchor=(0.012, 0.10), fontsize=8, handlelength=1.9, labelspacing=0.3, borderaxespad=0.1)
     save(fig, "fig2")
 
 
@@ -283,20 +288,21 @@ def figure3():
     for x0, game, title in ((0.115, "connect4", "커넥트포"), (0.585, "othello", "오셀로")):
         top, true, own = np.array([[float(r[k]) for k in ("top probability", "accuracy", "own search 100")] for r in table if r["game"] == game]).T
         print(f"  {title}({len(top)}개): 확신과 {stats.spearmanr(own, top).statistic:.2f}, 정답률과 {stats.spearmanr(own, true).statistic:.2f}")
-        ax = fig.add_axes([x0, 0.275, 0.405, 0.595])
+        ax = fig.add_axes([x0, 0.31, 0.405, 0.55])
+        ax.tick_params(labelsize=SMALL)
         ax.plot(top, own, "o", ms=3.6, mfc=OLD, mec="white", mew=0.3, zorder=4, label="자기 탐색 점수")
         ax.plot(top, true, "D", ms=3.0, mfc=DARK, mec="white", mew=0.3, zorder=3, label="실제 정답률")
         ax.set_xlim(30, 94)
         ax.set_xticks([40, 60, 80])
         ax.set_ylim(63, 90)
         ax.set_yticks([65, 75, 85])
-        ax.set_title(title, fontsize=8, pad=2.5, fontweight="bold")
+        ax.set_title(title, fontsize=LARGE, pad=2.5, fontweight="bold")
         if game == "connect4":
-            ax.set_ylabel("%", labelpad=0, rotation=0, y=0.92)
-            ax.legend(loc="upper left", bbox_to_anchor=(-0.03, 1.05), fontsize=7.5, handletextpad=0.1, labelspacing=0.2, borderaxespad=0.1)
+            ax.set_ylabel("%", labelpad=0, rotation=0, y=0.92, fontsize=SMALL)
+            ax.legend(loc="upper left", bbox_to_anchor=(-0.03, 1.05), fontsize=SMALL, handletextpad=0.1, labelspacing=0.2, borderaxespad=0.1)
         else:
             ax.set_yticklabels([])
-    fig.text(0.55, 0.055, "정책이 한 수에 준 평균 확률, 즉 확신 (%)", ha="center", va="center", fontsize=8)
+    fig.text(0.55, 0.065, "정책이 한 수에 준 평균 확률, 즉 확신 (%)", ha="center", va="center", fontsize=LARGE)
     save(fig, "fig3")
 
 
