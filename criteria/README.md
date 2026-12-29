@@ -1,8 +1,8 @@
 # Criteria written down before the results
 
-[`criteria.csv`](criteria.csv) lists the 50 criteria with their results: 40 were met, 10 were not. The last column gives the section of the paper that uses the result; it is empty where the paper does not mention it.
+[`criteria.csv`](criteria.csv) lists the 50 criteria with their results: 40 were met, 10 were not. The last column gives the section of the paper that uses the result; it is empty for the 13 that the paper leaves out for space. The intervals are those of the original runs; most come from random resampling, so their last digit can differ from the paper by 0.1.
 
-`plans/` holds the ten original plans, in Korean. All were written on 27 December 2026, each before the results that it concerns. They have no independent time stamp.
+`plans/` holds the ten original plans, in Korean, and [`plans_english/`](plans_english) their English translations. All plans were written on 27 December 2026, each before the results that it concerns. They have no independent time stamp.
 
 | Plan | About | Criteria | Met |
 |---|---|---|---|

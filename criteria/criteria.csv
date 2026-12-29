@@ -45,7 +45,7 @@ number,id,plan,experiment,criterion,"result (points; Connect Four, then Othello;
 44,N3,plans/plan5_new_chess_positions.md,Chess,New positions: no preference with the tolerance puts Leela ahead,"+2.4 [+1.7, +3.2]",yes,5.3
 45,N4,plans/plan5_new_chess_positions.md,Chess,New positions: the same-move rule puts Leela ahead where one move is right and behind where several are,"+5.9 [+4.5, +7.5], -20.9 [-22.5, -19.5]",yes,5.2
 46,N5,plans/plan5_new_chess_positions.md,Chess,New positions: mean loss puts Leela ahead,"loss smaller by 0.016 [0.011, 0.021]",yes,5.3
-47,O1,plans/plan6_chess_own_search.md,Chess,New positions: in drawn positions own search sees too little of Leela's lead,"bias -5.1 [-6.9, -3.4]",yes,
-48,O2,plans/plan6_chess_own_search.md,Chess,New positions: with nine or more right moves the bias favors Leela in won positions and Maia in drawn ones,"+16.9 [+15.8, +18.0], -19.3 [-24.3, -14.0]",yes,
+47,O1,plans/plan6_chess_own_search.md,Chess,New positions: in drawn positions own search sees too little of Leela's lead,"bias -5.1 [-6.9, -3.4]",yes,5.2
+48,O2,plans/plan6_chess_own_search.md,Chess,New positions: with nine or more right moves the bias favors Leela in won positions and Maia in drawn ones,"+16.9 [+15.8, +18.0], -19.3 [-24.3, -14.0]",yes,5.2
 49,L1,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 1,000 visits still put Leela behind","-10.5 [-13.2, -7.8]; true +3.8 [+2.5, +5.1]",yes,5.2
 50,L2,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 10,000 visits still put Leela behind","-5.2 [-7.7, -3.0]; true +3.8 [+2.5, +5.1]",yes,5.2

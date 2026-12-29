@@ -1,8 +1,10 @@
-numpy
-scipy
-matplotlib
+# The versions with which the numbers of the paper were checked, on Python 3.13.
+# Others work, too: pip install numpy scipy matplotlib
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
 
 # only for making the chess data again
 chess==1.11.2
-onnx
-onnxruntime
+onnx==1.24.0
+onnxruntime==1.29.0
