@@ -7,6 +7,7 @@
 """
 
 import tempfile
+from itertools import combinations
 from pathlib import Path
 
 import matplotlib as mpl
@@ -90,6 +91,11 @@ def numbers(same, tolerance, loss):
         print(f"  채점기 {x} 하나만: 나머지 12개 중 {int(np.nansum(s > s[TOP])) + 1}위")
     for name, s in (("일치 채점", same), ("+개별 탐색", tolerance), ("+평균 손실", loss)):
         print(f"  {name}: 쌍별 정확도 {share(s, B)}, 순위상관 {rho(s, B):.2f}, 95% 신뢰구간 {bootstrap(B, s)}")
+    print("평균 손실이 순서를 틀린 쌍:")
+    t, s = B.accuracy.mean(1), loss.mean(1)
+    for a, b in combinations(range(len(NETWORKS)), 2):
+        if t[a] != t[b] and (s[a] - s[b]) * (t[a] - t[b]) <= 0:
+            print(f"  {NETWORKS[a]}와 {NETWORKS[b]}: 정답률 차이 {100 * abs(t[a] - t[b]):.2f}%p")
     right = B.accuracy == 1
     print("손실: 정답 %.3f, 오답 %.2f" % (-np.nanmean(loss[right]), -np.nanmean(loss[~right])))
     distinct = np.mean([len({row[k] for row in B.chosen}) for k in range(len(B.results))])
@@ -113,7 +119,7 @@ def numbers(same, tolerance, loss):
     print("\n표 1(일치 채점 | +개별 탐색 | +평균 손실)")
     table = [("Maia 4개, 새로운 국면", B, same, tolerance, loss), ("Maia 4개, 1차 국면", A, four, *separate(A, FOUR_MAIA)),
              ("Leela 4개, 1차 국면", A, leela, *separate(A, LEELA))]
-    table += [(f"Stockfish 19, {n}", S, *(engine[S.name][k] for k in ("best", "tolerance", "loss"))) for n, S in (("1차 국면", A), ("추가 국면", C))]
+    table += [(f"Stockfish 19, {n}", S, *(engine[S.name][k] for k in ("best", "tolerance", "loss"))) for n, S in (("1차 국면", A), ("추가 국면(논문에는 없음)", C))]
     for name, S, *scores in table:
         print(f"  {name}:", " | ".join(share(s, S) for s in scores))
 
