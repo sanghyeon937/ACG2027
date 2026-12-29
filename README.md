@@ -25,8 +25,9 @@ python code/kics2027.py
 | Ⅱ장 3절의 두 학습 방식 200쌍과 4절 (i) | `python code/own_search.py` |
 | Ⅱ장 3절의 엔트로피 계수(75.1–75.6%, 17.9%p, 순위상관 0.01과 0.99) | `python code/entropy.py` |
 | 표 1의 보드게임 행, 4절의 700회 비교와 선호를 없앤 보정 | `python code/remedies.py` |
+| 요약과 Ⅲ장의 빔 예측(69%, 92%) | `python code/beam_prediction.py 데이터_폴더` |
 
-네 명령은 저장된 점수와 탐색 결과를 읽으며 각각 1분 안팎이 걸린다. 그림 1은 탐색 한 번을 다시 하므로 gcc가 필요하다(Windows에서는 WSL). Python 3.11 이상이면 되고 GPU는 필요 없다. 숫자를 확인한 패키지 버전은 `requirements.txt`에 있다.
+처음 네 명령은 저장된 점수와 탐색 결과를 읽으며 각각 1분 안팎이 걸린다. 빔 예측의 실측 데이터(DeepSense 6G)는 들어 있지 않으며, 받는 법은 `code/beam_prediction.py`의 첫머리에 있다. 그림 1은 탐색 한 번을 다시 하므로 gcc가 필요하다(Windows에서는 WSL). Python 3.11 이상이면 되고 GPU는 필요 없다. 숫자를 확인한 패키지 버전은 `requirements.txt`에 있다.
 
 `kics2027.py`를 뺀 스크립트의 출력, `data/README.md`, `criteria/`에 나오는 Sect., Fig., Table 번호는 이 논문이 아니라, 같은 실험을 더 길게 정리했으나 투고하지 않은 영문 원고의 번호다. `own_search.py`, `entropy.py`, `remedies.py`, `direct_games.py`에 `--run`을 붙이면 모든 에이전트를 신경망부터 다시 채점한다(코어 2개로 1–30분).
 
@@ -64,4 +65,4 @@ python code/kics2027.py
 
 ## 라이선스
 
-이 저장소의 모든 파일은 [MIT](LICENSE)이다. 체스 신경망([Maia](https://github.com/CSSLab/maia-chess), [Leela Chess Zero](https://github.com/LeelaChessZero/lc0)), 엔드게임 테이블([python-chess](https://github.com/niklasf/python-chess)), [Stockfish 19](https://stockfishchess.org)는 들어 있지 않으며 각자의 라이선스를 따른다.
+이 저장소의 모든 파일은 [MIT](LICENSE)이다. 체스 신경망([Maia](https://github.com/CSSLab/maia-chess), [Leela Chess Zero](https://github.com/LeelaChessZero/lc0)), 엔드게임 테이블([python-chess](https://github.com/niklasf/python-chess)), [Stockfish 19](https://stockfishchess.org), 빔 예측의 실측 데이터([DeepSense 6G](https://www.deepsense6g.net))는 들어 있지 않으며 각자의 라이선스를 따른다.
