@@ -170,26 +170,32 @@ def chess():
         ("Four Maia judges (10,000)", "four Maia, same move, 10000", "o", BLUE),
         ("Four Leela judges (100)", "four Leela, same move, 100", "s", ORANGE),
         ("Stockfish, best move", "Stockfish, best move", "^", GRAY),
+        ("Stockfish, ChessBench rule", "Stockfish, ChessBench rule", "^", GRAY),
         "Separate searches",
         ("Four Maia judges, tolerance", "four Maia, tolerance", "o", BLUE),
         ("Four Maia judges, mean loss", "four Maia, mean loss", "o", BLUE),
+        ("Four Leela judges, tolerance", "four Leela, tolerance", "s", ORANGE),
+        ("Four Leela judges, mean loss", "four Leela, mean loss", "s", ORANGE),
         ("Stockfish, tolerance", "Stockfish, tolerance", "^", GRAY),
         ("Stockfish, mean loss", "Stockfish, mean loss", "^", GRAY),
     ]
     n = len(lines)
-    fig = plt.figure(figsize=(4.8, 2.2))
+    fig = plt.figure(figsize=(4.8, 2.56))
     for x0, part, title in ((0.325, "drawn", "Drawn positions"), (0.695, "won", "Won positions")):
-        ax = fig.add_axes([x0, 0.16, 0.235, 0.715], xlim=(-21, 17), ylim=(-0.6, n - 0.4), yticks=[])
+        ax = fig.add_axes([x0, 0.137, 0.235, 0.756], xlim=(-21, 17), ylim=(-0.6, n - 0.4), yticks=[])
         side = blend(ax.transAxes, ax.transData)
         ax.axvspan(-21, 0, color=SHADE, lw=0, zorder=0)
         ax.axvline(0, color=GRAY, lw=0.6, zorder=1)
         ax.axvline(table[part, "exact"][0], ls=(0, (3, 2)), lw=0.7, color=GRAY, zorder=1)
         ax.text(0, 1.03, title, transform=ax.transAxes, fontsize=8, va="bottom")
-        for i, line in enumerate(lines):
-            if isinstance(line, str) or (part, line[1]) not in table:
+        for y, line in zip(range(n - 1, -1, -1), lines):
+            if isinstance(line, str):
                 continue
             _, key, marker, color = line
-            y, (mean, low, high, right) = n - 1 - i, table[part, key]
+            if (part, key) not in table:  # 10,000 visits: drawn positions only
+                ax.text(1.16, y, "\u2013", transform=side, ha="right", va="center", fontsize=7)
+                continue
+            mean, low, high, right = table[part, key]
             fill = "white" if "mean loss" in key else color  # mean loss is not in accuracy points
             style = dict(fmt=marker, ms=3.5, mfc=fill, mec=color, ecolor=color, elinewidth=0.9, mew=0.8, zorder=3)
             ax.errorbar(mean, y, xerr=[[mean - low], [high - mean]], **style)

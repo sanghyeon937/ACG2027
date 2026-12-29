@@ -18,7 +18,7 @@ SET is A, B, C or D; the results go to data/chess/. Options:
 """
 
 import argparse, gzip, math, struct, zlib
-import chess, numpy as np, onnx, onnxruntime
+import chess, numpy as np, onnxruntime
 from onnx import TensorProto, helper, numpy_helper
 from chess_data import HERE, NETWORKS, load_positions, save_moves, save_table, write
 

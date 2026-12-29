@@ -30,7 +30,7 @@ python code/own_search.py
 | Sects. 5.2 and 5.3, Tables 2 and 4, Fig. 3: chess | `python code/chess_results.py` | |
 | Figs. 1 to 3, and how many agents play *b* (Sect. 1) | `python code/figures.py` | |
 
-The same commands print the numbers of Sects. 4 and 6. They read stored scores and searches and take less than a minute. With `--run`, a command grades all agents again from their networks and writes the scores in `results/` anew (times on two cores). `--run` and Fig. 1 need gcc; on Windows, use WSL. Python 3.11 or later, no GPU. `requirements.txt` holds the versions with which the numbers were checked.
+The same commands print the numbers of Sects. 4 and 6. They read stored scores and searches and take about a minute or less. With `--run`, a command grades all agents again from their networks and writes the scores in `results/` anew (times on two cores). `--run` and Fig. 1 need gcc; on Windows, use WSL. Python 3.11 or later, no GPU. `requirements.txt` holds the versions with which the numbers were checked.
 
 ## Folders
 

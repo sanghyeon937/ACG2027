@@ -38,14 +38,14 @@ Endgames with four pieces, kings included. The letter in a file name is the set 
 | `moves_*.csv` | moves of the 13 networks, without search | `search.py moves A` |
 | `top_probability_A.csv` | mean probability of these moves | the same command |
 | `moves_C_value.csv` | their moves with the best value one move ahead | `search.py moves C --by-value` |
-| `visits100_*.npz` | visits of every move; set A: all 13 networks, B: four Maia judges, D: nine | `search.py visits A` |
+| `visits100_*.npz` | visits of every move; sets A and B: all 13 networks, D: the nine Maia networks | `search.py visits A` |
 | `visits500_A.npz`, `visits1000_A.npz` | longer searches of the four Maia judges | `search.py visits A --visits 500` |
 | `visits10000_A.npz` | the same in the drawn positions, 0 elsewhere | `… --visits 10000 --drawn` |
 | `visits100_A_equal.npz` | nine Maia judges with equal probabilities for all moves | `… --equal` |
 | `visits500_A_equal.npz`, `values500_A_equal.npz` | the same for the four, with the mean values | `… --visits 500 --equal` |
 | `visits100_A_temperature1.359.npz` | policy temperature of Leela Chess Zero, drawn positions | `… --temperature 1.359 --drawn` |
 | `moves_A_empty.csv`, `visits100_A_empty.npz` | Maia 1100 and 1900 with empty inputs for earlier positions | `… --empty` |
-| `separate25_*.npz` | value of every move after a separate search, four Maia judges | `search.py separate A --visits 25` |
+| `separate25_*.npz` | value of every move after a separate search, four Maia judges; set A: also the four Leela networks | `search.py separate A --visits 25` |
 | `stockfish_*.csv` | Stockfish 19: best move at depth 20, value of every move (centipawns; `#`: moves to mate) | `stockfish.py values A` |
 | `games.csv` | games from 120 won positions of set C against Stockfish; the networks play their most probable move (`policy`) or the one with the best value (`value`) | `stockfish.py games` |
 
@@ -53,13 +53,13 @@ The four Maia judges are 1100, 1300, 1500 and 1900; `--judges` chooses them. An 
 
 `chess_positions.py` draws sets A, B and C. Set D comes from the first chess plan; its program is in the full record.
 
-The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed with the programs here and give the same scores as the original runs, from which all other files come. One exception: with equal probabilities, random differences of 0.1% break ties, so every run is another sample. After 500 visits, with the tolerance, the original run gave a gap of +1.5 [+0.8, +2.2] (criterion M3); the one stored here gives +1.0 [+0.3, +1.7].
+The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed with the programs here and give the same scores as the original runs, from which all other files come. The separate searches of the four Leela judges have no original run; they were added on 29 December 2026 and computed twice, on an x86 and an ARM processor, with the same results. One exception: with equal probabilities, random differences of 0.1% break ties, so every run is another sample. After 500 visits, with the tolerance, the original run gave a gap of +1.5 [+0.8, +2.2] (criterion M3); the one stored here gives +1.0 [+0.3, +1.7].
 
 ## ../results/
 
 | File | Contents |
 |---|---|
-| `own_search.csv` | Experiments 1 and 2: accuracy and scores of every agent in %, on positions from the agents' own games (`games`) and on random ones (`random`) |
+| `own_search.csv` | Experiments 1 and 2: accuracy and scores of every agent in %, on positions from the agents' own games (`games`; in Connect Four with the win check unless the column says otherwise) and on random ones (`random`) |
 | `entropy.csv` | accuracy, mean top probability and own-search score of the 90 PPO agents in % |
 | `direct_games.csv` | games between every pair of agents: won, drawn and lost by the first |
 | `remedies.npz` | Experiment 3: for every rule the scores of 36 agents (rows) from 36 judges (columns), own search on the diagonal |
