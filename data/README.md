@@ -17,7 +17,7 @@ A file holds the weights of a fully connected network with two hidden layers as 
 
 ## positions/
 
-`*_random.set`: 12,000 positions per game from random play, used in every experiment. `*_exp1_games.set`, `*_exp2_games.set`: positions from the agents' games against themselves. Positions whose moves all have the same result are left out.
+`*_random.set`: 12,000 positions per game from random play, used in every experiment. `*_exp1_games.set`, `*_exp2_games.set`: positions from the agents' games against themselves, 500 per agent (a few repeated ones are left out); the moves are sampled from the agent's policy, after up to 20 random ones (16 in Othello). Positions whose moves all have the same result are left out.
 
 72 bytes per position: stones of the side to move and of the opponent (two 64-bit integers), number of stones, of right moves and of legal moves, best result (four 32-bit integers), and the exact result of every move (forty 8-bit integers: 1 win, 0 draw, −1 loss, −9 or less: not legal).
 

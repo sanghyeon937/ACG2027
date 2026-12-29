@@ -1,6 +1,7 @@
 """Draws the three figures of the paper into figures/ from the stored results.
 
-Fig. 1 repeats one search with 100 visits, so it needs gcc.
+Fig. 1 repeats one search with 100 visits, so it needs gcc. The script also prints how many of the other agents play
+its move b (Sect. 1).
 
   python code/figures.py
 """
@@ -27,11 +28,15 @@ mpl.rcParams.update({"xtick.major.size": 3, "ytick.major.size": 3, "legend.frame
 
 def position():
     """Fig. 1: a Connect Four position, and what the judge sees of its two winning moves"""
+    judge = "exp1/connect4_az_7"
+    others = [x for m in ("az", "ppo") for i in range(1, 9) if (x := f"exp1/connect4_{m}_{i}") != judge]
     record = np.fromfile(POSITIONS / "connect4_random.set", np.uint8).reshape(-1, 72)[3920]
     with tempfile.TemporaryDirectory() as folder:
         file = Path(folder) / "position.set"
         record.tofile(file)
-        P, N, Q = rows("exp1/connect4_az_7", "search", file, 100)[0].reshape(3, 7)
+        P, N, Q = rows(judge, "search", file, 100)[0].reshape(3, 7)
+        played = [search(x, file, 1)[0].argmax() for x in others]  # their most probable moves
+    print(f"Sect. 1: {played.count(4)} of the {len(others)} other agents play b")
     stones = [int(x) for x in record[:16].view("<u8")]
     has = lambda side, c, r: stones[side] >> (7 * c + r) & 1
     h = 1.3
