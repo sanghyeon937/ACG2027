@@ -38,9 +38,9 @@ def rho(score, S):
     return stats.spearmanr(score.mean(1), S.accuracy.mean(1)).statistic
 
 
-def share(score, S):
-    """쌍별 정확도: 신경망 13개의 모든 쌍 가운데 실제 정답률 순서를 맞힌 비율"""
-    right, total = pairs(score, S, S.all, every=True)
+def share(score, S, use=None):
+    """쌍별 정확도: 신경망 13개의 모든 쌍 가운데 실제 정답률 순서를 맞힌 비율. use: 쓸 국면(없으면 전부)"""
+    right, total = pairs(score, S, S.all if use is None else use, every=True)
     return f"{100 * right / total:.1f}% ({right}/{total})"
 
 
@@ -63,9 +63,9 @@ def judge_accuracy(S, judges):
     return [100 * np.mean([same_move(n)[r == r.max()].sum() for n, r in zip(table[x], S.results)]) for x in judges]
 
 
-def played_only(S, judges=FOUR_MAIA):
+def played_only(S, judges=FOUR_MAIA, name="separate25_B"):
     """둔 수만 탐색할 때의 점수: 최선의 가치 대신, 모든 채점기가 채점하는 신경망들의 평균을 기준으로 삼는다"""
-    tables, common, out = load_table(f"separate25_{S.name}", S.positions), [x not in judges for x in NETWORKS], []
+    tables, common, out = load_table(name, S.positions), [x not in judges for x in NETWORKS], []
     for x in judges:
         v = S.score(tables[x])
         v -= v[common].mean(0)
@@ -103,15 +103,32 @@ def numbers(same, tolerance, loss):
     others = lambda x: np.array(NETWORKS) != x
     print("채점기를 하나만 쓸 때:", ", ".join(f"{part(B.judged('visits100_B', same_move, [x]), others(x)):.0f}% → {part(separate(B, [x])[1], others(x)):.0f}%" for x in FOUR_MAIA))
     print("1위 신경망을 뺄 때: %.0f%% → %.0f%%" % (part(same, others(NETWORKS[TOP])), part(loss, others(NETWORKS[TOP]))))
-    wins = [sum(r["network"] == x and r["play"] == "policy" and r["result"] == "win" for r in R.read("games")) for x in NETWORKS]
-    print("Stockfish와 둔 120판의 승수:", ", ".join(f"{x} {w}" for x, w in zip(NETWORKS, wins)))
+    leela = B.judged("visits100_B", same_move, LEELA)
+    leela_loss = played_only(B, LEELA, "separate25_B_played")
+    print("채점기를 Leela 4개로 바꿀 때(둔 수만 탐색): %s → %s, 실제 1위는 일치 채점으로 %d위, 평균 손실로 %d위"
+          % (share(leela, B), share(leela_loss, B), rank(leela.mean(1)), rank(leela_loss.mean(1))))
 
-    print("\n[1차 국면]")
+    print("\n[이길 수 있는 국면에서 Stockfish와 둔 120판] 승수 | 승리를 한 번도 놓치지 않은 판 | 그중 끝내지 못한 판")
+    games = R.read("games_won")
+    wins = [sum(r["network"] == x and r["result"] == "win" for r in games) for x in NETWORKS]
+    kept = [[r["result"] for r in games if r["network"] == x and not r["first lost at move"]] for x in NETWORKS]
+    for x, w, k in sorted(zip(NETWORKS, wins, kept), key=lambda row: -len(row[2])):
+        print(f"  {x:10} {w:3} | {len(k):3} | {len(k) - k.count('win'):2}")
+    top = kept[TOP]
+    print("  실제 1위가 끝내지 못한 판:", ", ".join(f"{k} {top.count(k)}" for k in ("repeat", "fifty", "unfinished")))
+    for name, scores in (("새로운", (B.accuracy, same, loss)), ("1차", (A.accuracy, A.judged("visits100_A", same_move), separate(A, FOUR_MAIA)[1]))):
+        print(f"  {name} 국면의 점수와 승수의 순위상관(논문에는 없음): 정답률 %.2f, 일치 채점 %.2f, 평균 손실 %.2f"
+              % tuple(stats.spearmanr(s.mean(1), wins).statistic for s in scores))
+
+    print("\n[1차 국면과 추가 국면]")
     engine = {S.name: R.stockfish(S) for S in (A, C)}
     four, leela = A.judged("visits100_A", same_move), A.judged("visits100_A", same_move, LEELA)
-    for name, s in (("Leela 채점기", leela), ("Stockfish의 최선 수", engine["A"]["best"])):
-        print(f"  {name}: 실제 1위를 {rank(s.mean(1))}위로 평가, Leela − Maia {gap(s, A.all)}")
-    print("  Stockfish 최선 수의 정답률 %.1f%%" % (100 * engine["A"]["right"]))
+    for name, s, S in (("Leela 채점기, 1차", leela, A), ("Stockfish의 최선 수, 1차", engine["A"]["best"], A), ("Stockfish의 최선 수, 추가", engine["C"]["best"], C)):
+        print(f"  {name}: 실제 1위를 {rank(s.mean(1))}위로 평가, Leela − Maia {gap(s, S.all)}")
+    for name, S in (("1차", A), ("추가", C)):
+        x = engine[S.name]
+        print(f"  최선이 무승부인 {name} 국면 {S.drawn.sum()}개, Stockfish(최선 수의 정답률 {100 * x['right']:.1f}%): "
+              f"일치 {share(x['best'], S, S.drawn)}, 손실 {share(x['loss'], S, S.drawn)}")
     print("  최선이 무승부인 국면, 10,000회: Leela − Maia", gap(A.judged("visits10000_A", same_move), A.drawn), "실제", gap(A.accuracy, A.drawn))
     print("  일치 채점 100회", share(four, A), "| 500회", share(A.judged("visits500_A", same_move), A))
     print("  선호를 없앤 탐색(Maia 9개, 같은 수, 100회): Leela − Maia", gap(A.judged("visits100_A_equal", same_move, MAIA), A.all), "실제", gap(A.accuracy, A.all))
@@ -119,9 +136,9 @@ def numbers(same, tolerance, loss):
     print("\n표 1(일치 채점 | +개별 탐색 | +평균 손실)")
     table = [("Maia 4개, 새로운 국면", B, same, tolerance, loss), ("Maia 4개, 1차 국면", A, four, *separate(A, FOUR_MAIA)),
              ("Leela 4개, 1차 국면", A, leela, *separate(A, LEELA))]
-    table += [(f"Stockfish 19, {n}", S, *(engine[S.name][k] for k in ("best", "tolerance", "loss"))) for n, S in (("1차 국면", A), ("추가 국면(논문에는 없음)", C))]
+    table += [(f"Stockfish 19, {n}", S, *(engine[S.name][k] for k in ("best", "tolerance", "loss"))) for n, S in (("1차 국면", A), ("추가 국면(표에는 없음)", C))]
     for name, S, *scores in table:
-        print(f"  {name}:", " | ".join(share(s, S) for s in scores))
+        print(f"  {name}:", " | ".join(share(s, S) for s in scores), f"| 실제 1위는 {rank(scores[0].mean(1))}위 → {rank(scores[-1].mean(1))}위")
 
 
 # ---------------------------------------------------------------- 그림

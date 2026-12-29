@@ -50,6 +50,7 @@ python code/kics2027.py
 | 체스 국면 | `code/chess_positions.py` |
 | 체스 신경망의 수와 탐색 | `code/chess_search.py` |
 | Stockfish: 최선 수, 가치, 대국 | `code/chess_stockfish.py` |
+| 대국을 다시 두어, 이긴 국면을 끝까지 지켰는지 확인 | `code/chess_replay.py` |
 
 사용법은 각 프로그램의 첫머리에 있다. 체스 프로그램에는 `requirements.txt`의 마지막 세 패키지가 필요하다. 학습은 반올림의 작은 차이도 키우므로 프로세서나 컴파일러가 다르면 같은 시드에서도 신경망이 조금 달라진다. 논문의 숫자는 저장된 신경망으로 확인한다.
 

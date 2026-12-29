@@ -15,12 +15,13 @@ SET is A, B, C or D; the results go to data/chess/. Options:
   --temperature T   visits: policy temperature
   --empty           moves, visits: leave the inputs for earlier positions empty instead of repeating the oldest one
   --drawn           visits: only positions whose best result is a draw (the others get 0)
+  --played          separate: only the moves that the 13 networks play (the others get NaN); enough for the ranking
 """
 
 import argparse, gzip, math, struct, zlib
 import chess, numpy as np, onnxruntime
 from onnx import TensorProto, helper, numpy_helper
-from chess_data import HERE, NETWORKS, load_positions, save_moves, save_table, write
+from chess_data import HERE, NETWORKS, load_moves, load_positions, save_moves, save_table, write
 
 WEIGHTS = HERE / "chess_networks"
 C_PUCT = 1.5
@@ -345,12 +346,15 @@ def choose_by_value(network, boards, options=None):
     return [moves[int(np.argmax(v))] for moves, v in zip(options, values)]
 
 
-def separate(network, boards, visits):
-    """value of every move for the side that plays it, after a separate search; if it ends the game, its result"""
-    values, places = after_moves(boards, [list(b.legal_moves) for b in boards])
+def separate(network, boards, visits, played=None):
+    """value of every move for the side that plays it, after a separate search; if it ends the game, its result.
+    played: for every position the moves to search; the others get NaN"""
+    options = [[m for m in b.legal_moves if not played or m.uci() in played[i]] for i, b in enumerate(boards)]
+    values, places = after_moves(boards, options)
     for (i, k, _), (_, W) in zip(places, search(network, [c for *_, c in places], visits)):
         values[i][k] = -W.sum() / visits
-    return np.concatenate(values)
+    found = [dict(zip(moves, v)) for moves, v in zip(options, values)]
+    return np.array([x.get(m, np.nan) for x, b in zip(found, boards) for m in b.legal_moves], np.float32)
 
 
 def equal(seed):
@@ -371,7 +375,7 @@ if __name__ == "__main__":
     a.add_argument("--judges", nargs="+", metavar="NAME", choices=NETWORKS, default=NETWORKS)
     a.add_argument("--visits", type=int, default=100)
     a.add_argument("--temperature", type=float, default=1)
-    for option in ("--by-value", "--equal", "--empty", "--drawn"):
+    for option in ("--by-value", "--equal", "--empty", "--drawn", "--played"):
         a.add_argument(option, action="store_true")
     a = a.parse_args()
     positions = load_positions(a.set)
@@ -388,7 +392,8 @@ if __name__ == "__main__":
     for judge in a.judges:
         network = Network(judge)
         if a.command == "separate":
-            save_table(f"separate{a.visits}_{name}", judge, separate(network, boards, a.visits))
+            played = [set(row) for row in zip(*load_moves(a.set).values())] if a.played else None
+            save_table(f"separate{a.visits}_{name}" + "_played" * a.played, judge, separate(network, boards, a.visits, played))
             continue
         prior = lambda *x: probabilities(*x, a.temperature)
         if a.equal:

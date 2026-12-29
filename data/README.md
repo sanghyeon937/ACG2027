@@ -46,14 +46,16 @@ Endgames with four pieces, kings included. The letter in a file name is the set 
 | `visits100_A_temperature1.359.npz` | policy temperature of Leela Chess Zero, drawn positions | `… --temperature 1.359 --drawn` |
 | `moves_A_empty.csv`, `visits100_A_empty.npz` | Maia 1100 and 1900 with empty inputs for earlier positions | `… --empty` |
 | `separate25_*.npz` | value of every move after a separate search, four Maia judges; set A: also the four Leela networks | `search.py separate A --visits 25` |
+| `separate25_B_played.npz` | set B, the four Leela judges: only the moves that the 13 networks play, NaN elsewhere | `… separate B --visits 25 --played` |
 | `stockfish_*.csv` | Stockfish 19: best move at depth 20, value of every move (centipawns; `#`: moves to mate) | `stockfish.py values A` |
 | `games.csv` | games from 120 won positions of set C against Stockfish; the networks play their most probable move (`policy`) or the one with the best value (`value`) | `stockfish.py games` |
+| `games_won.csv` | the `policy` games played again: how many moves of the network started from a won position and kept it won, the first move that did not, and whether the last position was still won (1) | `replay.py` |
 
 The four Maia judges are 1100, 1300, 1500 and 1900; `--judges` chooses them. An `.npz` file has one array per judge, with the positions and moves in the order of `positions_*.csv`. A game ends with `win` or `loss` of the network, `draw` (stalemate or too few pieces), `repeat` (a position three times), `fifty` (50-move rule) or `unfinished` (after 75 moves of the network).
 
 `chess_positions.py` draws sets A, B and C. Set D comes from the first chess plan; its program is in the full record.
 
-The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed with the programs here and give the same scores as the original runs, from which all other files come. The separate searches of the four Leela judges have no original run; they were added on 29 December 2026 and computed twice, on an x86 and an ARM processor, with the same results. One exception: with equal probabilities, random differences of 0.1% break ties, so every run is another sample. After 500 visits, with the tolerance, the original run gave a gap of +1.5 [+0.8, +2.2] (criterion M3); the one stored here gives +1.0 [+0.3, +1.7].
+The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed with the programs here and give the same scores as the original runs, from which all other files come. The separate searches of the four Leela judges have no original run; they were added on 29 December 2026 and computed twice, on an x86 and an ARM processor, with the same results. `separate25_B_played.npz` and `games_won.csv` were added on the same day, after all other results and without a criterion; the replay gave the result and length of every stored game. One exception: with equal probabilities, random differences of 0.1% break ties, so every run is another sample. After 500 visits, with the tolerance, the original run gave a gap of +1.5 [+0.8, +2.2] (criterion M3); the one stored here gives +1.0 [+0.3, +1.7].
 
 ## ../results/
 
