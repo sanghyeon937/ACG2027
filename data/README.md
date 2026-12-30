@@ -75,7 +75,7 @@ Full-board chess (Sect. 6 of the paper), made by `code/chess_full_board.py` with
 | `stockfish.json` | for every position Stockfish's best move and its win probability after every move that an agent plays, 200,000 nodes each |
 | `match_*.json` | points of the judge in 100 games against a network without search: first the 50 openings as White, then as Black |
 | `agents.csv` | strength and grades of the 16 agents, the values of Fig. 2 (mean loss with a minus sign) |
-| `table2.csv` | Table 2 of the paper: for each kind of judges, rule and group of agents the pairs in the right order, as a number and in %, with the 95% interval; the last eight rows are the judges with the search of Leela Chess Zero (`chess_full_board_checks.py table`) |
+| `table2.csv` | Table 2 of the paper without its last two columns: for each kind of judges, rule and group of agents the pairs in the right order, as a number and in %, with the 95% interval; the last eight rows are the judges with the search of Leela Chess Zero (`chess_full_board_checks.py table`) |
 
 `full_board_first_run/` holds the first run of this experiment, by [plan 8](../criteria/plans_english/plan8_full_board.md). The paper does not use it, because the networks got wrong inputs: nothing told them whether castling was possible, castling was read from the output of another move, and the current position stood in for the earlier ones. So the networks hardly ever castled. The formats are the same, except that openings and positions are given as FEN and the moves of the games start after the opening. `programs/` holds the two programs with which it was made, `report.txt` what they printed at the end. `full_board_pilot/` holds the pilot that plan 8 mentions, with the same fault and in the same formats: 3,120 games, 650 positions, Stockfish 18 as the judge with 100,000 nodes for the best move and 50,000 for each value. `chess_full_board.py report --folder NAME` still reads both.
 
@@ -92,6 +92,19 @@ Five older chess programs without a network join the round robin of `full_board/
 | `judge_fruit.json`, `judge_crafty.json` | these programs as judges: for every position the best move and the expected score of it and of every move that an agent plays |
 | `first_reading/` | the program of plan 10 as it ran first, with Crafty's values read from the wrong side where White moves, and its report ([why](../criteria/README.md)) |
 
+## searching_networks/
+
+Networks that search before they move, as agents (Sect. 6 of the paper), by [plan 11](../criteria/plans_english/plan11_searching_networks.md); made by `code/chess_searching_networks.py`. Twelve networks (all but 752187) play the most visited move of their search with 100 visits. For the endgames, the searches in `chess/visits100_A.npz` and `visits100_B.npz` are enough.
+
+| File | Contents |
+|---|---|
+| `tournament.json`, `tournament_moves.txt.gz` | their round robin: the first 20 openings of `full_board/tournament.json` and 2,640 games, in the same format |
+| `moves.json` | the moves of the twelve in the 1,950 positions of `full_board/` |
+| `values25_JUDGE.npz` | network judges: value (from -1 to 1) of the moves that no agent of `full_board/` plays, after separate searches with 25 visits; `positions` and `values` as in `old_programs/` |
+| `stockfish.json` | the same by Stockfish 19: `{move: expected score from 0 to 1}` for every position, 200,000 nodes each |
+| `values400_JUDGE.npz` | the four Maia judges: value of every move that the twelve networks play, after separate searches with 400 visits; `positions` and `values` as above |
+| `endgamesA400_JUDGE.npz`, `endgamesB400_JUDGE.npz` | the same for the endgames: value of the moves that the 13 networks play after a search with 100 visits, NaN elsewhere; positions and moves in the order of `chess/positions_A.csv` and `positions_B.csv` |
+| `as_planned/` | the program as plan 11 names it, before a correction of its report ([why](../criteria/README.md)) |
 ## ../results/
 
 | File | Contents |

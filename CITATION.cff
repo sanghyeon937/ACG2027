@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this code or these data, please cite the paper.
 title: "Who Judges the Player? Code, networks, positions and results"
 type: software
-version: "2.0"
+version: "2.1"
 license: MIT
 repository-code: https://github.com/sanghyeon937/ACG2027
 authors:

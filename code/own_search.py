@@ -1,4 +1,4 @@
-"""An agent's own search as the judge: Sect. 7 and Fig. 3a (Experiments 1 and 2, 56 agents).
+"""An agent's own search as the judge: Sect. 7 and Fig. 3b (Experiments 1 and 2, 56 agents).
 
 python code/own_search.py          prints the numbers from results/own_search.csv
 python code/own_search.py --run    grades all agents again and writes that file (gcc, about 30 minutes on two cores)
@@ -89,7 +89,7 @@ if __name__ == "__main__":
         print(f"{100 * legal.mean():.0f} visits in separate searches with 100 visits per move")
     print(f"Connect Four positions in which some move wins at once: {100 * wins_at_once():.0f}%")
 
-    print("\nFig. 3a: AlphaZero-style minus PPO in points [95% interval], and correctly ordered pairs")
+    print("\nFig. 3b: AlphaZero-style minus PPO in points [95% interval], and correctly ordered pairs")
     print(f"{'':25}{'true':22}{'own search, 100':22}{'own search, 1,000':22}pairs")
     parts = [("Random positions", "random", "", CONDITIONS)]
     parts += [("Random positions, win check", "random", ", win check", CONDITIONS[:2])]

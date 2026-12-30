@@ -80,7 +80,7 @@ def position():
 
 
 def own_search():
-    """Fig. 3: a) AlphaZero-style minus PPO, true and as seen by own search; b) the entropy coefficient"""
+    """Fig. 3: a) the entropy coefficient; b) AlphaZero-style minus PPO, true and as seen by own search"""
     table = read_csv("own_search.csv")
 
     def scores(e, g, column):
@@ -104,18 +104,18 @@ def own_search():
 
     n, bottom, top = len(lines), 0.245, 0.885
     fig = plt.figure(figsize=(4.8, 2.36))
-    ax = fig.add_axes([0.24, bottom, 0.305, top - bottom], xlim=(-11, 14), ylim=(-0.6, n - 0.4), yticks=[])
+    ax = fig.add_axes([0.625, bottom, 0.305, top - bottom], xlim=(-11, 14), ylim=(-0.6, n - 0.4), yticks=[])
     side, left = blend(ax.transAxes, ax.transData), blend(fig.transFigure, ax.transData)
     ax.axvspan(-11, 0, color=SHADE, lw=0, zorder=0)
     ax.axvline(0, color=GRAY, lw=0.6, zorder=1)
     for i, x in enumerate(lines):
         y = n - 1 - i
         if isinstance(x, str):
-            ax.text(0.004, y, x, transform=left, ha="left", va="center", fontsize=7.5, fontweight="bold")
+            ax.text(0.389, y, x, transform=left, ha="left", va="center", fontsize=7.5, fontweight="bold")
             continue
         name, g, true, own, more, right = x
         color = BLUE if g == "connect4" else ORANGE
-        ax.text(0.231, y, name, transform=left, ha="right", va="center", fontsize=7.5)
+        ax.text(0.616, y, name, transform=left, ha="right", va="center", fontsize=7.5)
         for q, fmt, c, size, z in ((true, "D", DARK, 3.3, 4), (own, "o", color, 3.7, 3)):
             bar = [[q[0] - q[1]], [q[2] - q[0]]]
             ax.errorbar(q[0], y, xerr=bar, fmt=fmt, ms=size, mfc=c, mec=c, ecolor=c, elinewidth=0.8, zorder=z)
@@ -130,7 +130,7 @@ def own_search():
     table = read_csv("entropy.csv")
     coefficients = sorted({r["coefficient"] for r in table}, key=float)
     x = [float(c) for c in coefficients]
-    ax = fig.add_axes([0.735, bottom, 0.25, top - bottom], ylim=(64, 88), yticks=[65, 70, 75, 80, 85])
+    ax = fig.add_axes([0.074, bottom, 0.25, top - bottom], ylim=(64, 88), yticks=[65, 70, 75, 80, 85])
     for g, color, x0, y0 in (("othello", ORANGE, 0.0052, 80.2), ("connect4", BLUE, 0.0115, 65.9)):
         mean = lambda column: [
             np.mean([float(r[column]) for r in table if (r["game"], r["coefficient"]) == (g, c)]) for c in coefficients
@@ -146,7 +146,7 @@ def own_search():
     ax.minorticks_off()
     ax.set_xlabel("Entropy coefficient (PPO)", labelpad=2)
     ax.set_ylabel("Accuracy, score (%)", labelpad=2)
-    for x0, letter, title in ((0.004, "a", "Two training methods"), (0.665, "b", "One training setting")):
+    for x0, letter, title in ((0.004, "a", "One training setting"), (0.389, "b", "Two training methods")):
         fig.text(x0, 0.957, letter, fontweight="bold", fontsize=9, va="center")
         fig.text(x0 + 0.031, 0.957, title, fontsize=8, va="center")
     marks = [("D", DARK, DARK, 3.6, "exact answer"), ("o", GRAY, GRAY, 4, "own search, 100 visits")]
