@@ -6,7 +6,7 @@ its move b (Sect. 1).
   python code/figures.py
 """
 
-import tempfile
+import csv, tempfile
 import matplotlib as mpl
 
 mpl.use("Agg")
@@ -80,7 +80,7 @@ def position():
 
 
 def own_search():
-    """Fig. 2: a) AlphaZero-style minus PPO, true and as seen by own search; b) the entropy coefficient"""
+    """Fig. 3: a) AlphaZero-style minus PPO, true and as seen by own search; b) the entropy coefficient"""
     table = read_csv("own_search.csv")
 
     def scores(e, g, column):
@@ -154,68 +154,47 @@ def own_search():
     handles = [Line2D([], [], ls="none", marker=m, ms=s, mfc=f, mec=e, label=t) for m, f, e, s, t in marks]
     place = dict(loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.022))
     fig.legend(handles=handles, fontsize=7.5, handletextpad=0.2, columnspacing=1.6, **place)
-    fig.savefig(OUT / "fig2_own_search.pdf", metadata=NO_DATE)
+    fig.savefig(OUT / "fig3_own_search.pdf", metadata=NO_DATE)
 
 
-def chess():
-    """Fig. 3: Leela minus Maia by judge and rule, in drawn and in won positions"""
-    columns = ("gap", "low", "high", "pairs right")
-    table = {(r["positions"], r["judge"]): [float(r[k]) for k in columns] for r in read_csv("chess.csv")}
-    lines = [
-        ("Exact answer", "exact", "D", DARK),
-        "Same-move rule",
-        ("Own search (100 visits)", "own search, 100", "v", DARK),
-        ("Nine Maia judges (100)", "nine Maia, same move, 100", "o", BLUE),
-        ("Four Maia judges (1,000)", "four Maia, same move, 1000", "o", BLUE),
-        ("Four Maia judges (10,000)", "four Maia, same move, 10000", "o", BLUE),
-        ("Four Leela judges (100)", "four Leela, same move, 100", "s", ORANGE),
-        ("Stockfish, best move", "Stockfish, best move", "^", GRAY),
-        ("Stockfish, ChessBench rule", "Stockfish, ChessBench rule", "^", GRAY),
-        "Separate searches",
-        ("Four Maia judges, tolerance", "four Maia, tolerance", "o", BLUE),
-        ("Four Maia judges, mean loss", "four Maia, mean loss", "o", BLUE),
-        ("Four Leela judges, tolerance", "four Leela, tolerance", "s", ORANGE),
-        ("Four Leela judges, mean loss", "four Leela, mean loss", "s", ORANGE),
-        ("Stockfish, tolerance", "Stockfish, tolerance", "^", GRAY),
-        ("Stockfish, mean loss", "Stockfish, mean loss", "^", GRAY),
-    ]
-    n = len(lines)
-    fig = plt.figure(figsize=(4.8, 2.56))
-    for x0, part, title in ((0.325, "drawn", "Drawn positions"), (0.695, "won", "Won positions")):
-        ax = fig.add_axes([x0, 0.137, 0.235, 0.756], xlim=(-21, 17), ylim=(-0.6, n - 0.4), yticks=[])
-        side = blend(ax.transAxes, ax.transData)
-        ax.axvspan(-21, 0, color=SHADE, lw=0, zorder=0)
-        ax.axvline(0, color=GRAY, lw=0.6, zorder=1)
-        ax.axvline(table[part, "exact"][0], ls=(0, (3, 2)), lw=0.7, color=GRAY, zorder=1)
-        ax.text(0, 1.03, title, transform=ax.transAxes, fontsize=8, va="bottom")
-        for y, line in zip(range(n - 1, -1, -1), lines):
-            if isinstance(line, str):
-                continue
-            _, key, marker, color = line
-            if (part, key) not in table:  # 10,000 visits: drawn positions only
-                ax.text(1.16, y, "\u2013", transform=side, ha="right", va="center", fontsize=7)
-                continue
-            mean, low, high, right = table[part, key]
-            fill = "white" if "mean loss" in key else color  # mean loss is not in accuracy points
-            style = dict(fmt=marker, ms=3.5, mfc=fill, mec=color, ecolor=color, elinewidth=0.9, mew=0.8, zorder=3)
-            ax.errorbar(mean, y, xerr=[[mean - low], [high - mean]], **style)
-            ax.text(1.16, y, f"{right:.0f}", transform=side, ha="right", va="center", fontsize=7)
-        ax.text(1.115, n - 0.42, "Pairs\nright", transform=side, ha="center", va="bottom", fontsize=7, linespacing=0.95)
-        ax.spines["left"].set_visible(False)
-        ax.set_xticks([-20, -10, 0, 10])
-        ax.set_xlabel("Leela minus Maia (points)", labelpad=2)
-        if part == "drawn":
-            left = blend(fig.transFigure, ax.transData)
-            for y, line in zip(range(n - 1, -1, -1), lines):
-                if isinstance(line, str):
-                    ax.text(0.004, y, line, transform=left, ha="left", va="center", fontsize=7.5, fontweight="bold")
-                else:
-                    ax.text(0.316, y, line[0], transform=left, ha="right", va="center", fontsize=7.5)
-    fig.savefig(OUT / "fig3_chess.pdf", metadata=NO_DATE)
+def full_board():
+    """Fig. 2: strength in the round robin and the grades of three kinds of judges by two rules"""
+    folder = HERE / "data" / "full_board"
+    with open(folder / "agents.csv", newline="") as f:
+        table = list(csv.DictReader(f))
+    with open(folder / "table2.csv", newline="") as f:
+        right = {x["judges and rule"]: float(x["right pairs (%)"]) for x in csv.DictReader(f) if x["agents"] == "16 agents"}
+    looks = {"Maia": ("o", BLUE, 3.9), "Leela": ("s", ORANGE, 3.7), "Stockfish": ("^", DARK, 4.4)}
+    judges = [("four Maia", "Maia", "Maia judges"), ("two Leela", "Leela", "Leela judges"), ("Stockfish", "Stockfish", "Stockfish as judge")]
+    fig, axes = plt.subplots(2, 3, figsize=(4.8, 2.72), sharex=True, sharey="row")
+    fig.subplots_adjust(left=0.098, right=0.995, top=0.92, bottom=0.196, wspace=0.08, hspace=0.13)
+    for row, rule in zip(axes, ("same move", "mean loss")):
+        for ax, (judge, kin, title) in zip(row, judges):
+            sign = 1 if rule == "same move" else -1  # stored as minus the loss
+            strength = np.array([float(r["points among all agents (%)"]) for r in table])
+            grade = np.array([float(r[f"{judge}, {rule}"]) for r in table])
+            for family, (marker, color, size) in looks.items():
+                use = np.array([r["family"] == family for r in table])
+                fill = color if family == kin else "white"
+                ax.plot(strength[use], sign * grade[use], marker, ms=size, mfc=fill, mec=color, mew=0.9, ls="none")
+            corner = (0.97, 0.95, "top", "right") if (judge, rule) == ("four Maia", "same move") else (0.97, 0.06, "bottom", "right")
+            share = right[f"{title.removesuffix(' as judge')}, {rule}"]
+            ax.text(*corner[:2], f"pairs right: {int(share + 0.5)}%", transform=ax.transAxes, fontsize=7, va=corner[2], ha=corner[3])
+            if rule == "same move":
+                ax.set_title(title, fontsize=8, loc="left", pad=3)
+            ax.margins(0.07, 0.1)
+        row[0].set_ylabel("Same move (%)" if rule == "same move" else "Mean loss (points)", labelpad=2)
+    axes[1, 0].set_yticks([1, 2, 3, 4])
+    axes[1, 0].invert_yaxis()
+    fig.supxlabel("Points in the round robin (%)", fontsize=7.5, x=0.55, y=0.08)
+    handles = [Line2D([], [], ls="none", marker=m, ms=s, mfc=c, mec=c, label=k) for k, (m, c, s) in looks.items()]
+    fig.legend(handles=handles, fontsize=7.5, ncol=3, loc="lower center", bbox_to_anchor=(0.55, -0.025), handletextpad=0.1, columnspacing=1.6)
+    fig.savefig(OUT / "fig2_full_board.pdf", metadata=NO_DATE)
+    return fig
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     position()
+    full_board()
     own_search()
-    chess()

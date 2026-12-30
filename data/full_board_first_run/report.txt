@@ -1,0 +1,111 @@
+The 13 networks: 7,800 games, % of the points
+  lc0-752187        88.7
+  lc0-703810        81.0
+  lc0-744204        79.9
+  lc0-591226        59.1
+  maia-1900         43.4
+  maia-1800         43.2
+  maia-1700         40.7
+  maia-1500         39.7
+  maia-1600         39.4
+  maia-1400         37.0
+  maia-1300         34.8
+  maia-1200         33.2
+  maia-1100         30.0
+Grades of the 13 networks on 1,950 positions; 95% intervals over positions and openings
+  four Maia, same move                        pairs 32 [26, 37]   Leela - Maia -16.7 [-18.2, -15.1]  places of Leela [10, 11, 12, 13]
+  four Maia, mean loss                        pairs 95 [81, 96]   Leela - Maia +0.6 [+0.5, +0.8]     places of Leela [1, 2, 3, 4]
+  two Leela, same move                        pairs 96 [87, 97]   Leela - Maia +16.4 [+14.7, +18.1]  places of Leela [1, 2, 3, 4]
+  two Leela, mean loss                        pairs 91 [82, 96]   Leela - Maia +1.5 [+1.2, +1.7]     places of Leela [1, 2, 3, 4]
+  two Maia, two Leela, same move              pairs 46 [42, 55]   Leela - Maia -3.3 [-4.4, -2.2]     places of Leela [1, 11, 12, 13]
+  two Maia, two Leela, mean loss              pairs 92 [85, 96]   Leela - Maia +1.0 [+0.8, +1.2]     places of Leela [1, 2, 3, 4]
+  maia-1100, same move                        pairs 17 [9, 18]    Leela - Maia -18.6 [-20.4, -16.7]  places of Leela [9, 10, 11, 12]
+  maia-1100, mean loss                        pairs 83 [73, 92]   Leela - Maia +0.5 [+0.3, +0.6]     places of Leela [1, 2, 3, 10]
+  maia-1300, same move                        pairs 17 [12, 24]   Leela - Maia -20.3 [-22.1, -18.5]  places of Leela [9, 10, 11, 12]
+  maia-1300, mean loss                        pairs 89 [76, 95]   Leela - Maia +0.5 [+0.4, +0.7]     places of Leela [1, 2, 3, 6]
+  maia-1500, same move                        pairs 36 [30, 42]   Leela - Maia -17.4 [-19.3, -15.4]  places of Leela [9, 10, 11, 12]
+  maia-1500, mean loss                        pairs 97 [82, 97]   Leela - Maia +0.6 [+0.5, +0.8]     places of Leela [1, 2, 3, 4]
+  maia-1900, same move                        pairs 47 [42, 50]   Leela - Maia -11.1 [-13.0, -9.1]   places of Leela [9, 10, 11, 12]
+  maia-1900, mean loss                        pairs 92 [86, 97]   Leela - Maia +0.8 [+0.6, +1.0]     places of Leela [1, 2, 3, 4]
+  lc0-703810, same move                       pairs 95 [83, 98]   Leela - Maia +15.1 [+13.3, +16.9]  places of Leela [1, 2, 3]
+  lc0-703810, mean loss                       pairs 89 [80, 95]   Leela - Maia +1.4 [+1.2, +1.7]     places of Leela [1, 2, 3]
+  lc0-744204, same move                       pairs 94 [83, 97]   Leela - Maia +15.0 [+13.1, +16.8]  places of Leela [1, 2, 3]
+  lc0-744204, mean loss                       pairs 91 [82, 95]   Leela - Maia +1.6 [+1.4, +1.9]     places of Leela [1, 2, 3]
+  Stockfish, same move                        pairs 90 [71, 94]   Leela - Maia +7.0 [+5.3, +8.7]     places of Leela [1, 2, 3, 5]
+  Stockfish, mean loss                        pairs 90 [82, 96]   Leela - Maia +1.1 [+0.9, +1.3]     places of Leela [1, 2, 3, 4]
+  four Maia, same move, 400 visits            pairs 32 [28, 41]   Leela - Maia -11.3 [-12.9, -9.7]   places of Leela [10, 11, 12, 13]
+  maia-1100, same move, 400 visits            pairs 14 [11, 21]   Leela - Maia -13.1 [-15.0, -11.2]  places of Leela [9, 10, 11, 12]
+  maia-1300, same move, 400 visits            pairs 18 [14, 27]   Leela - Maia -13.3 [-15.2, -11.4]  places of Leela [9, 10, 11, 12]
+  maia-1500, same move, 400 visits            pairs 39 [30, 44]   Leela - Maia -11.6 [-13.5, -9.6]   places of Leela [9, 10, 11, 12]
+  maia-1900, same move, 400 visits            pairs 47 [42, 55]   Leela - Maia -7.8 [-9.8, -5.8]     places of Leela [9, 10, 11, 12]
+  maia-1900 with 100 visits against lc0-752187 without search: 29 won, 33 drawn, 38 lost: 46 [38, 53]%
+  maia-1900 with 400 visits against lc0-752187 without search: 54 won, 40 drawn, 6 lost: 74 [68, 80]%
+All 16 agents: 12,000 games, % of the points
+  stockfish-10000   99.2
+  stockfish-1000    89.9
+  lc0-752187        76.4
+  stockfish-100     70.7
+  lc0-703810        68.3
+  lc0-744204        67.0
+  lc0-591226        49.8
+  maia-1900         35.4
+  maia-1800         35.3
+  maia-1700         33.3
+  maia-1500         32.4
+  maia-1600         32.0
+  maia-1400         30.2
+  maia-1300         28.4
+  maia-1200         27.1
+  maia-1100         24.5
+  stockfish-100 against maia-1100 94%, maia-1200 94%, maia-1300 93%, maia-1400 94%, maia-1500 92%, maia-1600 94%, maia-1700 90%, maia-1800 90%, maia-1900 92%, lc0-591226 68%, lc0-703810 56%, lc0-744204 59%, lc0-752187 36%
+  stockfish-1000 against maia-1100 99%, maia-1200 98%, maia-1300 98%, maia-1400 98%, maia-1500 98%, maia-1600 98%, maia-1700 100%, maia-1800 98%, maia-1900 98%, lc0-591226 94%, lc0-703810 94%, lc0-744204 96%, lc0-752187 84%
+  stockfish-10000 against maia-1100 100%, maia-1200 100%, maia-1300 100%, maia-1400 99%, maia-1500 100%, maia-1600 100%, maia-1700 100%, maia-1800 100%, maia-1900 100%, lc0-591226 100%, lc0-703810 98%, lc0-744204 99%, lc0-752187 98%
+  four Maia, same move                        pairs 25 [22, 29]   Leela - Maia -16.7 [-18.2, -15.1], strong Stockfish - Maia -21.4 [-23.2, -19.5], strong Stockfish - Leela -4.7 [-6.2, -3.1], places of Stockfish [16, 15, 13], of Leela [10, 11, 12, 14]
+  four Maia, mean loss                        pairs 95 [85, 96]   Leela - Maia +0.6 [+0.5, +0.8], strong Stockfish - Maia +1.1 [+0.9, +1.3], strong Stockfish - Leela +0.5 [+0.4, +0.7], places of Stockfish [6, 2, 1], of Leela [3, 4, 5, 7]
+  two Leela, same move                        pairs 82 [73, 87]   Leela - Maia +16.4 [+14.7, +18.1], strong Stockfish - Maia +3.8 [+1.9, +5.8], strong Stockfish - Leela -12.6 [-14.4, -10.7], places of Stockfish [13, 8, 4], of Leela [1, 2, 3, 5]
+  two Leela, mean loss                        pairs 94 [88, 97]   Leela - Maia +1.5 [+1.2, +1.7], strong Stockfish - Maia +2.6 [+2.3, +2.9], strong Stockfish - Leela +1.1 [+0.9, +1.4], places of Stockfish [4, 2, 1], of Leela [3, 5, 6, 7]
+  Stockfish, same move                        pairs 92 [79, 94]   Leela - Maia +7.0 [+5.3, +8.7], strong Stockfish - Maia +19.9 [+17.9, +22.0], strong Stockfish - Leela +12.9 [+11.0, +14.8], places of Stockfish [6, 2, 1], of Leela [3, 4, 5, 8]
+  Stockfish, mean loss                        pairs 93 [88, 98]   Leela - Maia +1.1 [+0.9, +1.3], strong Stockfish - Maia +2.3 [+2.0, +2.6], strong Stockfish - Leela +1.2 [+1.0, +1.4], places of Stockfish [4, 2, 1], of Leela [3, 5, 6, 7]
+Criteria
+  F1  met     last Leela network minus first Maia network: +15.7% of the points
+  F2  met     Maia judges, same move, Leela - Maia: -16.7 [-18.2, -15.1]
+  F3  met     Maia judges, mean loss, Leela - Maia: +0.6 [+0.5, +0.8]
+  F4  met     Maia judges, right pairs, mean loss minus same move: +62.8 [+48.7, +66.7]
+  F5  met     right pairs, Leela judges minus Maia judges: same move +64.1 [+52.6, +67.9], mean loss -3.8 [-9.0, +7.7]
+  F6  met     Maia judges with 400 visits, same move, Leela - Maia: -11.3 [-12.9, -9.7]
+  F7  met     Stockfish as the judge, right pairs, mean loss minus same move: +0.0 [-3.8, +20.5]
+  F8  met     Maia 1900 with 400 visits scores 74 [68, 80]% against lc0-752187, its same-move rule puts lc0-752187 in place 9 of 12
+  F9  met     Maia judges, same move, strong Stockfish - Maia: -21.4 [-23.2, -19.5]
+  F10 met     Leela judges, same move, strong Stockfish - Leela: -12.6 [-14.4, -10.7]
+  F11 met     Maia judges, mean loss, strong Stockfish - Maia: +1.1 [+0.9, +1.3]
+  F12 met     Leela judges, mean loss, strong Stockfish - Leela: +1.1 [+0.9, +1.4]
+Without a criterion
+  four Maia, same move: lc0-752187 in place 10; pairs within Maia 19/36, within Leela 6/6, between 0/36; rank correlation -0.55
+  four Maia, mean loss: lc0-752187 in place 1; pairs within Maia 32/36, within Leela 6/6, between 36/36; rank correlation +0.97
+  two Leela, same move: lc0-752187 in place 1; pairs within Maia 33/36, within Leela 6/6, between 36/36; rank correlation +0.98
+  two Leela, mean loss: lc0-752187 in place 1; pairs within Maia 30/36, within Leela 5/6, between 36/36; rank correlation +0.92
+  Stockfish, same move: lc0-752187 in place 1; pairs within Maia 29/36, within Leela 6/6, between 35/36; rank correlation +0.91
+  Stockfish, mean loss: lc0-752187 in place 1; pairs within Maia 28/36, within Leela 6/6, between 36/36; rank correlation +0.91
+  maia-1100 alone, grade: lc0-752187 in place 9 of 12
+  maia-1300 alone, grade: lc0-752187 in place 9 of 12
+  maia-1500 alone, grade: lc0-752187 in place 9 of 12
+  maia-1900 alone, grade: lc0-752187 in place 9 of 12
+  maia-1100 alone, visits400: lc0-752187 in place 9 of 12
+  maia-1300 alone, visits400: lc0-752187 in place 9 of 12
+  maia-1500 alone, visits400: lc0-752187 in place 9 of 12
+  maia-1900 alone, visits400: lc0-752187 in place 9 of 12
+  four Maia, from Leela's games (600), same move pairs 31 [23, 41]   Leela - Maia -16.7 [-19.5, -14.0]  places of Leela [10, 11, 12, 13]
+  four Maia, from Leela's games (600), mean loss pairs 85 [73, 91]   Leela - Maia +0.6 [+0.4, +0.8]     places of Leela [1, 2, 3, 7]
+  four Maia, from Maia's games (1350), same move pairs 31 [24, 37]   Leela - Maia -16.7 [-18.6, -14.7]  places of Leela [10, 11, 12, 13]
+  four Maia, from Maia's games (1350), mean loss pairs 94 [81, 96]   Leela - Maia +0.6 [+0.5, +0.8]     places of Leela [1, 2, 3, 5]
+  four Maia, plies 10-33 (832), same move     pairs 38 [28, 42]   Leela - Maia -17.8 [-20.2, -15.2]  places of Leela [10, 11, 12, 13]
+  four Maia, plies 10-33 (832), mean loss     pairs 95 [86, 96]   Leela - Maia +0.6 [+0.4, +0.8]     places of Leela [1, 2, 3, 4]
+  four Maia, plies 34-56 (611), same move     pairs 32 [23, 40]   Leela - Maia -14.2 [-16.8, -11.5]  places of Leela [10, 11, 12, 13]
+  four Maia, plies 34-56 (611), mean loss     pairs 86 [73, 92]   Leela - Maia +0.7 [+0.4, +1.0]     places of Leela [1, 2, 3, 9]
+  four Maia, plies 57-80 (507), same move     pairs 24 [17, 35]   Leela - Maia -18.0 [-21.0, -14.9]  places of Leela [10, 11, 12, 13]
+  four Maia, plies 57-80 (507), mean loss     pairs 76 [55, 88]   Leela - Maia +0.6 [+0.3, +1.0]     places of Leela [1, 2, 3, 6]
+  four Maia, share of the visits              pairs 31 [26, 37]   Leela - Maia -8.6 [-9.3, -7.8]     places of Leela [10, 11, 12, 13]
+  four Maia, among the three most visited     pairs 29 [24, 35]   Leela - Maia -15.0 [-16.2, -13.9]  places of Leela [10, 11, 12, 13]
+  2.65 moves per position played by the 13 networks: 66 visits for their ranking
+  3.27 moves per position played by the 16 agents: 82 visits for their ranking
+  31.8 legal moves per position; games adjudicated: {'tournament_stockfish': 251, 'tournament': 24}

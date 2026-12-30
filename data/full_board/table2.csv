@@ -1,0 +1,27 @@
+judges and rule,agents,right pairs,pairs,right pairs (%),from (%),to (%)
+"Maia judges, same move",13 networks,28,78,35.9,29.5,42.3
+"Maia judges, same move",16 agents,34,120,28.3,24.2,32.5
+the same with 400 visits,13 networks,32,78,41.0,35.9,46.2
+the same with 400 visits,16 agents,39,120,32.5,29.2,35.8
+"Leela judges, same move",13 networks,74,78,94.9,89.7,98.7
+"Leela judges, same move",16 agents,104,120,86.7,80.8,90.0
+"two Maia and two Leela, same move",13 networks,45,78,57.7,51.3,64.1
+"two Maia and two Leela, same move",16 agents,51,120,42.5,38.3,46.7
+"Stockfish, same move",13 networks,72,78,92.3,88.5,97.4
+"Stockfish, same move",16 agents,113,120,94.2,90.8,97.5
+"Maia judges, mean loss",13 networks,76,78,97.4,87.2,98.7
+"Maia judges, mean loss",16 agents,116,120,96.7,89.2,97.5
+"Leela judges, mean loss",13 networks,72,78,92.3,83.3,96.2
+"Leela judges, mean loss",16 agents,113,120,94.2,88.3,96.7
+"two Maia and two Leela, mean loss",13 networks,73,78,93.6,84.6,97.4
+"two Maia and two Leela, mean loss",16 agents,114,120,95.0,89.2,97.5
+"Stockfish, mean loss",13 networks,73,78,93.6,84.6,96.2
+"Stockfish, mean loss",16 agents,115,120,95.8,88.3,96.7
+"Maia, search of lc0, same move",13 networks,30,78,38.5,32.1,43.6
+"Maia, search of lc0, same move",16 agents,36,120,30.0,26.7,34.2
+"Maia, search of lc0, mean loss",13 networks,72,78,92.3,84.6,97.4
+"Maia, search of lc0, mean loss",16 agents,112,120,93.3,87.5,96.6
+"Leela, search of lc0, same move",13 networks,75,78,96.2,91.0,98.7
+"Leela, search of lc0, same move",16 agents,108,120,90.0,84.2,91.7
+"Leela, search of lc0, mean loss",13 networks,70,78,89.7,82.1,94.9
+"Leela, search of lc0, mean loss",16 agents,111,120,92.5,87.5,95.8

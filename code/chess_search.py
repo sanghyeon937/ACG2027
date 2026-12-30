@@ -1,7 +1,9 @@
 """Chess networks (Maia, Leela) and their PUCT search.
 
 The search is that of two_games.c: Q + 1.5 P sqrt(1 + sum of visits) / (1 + visits), with Q = 0 for unvisited moves.
-The networks run in onnxruntime, without a GPU. chess_download.py fetches them.
+The networks run in onnxruntime, without a GPU. chess_download.py fetches them. They get the inputs that Leela Chess
+Zero gives them (compared in chess_inputs_check.py). Four-piece positions count as set up by hand: the current position
+stands in for the earlier ones, also in Leela Chess Zero. With game=True the boards hold the moves of a game.
 
   python code/chess_search.py moves SET          the moves that the networks choose without search
   python code/chess_search.py visits SET         how often each judge visits every move
@@ -184,38 +186,72 @@ def number_moves():
 NUMBER, PLANE_OF_MOVE = number_moves()
 
 
-def move_number(move, white):
-    """the board is flipped if Black is to move"""
-    a, b = (move.from_square, move.to_square) if white else (move.from_square ^ 56, move.to_square ^ 56)
+def move_number(move, board):
+    """the board is flipped if Black is to move; castling is coded as the king taking its own rook"""
+    a, b = move.from_square, move.to_square
+    if board.is_castling(move):
+        b = a | 7 if b > a else a & 56
+    if not board.turn:
+        a, b = a ^ 56, b ^ 56
     piece = chess.piece_symbol(move.promotion) if move.promotion and move.promotion != chess.KNIGHT else ""
     return NUMBER[chess.SQUARE_NAMES[a] + chess.SQUARE_NAMES[b] + piece]
 
 
-def pieces(b):
-    """one bitboard per kind of piece: white pawns, knights, bishops, rooks, queens, king, then Black's"""
+def pieces(b, repeated=False):
+    """one bitboard per kind of piece: white pawns, knights, bishops, rooks, queens, king, then Black's; the last one is
+    full if the position has occurred before in the game"""
     kinds = (b.pawns, b.knights, b.bishops, b.rooks, b.queens, b.kings)
-    return np.array([k & b.occupied_co[side] for side in (chess.WHITE, chess.BLACK) for k in kinds], np.uint64)
+    boards = [k & b.occupied_co[side] for side in (chess.WHITE, chess.BLACK) for k in kinds]
+    return np.array([*boards, chess.BB_ALL if repeated else 0], np.uint64)
+
+
+def repeated(b, times=2):
+    """has this position occurred so often in the game?"""
+    return b.halfmove_clock >= 4 * (times - 1) and b.is_repetition(times)
+
+
+def drawn(b):
+    """third occurrence of a position or fifty moves of both sides without a capture or a pawn move"""
+    return repeated(b, 3) or b.halfmove_clock >= 100 and not b.is_checkmate()
+
+
+def past(board):
+    """the last eight positions of a game, newest first; nothing stands in for those before the first move"""
+    out, undone = [pieces(board, repeated(board))], []
+    while board.move_stack and len(out) < 8:
+        undone.append(board.pop())
+        out.append(pieces(board, repeated(board)))
+    if len(out) < 8 and board.board_fen() == chess.STARTING_BOARD_FEN:
+        out += [np.zeros(13, np.uint64)] * (8 - len(out))
+    while undone:
+        board.push(undone.pop())
+    return out
+
+
+def castling(b):
+    """may the side to move castle on the queen's side and on the king's side, and may the other side?"""
+    rights, us = b.clean_castling_rights(), 0 if b.turn else 56
+    return [rights >> square & 1 for square in (us, us + 7, 56 - us, 63 - us)]
 
 
 def encode(items, empty=False):
-    """The 112 input planes. items: (pieces of the last positions, newest first; White to move?; half-move clock).
+    """The 112 input planes. items: (pieces of the last positions, newest first; board).
     With fewer than eight positions the oldest one is repeated, or, if empty, the planes stay empty."""
     n = len(items)
-    boards = np.zeros((n, 8, 12), np.uint64)
-    black, clock = np.zeros(n, bool), np.zeros(n, np.float32)
-    for i, (history, white, half_moves) in enumerate(items):
+    boards, x = np.zeros((n, 8, 13), np.uint64), np.zeros((n, 112, 8, 8), np.float32)
+    for i, (history, b) in enumerate(items):
         for t in range(8):
             if t < len(history) or not empty:
                 boards[i, t] = history[min(t, len(history) - 1)]
-        black[i], clock[i] = not white, half_moves
+        if b.castling_rights:
+            x[i, 104:108] = np.array(castling(b))[:, None, None]
+        x[i, 108], x[i, 109] = not b.turn, b.halfmove_clock
+    black = np.array([not b.turn for _, b in items])
     if black.any():
         flipped = boards[black].byteswap()
-        boards[black] = np.concatenate([flipped[:, :, 6:], flipped[:, :, :6]], 2)
-    bits = np.unpackbits(boards.view(np.uint8).reshape(n, 8, 12, 8), axis=-1, bitorder="little")
-    x = np.zeros((n, 112, 8, 8), np.float32)
-    for t in range(8):
-        x[:, 13 * t : 13 * t + 12] = bits.reshape(n, 8, 12, 8, 8)[:, t]
-    x[:, 108], x[:, 109], x[:, 111] = black[:, None, None], clock[:, None, None], 1
+        boards[black] = np.concatenate([flipped[:, :, 6:12], flipped[:, :, :6], flipped[:, :, 12:]], 2)
+    bits = np.unpackbits(boards.view(np.uint8).reshape(n, 8, 13, 8), axis=-1, bitorder="little")
+    x[:, :104], x[:, 111] = bits.reshape(n, 104, 8, 8), 1
     return x
 
 
@@ -239,8 +275,8 @@ def finished(board, moves):
     return 0.0 if board.is_insufficient_material() else None
 
 
-def probabilities(scores, moves, white, temperature=1):
-    s = scores[[move_number(m, white) for m in moves]] / temperature
+def probabilities(scores, moves, board, temperature=1):
+    s = scores[[move_number(m, board) for m in moves]] / temperature
     s = np.exp(s - s.max())
     return s / s.sum()
 
@@ -253,35 +289,36 @@ def back(path, value):
         node.W[k] += value
 
 
-def search(network, boards, visits, prior=probabilities, empty=False, batch=256):
+def search(network, boards, visits, prior=probabilities, empty=False, batch=256, game=False):
     """visits and sum of values of every move, position by position, in the order of legal_moves in python-chess"""
     out = []
     for start in range(0, len(boards), batch):
         first = boards[start : start + batch]
-        roots, planes = [Node(b) for b in first], [pieces(b) for b in first]
-        p, _ = network(encode([([x], b.turn, b.halfmove_clock) for x, b in zip(planes, first)], empty))
+        roots, planes = [Node(b) for b in first], [past(b) if game else [pieces(b)] for b in first]
+        p, _ = network(encode(list(zip(planes, first)), empty))
         for root, b, scores in zip(roots, first, p):
-            root.P = prior(scores, root.moves, b.turn)
+            root.P = prior(scores, root.moves, b)
         for _ in range(visits):
             waiting = []
             for root, board, x in zip(roots, first, planes):
-                b, node, path, history = board.copy(stack=False), root, [], [x]
+                b = board.copy(stack=game and board.halfmove_clock)  # enough to notice repeated positions
+                node, path, history = root, [], x[::-1]
                 seen = {b._transposition_key()}
                 while True:
                     Q = np.divide(node.W, node.N, out=np.zeros_like(node.W), where=node.N > 0)
                     k = int(np.argmax(Q + C_PUCT * node.P * math.sqrt(1 + node.N.sum()) / (1 + node.N)))
                     path.append((node, k))
                     b.push(node.moves[k])
-                    history.append(pieces(b))
+                    history.append(pieces(b, game and repeated(b)))
                     key = b._transposition_key()
-                    if key in seen:  # a repeated position counts as a draw
+                    if key in seen or game and drawn(b):  # a position repeated in the search counts as a draw
                         back(path, 0.0)
                         break
                     seen.add(key)
                     if node.child[k] is None:
                         node.child[k] = new = Node(b)
                         if new.result is None:
-                            waiting.append((path, new, b.turn, (history[:-9:-1], b.turn, b.halfmove_clock)))
+                            waiting.append((path, new, (history[:-9:-1], b)))
                             break
                     node = node.child[k]
                     if node.result is not None:
@@ -289,8 +326,8 @@ def search(network, boards, visits, prior=probabilities, empty=False, batch=256)
                         break
             if waiting:
                 p, v = network(encode([item for *_, item in waiting], empty))
-                for (path, node, white, _), scores, value in zip(waiting, p, v):
-                    node.P = prior(scores, node.moves, white)
+                for (path, node, (_, b)), scores, value in zip(waiting, p, v):
+                    node.P = prior(scores, node.moves, b)
                     back(path, float(value))
         out += [(root.N, root.W) for root in roots]
     return out
@@ -300,13 +337,13 @@ def batches(items, size=256):
     return (items[i : i + size] for i in range(0, len(items), size))
 
 
-def choose(network, boards, options=None, empty=False):
+def choose(network, boards, options=None, empty=False, game=False):
     """the most probable move, without search; options: the moves to choose from (default: all legal moves)"""
     moves = []
     for part in batches(list(zip(boards, options or [list(b.legal_moves) for b in boards]))):
-        p, _ = network(encode([([pieces(b)], b.turn, b.halfmove_clock) for b, _ in part], empty))
+        p, _ = network(encode([(past(b) if game else [pieces(b)], b) for b, _ in part], empty))
         for (b, legal), scores in zip(part, p):
-            moves.append(legal[int(np.argmax(scores[[move_number(m, b.turn) for m in legal]]))])
+            moves.append(legal[int(np.argmax(scores[[move_number(m, b) for m in legal]]))])
     return moves
 
 
@@ -314,20 +351,20 @@ def top_probability(network, boards):
     """mean probability of the most probable move"""
     top = []
     for part in batches(boards):
-        p, _ = network(encode([([pieces(b)], b.turn, b.halfmove_clock) for b in part]))
-        top += [probabilities(scores, list(b.legal_moves), b.turn).max() for b, scores in zip(part, p)]
+        p, _ = network(encode([([pieces(b)], b) for b in part]))
+        top += [probabilities(scores, list(b.legal_moves), b).max() for b, scores in zip(part, p)]
     return np.mean(top)
 
 
-def after_moves(boards, options):
+def after_moves(boards, options, game=False):
     """Plays every move of the options. Returns its value where it ends the game, and the other positions to evaluate
     as (number of the board, number of the move, position)."""
     values, places = [np.zeros(len(moves), np.float32) for moves in options], []
     for i, (b, moves) in enumerate(zip(boards, options)):
         for k, m in enumerate(moves):
-            c = b.copy(stack=False)
+            c = b.copy(stack=game)
             c.push(m)
-            result = finished(c, list(c.legal_moves))
+            result = 0.0 if game and drawn(c) else finished(c, list(c.legal_moves))
             if result is None:
                 places.append((i, k, c))
             else:
@@ -340,18 +377,18 @@ def choose_by_value(network, boards, options=None):
     options = options or [list(b.legal_moves) for b in boards]
     values, places = after_moves(boards, options)
     for part in batches(places):
-        _, v = network(encode([([pieces(c), pieces(boards[i])], c.turn, c.halfmove_clock) for i, _, c in part]))
+        _, v = network(encode([([pieces(c), pieces(boards[i])], c) for i, _, c in part]))
         for (i, k, _), value in zip(part, v):
             values[i][k] = -value
     return [moves[int(np.argmax(v))] for moves, v in zip(options, values)]
 
 
-def separate(network, boards, visits, played=None):
+def separate(network, boards, visits, played=None, game=False):
     """value of every move for the side that plays it, after a separate search; if it ends the game, its result.
     played: for every position the moves to search; the others get NaN"""
     options = [[m for m in b.legal_moves if not played or m.uci() in played[i]] for i, b in enumerate(boards)]
-    values, places = after_moves(boards, options)
-    for (i, k, _), (_, W) in zip(places, search(network, [c for *_, c in places], visits)):
+    values, places = after_moves(boards, options, game)
+    for (i, k, _), (_, W) in zip(places, search(network, [c for *_, c in places], visits, game=game)):
         values[i][k] = -W.sum() / visits
     found = [dict(zip(moves, v)) for moves, v in zip(options, values)]
     return np.array([x.get(m, np.nan) for x, b in zip(found, boards) for m in b.legal_moves], np.float32)
@@ -361,7 +398,7 @@ def equal(seed):
     """equal probabilities for all moves; 0.1% random differences break ties"""
     rng = np.random.default_rng(zlib.crc32(seed.encode()))
 
-    def prior(scores, moves, white):
+    def prior(scores, moves, board):
         p = 1 + 1e-3 * rng.random(len(moves))
         return p / p.sum()
 

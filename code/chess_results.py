@@ -1,7 +1,7 @@
-"""All chess numbers of the paper: Tables 2 and 4, Fig. 3, Sects. 4, 5.2, 5.3 and 6.
+"""The endgame numbers of Sect. 5 (Table 1 comes from perfect_judges.py) and checks that the paper leaves out.
 
 Computes them from the stored positions, moves, searches, Stockfish values and games in data/chess/ (about a minute)
-and writes the values of Fig. 3 to results/chess.csv. Needs no networks and no Stockfish.
+and writes the gaps by judge and rule to results/chess.csv. Needs no networks and no Stockfish.
 
   python code/chess_results.py
 
@@ -167,11 +167,11 @@ def positions():
         print(f"{S.won.sum():<8,}{S.drawn.sum():<7}{100 * (S.right > 1).mean():.0f}%")
     moves = np.array([len(r) for r in A.results])
     print(f"  separate searches need {25 * moves.mean():.0f} visits per position (set A)")
-    print(f"  a random move is right in {100 * (A.right / moves).mean():.0f}% (Sect. 6)")
+    print(f"  a random move is right in {100 * (A.right / moves).mean():.0f}%")
 
 
 def table2():
-    print("\nTable 2: gap by the number of right moves")
+    print("\nSect. 5: gap by the number of right moves")
     print(f"  {'right moves':13}{'positions':11}{'true gap':21}seen by nine Maia judges")
     for name, low, high in (("1", 1, 1), ("2-3", 2, 3), ("4-8", 4, 8), ("9 or more", 9, 99)):
         use = (A.right >= low) & (A.right <= high)
@@ -179,7 +179,7 @@ def table2():
 
 
 def figure3():
-    """prints the values of Fig. 3 and writes them to results/chess.csv"""
+    """prints the gap by judge and rule and writes it to results/chess.csv"""
     rows = {"exact": A.accuracy, "nine Maia, same move, 100": maia}
     rows |= {f"four Maia, same move, {n}": x for n, x in four.items()}
     rows |= {"four Leela, same move, 100": leela, "own search, 100": A.own_search("visits100_A")}
@@ -187,7 +187,7 @@ def figure3():
     for name, judges in (("four Maia", FOUR_MAIA), ("four Leela", LEELA)):
         rows |= dict(zip((f"{name}, tolerance", f"{name}, mean loss"), separate(A, judges)))
     rows |= {"Stockfish, tolerance": engine["A"]["tolerance"], "Stockfish, mean loss": engine["A"]["loss"]}
-    print("\nFig. 3, and all positions of set A: gap and pairs (mean loss: times 100, on the judge's scale)")
+    print("\nSect. 5: gap and pairs in set A by judge and rule (mean loss: times 100, on the judge's scale)")
     print(f"  {'judge, rule, visits':28}{'drawn':30}{'won':30}all")
     lines = []
     for name, score in rows.items():
@@ -207,7 +207,7 @@ def figure3():
 
 
 def judges():
-    print("\nSect. 5.2: accuracy of the networks and of the judges, more positions")
+    print("\nSect. 5: accuracy of the networks and of the judges, more positions")
     x = 100 * A.accuracy.mean(1)
     print(f"  the 13 networks choose a right move in {x.min():.1f} to {x.max():.1f}% of the positions of set A")
     tables = load_table("visits100_A", A.positions)
@@ -234,7 +234,7 @@ def judges():
 
 
 def own_search():
-    print("\nSect. 5.2: own search of the 13 networks, 100 visits (bias: seen minus true gap)")
+    print("\nNot in the paper: own search of the 13 networks, 100 visits (bias: seen minus true gap)")
     print(f"  {'set, positions':17}{'seen':21}{'true':20}{'pairs':8}{'bias':22}bias with nine or more right moves")
     for S in (A, B):
         own = S.own_search(f"visits100_{S.name}")
@@ -245,7 +245,7 @@ def own_search():
 
 
 def remedies():
-    print("\nSect. 5.3 and Table 4: separate searches and mean loss")
+    print("\nSect. 5: separate searches and mean loss")
     print(f"  {'':25}{'won positions, pairs':27}all positions, all pairs of the 13 networks")
     print(f"  {'judge, set':25}{'tolerance':12}{'mean loss':15}{'same move':16}{'tolerance':16}mean loss")
     tests = [("four Maia, A", A, four[100], *separate(A, FOUR_MAIA))]
@@ -267,7 +267,7 @@ def remedies():
 
 
 def strength():
-    print("\nSects. 5.2 and 5.3: games from 120 won positions against Stockfish")
+    print("\nSect. 5 (other yardsticks): games from 120 won positions against Stockfish")
     wins = {kind: np.zeros(13) for kind in ("policy", "value")}
     for r in read("games"):
         wins[r["play"]][NETWORKS.index(r["network"])] += r["result"] == "win"
@@ -291,7 +291,7 @@ def strength():
 
 
 def combinations_of_pieces():
-    print("\nSect. 5.2: combinations of pieces, same-move rule, 100 visits")
+    print("\nSect. 5: combinations of pieces, same-move rule, 100 visits")
     seen = lead(four[100], A.all)
     kinds = [k for k in sorted(set(A.pieces[A.drawn])) if (A.drawn & (A.pieces == k)).sum() > 10]
     six = sorted(kinds, key=lambda k: seen[A.drawn & (A.pieces == k)].mean())[:6]
@@ -305,7 +305,7 @@ def combinations_of_pieces():
 
 
 def limits():
-    print("\nSect. 6: Maia judges with 100 visits in the drawn positions of set A")
+    print("\nNot in the paper: Maia judges with 100 visits in the drawn positions of set A")
     print(f"  policy temperature 1.359: {gap(A.judged('visits100_A_temperature1.359', same_move), A.drawn)}")
     top = 100 * np.array([float(x) for x in read("top_probability_A")[0].values()])
     print(f"  mean top probability on set A: Maia {top[~IS_LEELA].mean():.0f}%, Leela {top[IS_LEELA].mean():.0f}%")

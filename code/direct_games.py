@@ -1,4 +1,4 @@
-"""Direct games between agents that play without search: Sects. 5.1 and 5.3.
+"""Direct games between agents that play without search: Sect. 7.
 
 Every agent of one group plays every agent of the other from random starts, twice from each with colors swapped.
 

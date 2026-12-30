@@ -1,51 +1,68 @@
 number,id,plan,experiment,criterion,"result (points; Connect Four, then Othello; chess: Leela minus Maia)",met,section of the paper
-1,A1,plans/plan1_two_games.md,Experiment 1,"Experiment 1: own search reverses the order of the two methods in both games (random positions, 100 visits)","Connect Four -4.7 [-5.4, -4.0], Othello -6.3 [-6.8, -5.9]; true +4.4, +3.0",yes,5.1
-2,A2,plans/plan1_two_games.md,Experiment 1,"Experiment 1: still reversed with 1,000 visits","-3.0 [-3.8, -2.1], -6.0 [-6.5, -5.5]",yes,5.1
-3,A3,plans/plan1_two_games.md,Experiment 1,"Experiment 1: other agents as judges order the methods correctly, and at least 90% of the pairs judge by judge","+6.2 [+5.6, +6.9], +6.6 [+6.1, +7.0]",yes,5.1
+1,A1,plans/plan1_two_games.md,Experiment 1,"Experiment 1: own search reverses the order of the two methods in both games (random positions, 100 visits)","Connect Four -4.7 [-5.4, -4.0], Othello -6.3 [-6.8, -5.9]; true +4.4, +3.0",yes,7
+2,A2,plans/plan1_two_games.md,Experiment 1,"Experiment 1: still reversed with 1,000 visits","-3.0 [-3.8, -2.1], -6.0 [-6.5, -5.5]",yes,7
+3,A3,plans/plan1_two_games.md,Experiment 1,"Experiment 1: other agents as judges order the methods correctly, and at least 90% of the pairs judge by judge","+6.2 [+5.6, +6.9], +6.6 [+6.1, +7.0]",yes,7
 4,A4,plans/plan1_two_games.md,Experiment 1,Experiment 1: scores from other agents are more than 5 points too low in all four cases (method of agent x method of judge),10-17 points too low,yes,
 5,A5,plans/plan1_two_games.md,Experiment 1,"Experiment 1: own search corrected with 300 solved late positions orders the methods correctly, and at least 90% of the pairs","+5.5 [+4.7, +6.3], +3.8 [+3.2, +4.4]",yes,
-6,A6,plans/plan1_two_games.md,Experiment 1,"Experiment 1: own search agrees with the agent more often than other judges do, both where several moves are right (by at least 10 points) and where the agent is wrong, for both methods",met in both games,yes,5.1
-7,A7,plans/plan1_two_games.md,Experiment 1,Experiment 1: with matched concentration (mean of four levels) own search orders the methods correctly,met in both games,yes,5.1
-8,B1,plans/plan1_two_games.md,Experiment 2,Experiment 2: own search reverses the order in both games,"Connect Four -0.4 [-1.0, +0.2], Othello -6.7 [-7.2, -6.2]; true +7.6, +5.1",no,5.1
-9,B2,plans/plan1_two_games.md,Experiment 2,"Experiment 2: still reversed with 1,000 visits","+0.6 [-0.2, +1.3], -6.8 [-7.4, -6.3]",no,5.1
-10,B3,plans/plan1_two_games.md,Experiment 2,"Experiment 2: other agents as judges order the methods correctly, and at least 90% of the pairs judge by judge","+8.3 [+7.5, +9.1], +7.5 [+7.1, +7.9]",yes,5.1
+6,A6,plans/plan1_two_games.md,Experiment 1,"Experiment 1: own search agrees with the agent more often than other judges do, both where several moves are right (by at least 10 points) and where the agent is wrong, for both methods",met in both games,yes,
+7,A7,plans/plan1_two_games.md,Experiment 1,Experiment 1: with matched concentration (mean of four levels) own search orders the methods correctly,met in both games,yes,
+8,B1,plans/plan1_two_games.md,Experiment 2,Experiment 2: own search reverses the order in both games,"Connect Four -0.4 [-1.0, +0.2], Othello -6.7 [-7.2, -6.2]; true +7.6, +5.1",no,"4, 7"
+9,B2,plans/plan1_two_games.md,Experiment 2,"Experiment 2: still reversed with 1,000 visits","+0.6 [-0.2, +1.3], -6.8 [-7.4, -6.3]",no,"4, 7"
+10,B3,plans/plan1_two_games.md,Experiment 2,"Experiment 2: other agents as judges order the methods correctly, and at least 90% of the pairs judge by judge","+8.3 [+7.5, +9.1], +7.5 [+7.1, +7.9]",yes,7
 11,B4,plans/plan1_two_games.md,Experiment 2,Experiment 2: scores from other agents are more than 5 points too low,11-19 points too low,yes,
 12,B5,plans/plan1_two_games.md,Experiment 2,"Experiment 2: corrected own search orders the methods correctly, and at least 90% of the pairs","+9.1 [+8.5, +9.8], +5.7 [+4.8, +6.6]",yes,
-13,B6,plans/plan1_two_games.md,Experiment 2,"Experiment 2: own search agrees more often in both cases, for both methods","Othello, AlphaZero-style agents where wrong: -0.4 [-1.4, +0.5]",no,5.1
-14,B7,plans/plan1_two_games.md,Experiment 2,Experiment 2: with matched concentration own search orders the methods correctly,met in both games,yes,5.1
+13,B6,plans/plan1_two_games.md,Experiment 2,"Experiment 2: own search agrees more often in both cases, for both methods","Othello, AlphaZero-style agents where wrong: -0.4 [-1.4, +0.5]",no,"4, 7"
+14,B7,plans/plan1_two_games.md,Experiment 2,Experiment 2: with matched concentration own search orders the methods correctly,met in both games,yes,
 15,B8,plans/plan2_separate_search.md,Experiment 2,"Experiment 2: with separate searches own search and other agents both order the methods correctly, and at least 90% of the pairs","own +13.1 [+12.1, +14.2], +12.5 [+11.9, +13.0]; others +7.5 [+6.5, +8.4], +5.8 [+5.5, +6.1]",yes,
 16,B9,plans/plan2_separate_search.md,Experiment 2,Experiment 2: correcting other judges works better with separate searches,met in both games,yes,
-17,C1,plans/plan3_experiment3.md,Experiment 3,"In all four comparisons of equal training, own search is biased toward PPO","by 9.0, 10.2, 9.7 and 13.4 points; 0 of 324 pairs right",yes,5.3
-18,C2,plans/plan3_experiment3.md,Experiment 3,"Within one method, own search orders different amounts of training correctly",324 of 324 pairs,yes,5.1
-19,C3,plans/plan3_experiment3.md,Experiment 3,"Where PPO is truly better, own search without preference orders the groups correctly","-0.1 [-1.1, +0.9], -3.6 [-4.6, -2.6]; true +2.5, +2.7",no,5.3
-20,C4,plans/plan3_experiment3.md,Experiment 3,The bias of own search without preference stays within 2 points in six comparisons,2 of 6,no,5.3
-21,C6,plans/plan3_experiment3.md,Experiment 3,The bias of all other agents without preference stays within 2 points in six comparisons,4 of 6,no,5.3
-22,C7,plans/plan3_experiment3.md,Experiment 3,The bias of all other agents with separate searches stays within 2 points in six comparisons,"6 of 6, largest +1.3 [+0.9, +1.7]",yes,5.3
-23,M1,plans/plan4_matched_concentration.md,Experiment 3,Own search with matched concentration puts the truly better PPO group first at all four levels,"Connect Four only at 75% and 90% (+1.2, +1.2), not at 45% and 60% (-0.0 [-0.9, +0.8], +0.6 [-0.1, +1.4]); Othello at no level (-1.7, -1.3, -1.0, -1.3); true +2.5, +2.7",no,5.3
-24,M2,plans/plan4_matched_concentration.md,Experiment 3,"The bias of own search with matched concentration stays within 2 points in six comparisons, at all four levels",no,no,5.3
+17,C1,plans/plan3_experiment3.md,Experiment 3,"In all four comparisons of equal training, own search is biased toward PPO","by 9.0, 10.2, 9.7 and 13.4 points; 0 of 324 pairs right",yes,7
+18,C2,plans/plan3_experiment3.md,Experiment 3,"Within one method, own search orders different amounts of training correctly",324 of 324 pairs,yes,7
+19,C3,plans/plan3_experiment3.md,Experiment 3,"Where PPO is truly better, own search without preference orders the groups correctly","-0.1 [-1.1, +0.9], -3.6 [-4.6, -2.6]; true +2.5, +2.7",no,"4, 7"
+20,C4,plans/plan3_experiment3.md,Experiment 3,The bias of own search without preference stays within 2 points in six comparisons,2 of 6,no,"4, 7"
+21,C6,plans/plan3_experiment3.md,Experiment 3,The bias of all other agents without preference stays within 2 points in six comparisons,4 of 6,no,"4, 7"
+22,C7,plans/plan3_experiment3.md,Experiment 3,The bias of all other agents with separate searches stays within 2 points in six comparisons,"6 of 6, largest +1.3 [+0.9, +1.7]",yes,
+23,M1,plans/plan4_matched_concentration.md,Experiment 3,Own search with matched concentration puts the truly better PPO group first at all four levels,"Connect Four only at 75% and 90% (+1.2, +1.2), not at 45% and 60% (-0.0 [-0.9, +0.8], +0.6 [-0.1, +1.4]); Othello at no level (-1.7, -1.3, -1.0, -1.3); true +2.5, +2.7",no,"4, 7"
+24,M2,plans/plan4_matched_concentration.md,Experiment 3,"The bias of own search with matched concentration stays within 2 points in six comparisons, at all four levels",no,no,"4, 7"
 25,D1,plans/plan_chess1_networks.md,Chess,"Where several moves are right, own search agrees with the network more often than other judges do, for all 13 networks","+21.4 [+19.0, +24.1], 13 of 13",yes,
 26,D2,plans/plan_chess1_networks.md,Chess,Scores from other judges are too low for all 13 networks,"-4.7 [-5.5, -3.9] and -35.4 [-38.7, -32.3]",yes,
 27,D3,plans/plan_chess1_networks.md,Chess,Raising the concentration alone raises the own-search score of five Maia networks,"+3.4 [+2.6, +4.0], 5 of 5",yes,
 28,D4,plans/plan_chess1_networks.md,Chess,Three-piece answers reduce the error of other judges,"4.7 to 1.5 points, change -3.3 [-4.0, -2.3]",yes,
 29,D5,plans/plan2_separate_search.md,Chess,"With separate searches, other judges put Leela ahead in at least 90% of the cases (400 positions)",92% (21% with the same-move rule),yes,
-30,R0,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Leela is truly more accurate,"+1.5 [+0.8, +2.1]",yes,5.2
-31,R1,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Maia judges reverse the order,"-16.3 [-17.6, -15.0]",yes,5.2
-32,R2,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Leela judges order the groups correctly,"+4.1 [+3.0, +5.1]",yes,5.2
-33,R3,plans/plan_chess2_new_positions_and_stockfish.md,Chess,A half-and-half panel still reverses the order,"-6.1 [-7.0, -5.3]",yes,5.2
-34,S3,plans/plan_chess2_new_positions_and_stockfish.md,Chess,"Stockfish's best move is right in at least 98% of positions, yet agreement with it is more than 5 points below the accuracy of all 13 networks",right in 100%; 40.0-57.8 and 60.7-66.2 points too low,yes,5.2
-35,S4,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Accepting small losses in win probability orders the groups correctly with a smaller error,"+2.2 [+1.4, +2.9]; mean error 3.2 points against 46.0 and 62.6",yes,Fig. 3
-36,T1,plans/plan_chess3_two_uses.md,Chess,Networks that play by their value output are more accurate than by their policy output,"+1.1 [+0.5, +1.6]",yes,5.3
+30,R0,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Leela is truly more accurate,"+1.5 [+0.8, +2.1]",yes,5
+31,R1,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Maia judges reverse the order,"-16.3 [-17.6, -15.0]",yes,5
+32,R2,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Leela judges order the groups correctly,"+4.1 [+3.0, +5.1]",yes,5
+33,R3,plans/plan_chess2_new_positions_and_stockfish.md,Chess,A half-and-half panel still reverses the order,"-6.1 [-7.0, -5.3]",yes,
+34,S3,plans/plan_chess2_new_positions_and_stockfish.md,Chess,"Stockfish's best move is right in at least 98% of positions, yet agreement with it is more than 5 points below the accuracy of all 13 networks",right in 100%; 40.0-57.8 and 60.7-66.2 points too low,yes,5
+35,S4,plans/plan_chess2_new_positions_and_stockfish.md,Chess,Accepting small losses in win probability orders the groups correctly with a smaller error,"+2.2 [+1.4, +2.9]; mean error 3.2 points against 46.0 and 62.6",yes,
+36,T1,plans/plan_chess3_two_uses.md,Chess,Networks that play by their value output are more accurate than by their policy output,"+1.1 [+0.5, +1.6]",yes,
 37,T2,plans/plan_chess3_two_uses.md,Chess,Their agreement with Stockfish's best move is lower,"-5.1 [-6.3, -3.8]",yes,
 38,T3,plans/plan_chess3_two_uses.md,Chess,T1 and T2 hold without network 591226,"+1.2 [+0.6, +1.7], -5.7 [-7.1, -4.3]",yes,
-39,T4,plans/plan_chess3_two_uses.md,Chess,Accepting small losses in win probability shows this difference,"+0.3 [-0.4, +1.0]",no,5.3
-40,C5,plans/plan3_experiment3.md,Chess,"Nine Maia judges without preference put Leela ahead (same move, 100 visits)","-0.1 [-0.7, +0.4]",no,5.3
-41,M3,plans/plan4_matched_concentration.md,Chess,Four Maia judges without preference but with the tolerance put Leela ahead,"+1.5 [+0.8, +2.2]",yes,5.3
-42,N1,plans/plan5_new_chess_positions.md,Chess,New positions: the same-move rule puts Leela behind,"-14.9 [-16.2, -13.6]; true +2.4 [+1.8, +3.1]",yes,5.2
-43,N2,plans/plan5_new_chess_positions.md,Chess,New positions: separate searches put Leela ahead,"+3.3 [+2.4, +4.2]",yes,5.3
-44,N3,plans/plan5_new_chess_positions.md,Chess,New positions: no preference with the tolerance puts Leela ahead,"+2.4 [+1.7, +3.2]",yes,5.3
-45,N4,plans/plan5_new_chess_positions.md,Chess,New positions: the same-move rule puts Leela ahead where one move is right and behind where several are,"+5.9 [+4.5, +7.5], -20.9 [-22.5, -19.5]",yes,5.2
-46,N5,plans/plan5_new_chess_positions.md,Chess,New positions: mean loss puts Leela ahead,"loss smaller by 0.016 [0.011, 0.021]",yes,5.3
-47,O1,plans/plan6_chess_own_search.md,Chess,New positions: in drawn positions own search sees too little of Leela's lead,"bias -5.1 [-6.9, -3.4]",yes,5.2
-48,O2,plans/plan6_chess_own_search.md,Chess,New positions: with nine or more right moves the bias favors Leela in won positions and Maia in drawn ones,"+16.9 [+15.8, +18.0], -19.3 [-24.3, -14.0]",yes,5.2
-49,L1,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 1,000 visits still put Leela behind","-10.5 [-13.2, -7.8]; true +3.8 [+2.5, +5.1]",yes,5.2
-50,L2,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 10,000 visits still put Leela behind","-5.2 [-7.7, -3.0]; true +3.8 [+2.5, +5.1]",yes,5.2
+39,T4,plans/plan_chess3_two_uses.md,Chess,Accepting small losses in win probability shows this difference,"+0.3 [-0.4, +1.0]",no,4
+40,C5,plans/plan3_experiment3.md,Chess,"Nine Maia judges without preference put Leela ahead (same move, 100 visits)","-0.1 [-0.7, +0.4]",no,"4, 7"
+41,M3,plans/plan4_matched_concentration.md,Chess,Four Maia judges without preference but with the tolerance put Leela ahead,"+1.5 [+0.8, +2.2]",yes,
+42,N1,plans/plan5_new_chess_positions.md,Chess,New positions: the same-move rule puts Leela behind,"-14.9 [-16.2, -13.6]; true +2.4 [+1.8, +3.1]",yes,5
+43,N2,plans/plan5_new_chess_positions.md,Chess,New positions: separate searches put Leela ahead,"+3.3 [+2.4, +4.2]",yes,5
+44,N3,plans/plan5_new_chess_positions.md,Chess,New positions: no preference with the tolerance puts Leela ahead,"+2.4 [+1.7, +3.2]",yes,
+45,N4,plans/plan5_new_chess_positions.md,Chess,New positions: the same-move rule puts Leela ahead where one move is right and behind where several are,"+5.9 [+4.5, +7.5], -20.9 [-22.5, -19.5]",yes,5
+46,N5,plans/plan5_new_chess_positions.md,Chess,New positions: mean loss puts Leela ahead,"loss smaller by 0.016 [0.011, 0.021]",yes,5
+47,O1,plans/plan6_chess_own_search.md,Chess,New positions: in drawn positions own search sees too little of Leela's lead,"bias -5.1 [-6.9, -3.4]",yes,
+48,O2,plans/plan6_chess_own_search.md,Chess,New positions: with nine or more right moves the bias favors Leela in won positions and Maia in drawn ones,"+16.9 [+15.8, +18.0], -19.3 [-24.3, -14.0]",yes,
+49,L1,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 1,000 visits still put Leela behind","-10.5 [-13.2, -7.8]; true +3.8 [+2.5, +5.1]",yes,5
+50,L2,plans/plan7_longer_chess_search.md,Chess,"Drawn positions: four Maia judges with 10,000 visits still put Leela behind","-5.2 [-7.7, -3.0]; true +3.8 [+2.5, +5.1]",yes,5
+51,F1,plans/plan8_full_board.md,Full board,All four Leela networks finish above all nine Maia networks in the round robin,last Leela minus first Maia network: +32.2% of the points,yes,6
+52,F2,plans/plan8_full_board.md,Full board,"Same-move rule, Maia judges: Leela is behind Maia","-16.6 [-18.3, -14.9]",yes,6
+53,F3,plans/plan8_full_board.md,Full board,"Mean loss, Maia judges: Leela is ahead of Maia","+1.1 [+0.9, +1.3]",yes,6
+54,F4,plans/plan8_full_board.md,Full board,Maia judges: mean loss gives at least 30 points more right pairs than the same-move rule,"+61.5 [+51.3, +65.4]",yes,6
+55,F5,plans/plan8_full_board.md,Full board,From Maia to Leela judges the right pairs rise by at least 30 points with the same-move rule and change by at most 15 with mean loss,"+59.0 [+51.3, +65.4]; -5.1 [-9.0, +2.6]",yes,6
+56,F6,plans/plan8_full_board.md,Full board,"Same-move rule, Maia judges with 400 visits: Leela is still behind Maia","-10.5 [-12.2, -8.9]",yes,6
+57,F7,plans/plan8_full_board.md,Full board,Stockfish as the judge: mean loss gives no fewer right pairs than the same-move rule,"+1.3 [-9.0, +3.8]",yes,6
+58,F8,plans/plan8_full_board.md,Full board,"Maia 1900 with 400 visits beats the first network of the round robin, but its same-move rule does not put it among the first three of 12","76 [69, 83]% of the points; place 8",yes,6
+59,F9,plans/plan8_full_board.md,Full board,"Same-move rule, Maia judges: Stockfish with 1,000 and 10,000 nodes is behind Maia","-23.0 [-24.9, -21.2]",yes,6
+60,F10,plans/plan8_full_board.md,Full board,"Same-move rule, Leela judges: Stockfish with 1,000 and 10,000 nodes is behind Leela","-13.1 [-14.8, -11.4]",yes,6
+61,F11,plans/plan8_full_board.md,Full board,"Mean loss, Maia judges: Stockfish with 1,000 and 10,000 nodes is ahead of Maia","+1.3 [+1.1, +1.6]",yes,6
+62,F12,plans/plan8_full_board.md,Full board,"Mean loss, Leela judges: Stockfish with 1,000 and 10,000 nodes is ahead of Leela (no expectation written down)","+0.9 [+0.6, +1.1]",yes,6
+63,G1,plans/plan10_old_programs.md,Full board,"21 agents with five older programs, Maia judges: mean loss gives at least 30 points more right pairs than the same-move rule","+66.2 [+59.5, +67.6]",yes,6
+64,G2,plans/plan10_old_programs.md,Full board,All four kinds of judges put at least 85% of the 210 pairs in the right order by mean loss,"Maia 96 [90, 96], Leela 94 [90, 96], Stockfish 96 [91, 97], older programs 85 [82, 90]",yes,6
+65,G3,plans/plan10_old_programs.md,Full board,The Maia judges put the older programs behind Maia by the same-move rule and ahead of it by mean loss,"-21.1 [-22.8, -19.4]; +0.8 [+0.6, +1.0]",yes,
+66,G4,plans/plan10_old_programs.md,Full board,"Same-move rule, older programs as judges: they put the older programs ahead of Leela, although these lose to it (no expectation written down)","+2.7 [+1.0, +4.4]; 28 [26, 30]% of the points against Leela",yes,6
+67,G5,plans/plan10_old_programs.md,Full board,"Mean loss, older programs as judges: they put Leela ahead of the older programs","older programs minus Leela: +0.2 [-0.0, +0.3]",no,6

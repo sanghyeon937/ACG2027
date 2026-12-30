@@ -57,6 +57,40 @@ The four Maia judges are 1100, 1300, 1500 and 1900; `--judges` chooses them. An 
 
 The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed with the programs here and give the same scores as the original runs, from which all other files come. The separate searches of the four Leela judges have no original run; they were added on 29 December 2026 and computed twice, on an x86 and an ARM processor, with the same results. `separate25_B_played.npz` and `games_won.csv` were added on the same day, after all other results and without a criterion; the replay gave the result and length of every stored game. One exception: with equal probabilities, random differences of 0.1% break ties, so every run is another sample. After 500 visits, with the tolerance, the original run gave a gap of +1.5 [+0.8, +2.2] (criterion M3); the one stored here gives +1.0 [+0.3, +1.7].
 
+## full_board/
+
+Full-board chess (Sect. 6 of the paper), made by `code/chess_full_board.py` with the commands at the end of [plan 9](../criteria/plans_english/plan9_full_board_again.md). Agents: the 13 networks without search, and Stockfish 19 with 100, 1,000 and 10,000 nodes per move (`stockfish-100` and so on). Games are written as moves from the starting position of chess (`e2e4 e7e5 …`).
+
+| File | Contents |
+|---|---|
+| `tournament.json` | round robin of the networks: 50 openings (moves) and 7,800 games as `[white, black, opening, result for White (1, 0, -1), plies]`; `adjudicated`: games that had not ended after 200 plies |
+| `tournament_stockfish.json` | the 4,200 games with Stockfish, from the same openings |
+| `tournament*_moves.txt.gz` | the moves of these games, one line per game |
+| `positions.json` | 1,950 positions: the network whose game they come from, the ply, the moves of the game up to there |
+| `moves.json` | the move of every agent in every position |
+| `grade_JUDGE.npz` | `visits`: visits of every legal move in one search with 100 visits; `values`: value (from -1 to 1) of the moves that an agent plays, after separate searches with 25 visits, NaN elsewhere. Moves in the order of `legal_moves` in python-chess, positions one after the other |
+| `visits400_JUDGE.npz` | visits of every move with 400 visits |
+| `values1_…`, `values5_…`, `values100_JUDGE.npz` | the values after 1, 5 and 100 visits per move (`chess_full_board_checks.py search`) |
+| `lc0_JUDGE.json` | the same networks as judges with the search of Leela Chess Zero 0.32.1 itself (default settings, one position at a time): for every position the best move after 100 nodes and the value (from -1 to 1) of every move that an agent plays, after separate searches with 25 nodes (`chess_full_board_checks.py lc0`) |
+| `stockfish.json` | for every position Stockfish's best move and its win probability after every move that an agent plays, 200,000 nodes each |
+| `match_*.json` | points of the judge in 100 games against a network without search: first the 50 openings as White, then as Black |
+| `agents.csv` | strength and grades of the 16 agents, the values of Fig. 2 (mean loss with a minus sign) |
+
+`full_board_first_run/` holds the first run of this experiment, by [plan 8](../criteria/plans_english/plan8_full_board.md). The paper does not use it, because the networks got wrong inputs: nothing told them whether castling was possible, castling was read from the output of another move, and the current position stood in for the earlier ones. So the networks hardly ever castled. The formats are the same, except that openings and positions are given as FEN and the moves of the games start after the opening. `programs/` holds the two programs with which it was made, `report.txt` what they printed at the end. `full_board_pilot/` holds the pilot that plan 8 mentions, with the same fault and in the same formats: 3,120 games, 650 positions, Stockfish 18 as the judge with 100,000 nodes for the best move and 50,000 for each value. `chess_full_board.py report --folder NAME` still reads both.
+
+## old_programs/
+
+Five older chess programs without a network join the round robin of `full_board/` and its positions, by [plan 10](../criteria/plans_english/plan10_old_programs.md); made by `code/chess_old_programs.py`.
+
+| File | Contents |
+|---|---|
+| `games_NAME.json`, `games_NAME_moves.txt.gz` | games of an older program against the 16 agents and the older programs that come after it in the list, from the 50 openings of `full_board/tournament.json`, in the same format |
+| `moves.json` | the moves of the five programs in the 1,950 positions |
+| `values_JUDGE.npz` | network judges: value (from -1 to 1) of the moves that only the older programs play, after separate searches with 25 visits; `positions`: the numbers of the positions that have such moves, `values`: one number per legal move in these, NaN for all other moves |
+| `stockfish.json` | the same by Stockfish 19: `{move: expected score from 0 to 1}` for every position, 200,000 nodes each |
+| `judge_fruit.json`, `judge_crafty.json` | these programs as judges: for every position the best move and the expected score of it and of every move that an agent plays |
+| `first_reading/` | the program of plan 10 as it ran first, with Crafty's values read from the wrong side where White moves, and its report ([why](../criteria/README.md)) |
+
 ## ../results/
 
 | File | Contents |
@@ -65,4 +99,4 @@ The files `moves_B`, `visits100_B`, `separate25_*` and `*_equal` were computed w
 | `entropy.csv` | accuracy, mean top probability and own-search score of the 90 PPO agents in % |
 | `direct_games.csv` | games between every pair of agents: won, drawn and lost by the first |
 | `remedies.npz` | Experiment 3: for every rule the scores of 36 agents (rows) from 36 judges (columns), own search on the diagonal |
-| `chess.csv` | the values of Fig. 3 |
+| `chess.csv` | endgames, set A: gap and correctly ordered pairs by judge and rule |

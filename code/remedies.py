@@ -1,4 +1,4 @@
-"""One judge, separate searches, mean loss: Sect. 5.3 and Table 3 (Experiment 3, 72 agents).
+"""One judge, separate searches, mean loss: Sect. 7 (Experiment 3, 72 agents).
 
 python code/remedies.py          prints the numbers from results/remedies.npz (about 15 seconds)
 python code/remedies.py --run    grades all agents again and writes that file (gcc, about 25 minutes on two cores)
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     others = lambda table: (table.sum(1) - np.diag(table)) / 35  # mean score from all other agents
     points = lambda x, a, b: 100 * (x[MEMBERS[a]].mean() - x[MEMBERS[b]].mean())  # group a minus group b
 
-    print("Table 3: correctly ordered pairs of different methods in % [95% interval over training runs]")
+    print("Sect. 7: correctly ordered pairs of different methods in % [95% interval over training runs]")
     rng, samples = np.random.default_rng(11), []
     for _ in range(RESAMPLES):  # nine training runs drawn again from every group; they are both graded and judges
         draw = lambda: np.bincount(np.concatenate([rng.choice(m, 9) for m in MEMBERS.values()]), minlength=36)
@@ -107,7 +107,7 @@ if __name__ == "__main__":
         print(f"  {name:32}" + "".join(f"{v:.0f} [{a:.0f}, {b:.0f}]".ljust(16) for v, a, b in zip(value, low, high)))
     exact = {g: accuracy[g][:, None] for g in GAMES}
     print(f"  the accuracies themselves: {share(exact, accuracy, once, {g: np.ones(1) for g in GAMES}):.0f}")
-    print("  separate searches with other tolerances (Sect. 6):")
+    print("  separate searches with other tolerances:")
     for t in TOLERANCES:
         value = table3(scores(f"separate, tolerance {t}"), accuracy, once)
         print(f"  {t:<32}" + "".join(f"{v:<16.0f}" for v in value))
@@ -150,7 +150,7 @@ if __name__ == "__main__":
             f"  {rule:26}Connect Four {difference[0]:.1f}, Othello {difference[1]:.1f}, mean {np.mean(difference):.1f}"
         )
 
-    print("\nSeparate searches by all other agents: score minus accuracy, in points (Sect. 6)")
+    print("\nSeparate searches by all other agents: score minus accuracy, in points")
     for g in GAMES:
         low = 100 * (others(scores("separate, tolerance 0.1")[g]) - accuracy[g])
         print(f"  {GAMES[g]:14}" + ", ".join(f"{k} {low[m].mean():.1f}" for k, m in MEMBERS.items()))

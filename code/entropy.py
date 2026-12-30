@@ -1,4 +1,4 @@
-"""One training setting is enough: Sect. 5.1 and Fig. 2b (90 PPO agents that differ only in the entropy coefficient).
+"""One training setting is enough: Sect. 7 and Fig. 3b (90 PPO agents that differ only in the entropy coefficient).
 
 python code/entropy.py          prints the numbers from results/entropy.csv (and results/remedies.npz)
 python code/entropy.py --run    grades all agents again and writes entropy.csv (gcc, about 2 minutes on two cores)
