@@ -5,7 +5,8 @@ beam_prediction.py와 같은 데이터, 같은 학습/시험 나눔, 같은 채�
   학습 목표 3가지: 분류(최적 빔 번호, 교차 엔트로피), 전력 회귀(빔 64개의 상대 전력, 제곱 오차; 가장 큰 빔을 고름),
                    번호 회귀(최적 빔 번호를 하나의 수로, 제곱 오차; 반올림)
   학습량 4가지: 20, 60, 180, 540 에폭.  3 x 2 x 4 = 24개
-numpy만 쓴다. 사전 기준 없이 더한 사후 확인이다. 점수를 data/beam/nn_scores.npy에 저장한다.
+numpy만 쓴다. 사전 기준 없이 더한 사후 확인이다. 점수를 data/beam/nn_scores.npy에,
+명제 1의 조건이 성립하는 예측기 쌍의 비율을 nn_condition.npy에 저장한다.
 
   python code/beam_prediction_nn.py Position-Beam-Prediction/Gathered_data_DEV [나눔 횟수, 기본 5] [프로세스 수, 기본 2]
 """
@@ -87,18 +88,22 @@ def one(job):
     follows = np.r_[False, drive[1:] == drive[:-1]]
     train_set, test_set = B.split(drive, 1000 * s + seed, False)
     test_set = test_set[follows[test_set]]
-    return [B.grade(power[test_set], power[test_set - 1], c) for c in networks(place, power, train_set, test_set, 1000 * s + seed)]
+    chosen = networks(place, power, train_set, test_set, 1000 * s + seed)
+    return [B.grade(power[test_set], power[test_set - 1], c) for c in chosen], B.condition(power[test_set], chosen)
 
 
 def main():
     folder, splits, processes = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 5, int(sys.argv[3]) if len(sys.argv) > 3 else 2
     jobs = [(folder, s, seed) for s in B.SCENARIOS for seed in range(splits)]
     with ProcessPoolExecutor(processes) as pool:
-        data = np.array(list(pool.map(one, jobs))).reshape(len(B.SCENARIOS), splits, 24, 6)
+        scores, held = zip(*pool.map(one, jobs))
+    data, held = np.array(scores).reshape(len(B.SCENARIOS), splits, 24, 6), np.array(held).reshape(len(B.SCENARIOS), splits, -1)
     B.STORE.mkdir(exist_ok=True)
     np.save(B.STORE / "nn_scores.npy", data)
+    np.save(B.STORE / "nn_condition.npy", held)
     B.report(f"신경망 예측기 24개, 무작위로 나눔 {splits}회: 실제 손실의 순서를 맞힌 예측기 쌍(%)", data)
     B.report("실제 손실의 차이가 0.1 dB를 넘는 쌍만", data, 0.1)
+    B.report_condition("\n명제 1의 조건이 성립하는 예측기 쌍(%)", held)
     print("\n예측기 종류별 평균: 실제 손실(dB), Top-1 정확도(%), 1 dB 이내(%)")
     for n, kind in enumerate(KINDS):
         part = data[:, :, 8 * n : 8 * n + 8].mean((0, 1, 2))

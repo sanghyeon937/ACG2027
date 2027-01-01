@@ -143,13 +143,17 @@ def stored_beams():
 
 def beams():
     k = stored_beams()
-    print(f"\n빔 예측: 쌍별 정확도 [95% 신뢰구간], 시나리오 9개의 평균. 측정 {k['measurements'].sum():,}개, 1 dB 이내인 빔이 둘 이상인 비율의 최솟값 {100 * k['several'].min():.0f}%")
-    for title, data in (("k-최근접 이웃 24개", k["scores"]), ("신경망 24개", np.load(beam.STORE / "nn_scores.npy"))):
+    print(f"\n빔 예측: 시나리오 9개의 평균. 측정 {k['measurements'].sum():,}개")
+    print(f"  최적과 1 dB 이내인 빔이 둘 이상인 측정: 시나리오마다 {100 * k['several'].min():.0f}% 이상. 1위와 2위 빔의 차이(중앙값): {k['gap'].mean():.2f} dB")
+    print("  직전의 최적 빔이 다음 측정에서 계속 1위 %.0f%%, 1 dB 이내 %.0f%%" % tuple(100 * k["stays"].mean(0)))
+    networks = (np.load(beam.STORE / "nn_scores.npy"), np.load(beam.STORE / "nn_condition.npy"))
+    for title, data, held in (("k-최근접 이웃 24개", k["scores"], k["condition"]), ("신경망 24개", *networks)):
         table = np.array([beam.share(d) for d in data])
         low, high = beam.interval(table)
-        print(f"  {title}")
+        print(f"  {title}: 쌍별 정확도 [95% 신뢰구간]")
         for c, label in enumerate(beam.RULES):
             print(f"    {label}: {table[:, c].mean():.0f} [{low[c]:.0f}, {high[c]:.0f}]")
+        beam.report_condition("    명제 1의 조건이 성립하는 예측기 쌍(%), 허용 기준별", held)
         gain = table[:, 2] - table[:, 3]
         print("    평균 손실(직전 측정) − 일치(현재 측정): %+.0f [%.0f, %.0f]" % (gain.mean(), *beam.interval(gain[:, None])[:, 0]))
         print(f"    실제 손실의 차이가 0.1 dB를 넘는 쌍만, 일치(현재 측정): {np.mean([beam.share(d, 0.1)[3] for d in data]):.0f}")
@@ -266,8 +270,8 @@ def figure2(width=175.0, height=51.0):
     panels = [  # 왼쪽 끝, 실제 실력, 채점 결과, 쌍별 정확도, 규칙, 채점기, 세로축(이름, 범위, 눈금), 표시(자리, 정렬)
         (10.3, points, column("four Maia, same move"), share["Maia judges, same move"], "(a)", "기존: 일치율", "채점기: Maia 신경망", ("일치율 (%)", (43.5, 76.5), (50, 60, 70)), (1.0, 0.93, "right")),
         (55.0, points, -column("four Maia, mean loss"), share["Maia judges, mean loss"], "(b)", "제안: 평균 손실", "채점기: 같은 Maia 신경망", ("평균 손실 (승점 %)", (3.65, 1.2), (3.5, 2.5, 1.5)), (1.0, 0.10, "right")),
-        (99.0, m[:, 0], 100 * m[:, 4], pairs[3], "(c)", "기존: 일치율", "채점기: 최적 빔을 정확히 앎", ("Top-1 일치율 (%)", (28.2, 38.2), (30, 33, 36)), (0.03, 0.85, "left")),
-        (143.6, m[:, 0], -m[:, 3], pairs[2], "(d)", "제안: 평균 손실", "채점기: 직전 측정만 앎", ("평균 손실 (dB)", (2.09, 1.53), (2.0, 1.8, 1.6)), (1.0, 0.10, "right")),
+        (99.0, m[:, 0], 100 * m[:, 4], pairs[3], "(c)", "기존: 일치율", "정답: 최적 빔 하나만", ("Top-1 일치율 (%)", (28.2, 38.2), (30, 33, 36)), (0.03, 0.85, "left")),
+        (143.6, m[:, 0], -m[:, 3], pairs[2], "(d)", "제안: 평균 손실", "직전 측정으로 채점", ("평균 손실 (dB)", (2.09, 1.53), (2.0, 1.8, 1.6)), (1.0, 0.10, "right")),
     ]
     chess_look = [("Maia", "o", BLUE, 4.4), ("Leela", "s", ORANGE, 4.1), ("Stockfish", "^", DARK, 5.0)]
     beam_look = [("다수결", "o", "#4D4D4D", 4.3), ("평균 전력", "s", "#A6A6A6", 4.3), ("번호 중앙값", "^", "white", 4.3)]

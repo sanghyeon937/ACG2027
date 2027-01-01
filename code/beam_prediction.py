@@ -12,8 +12,10 @@ DeepSense 6G 시나리오 1–9(기지국 빔 64개의 수신 전력과 차량�
 예측기: 차량의 위치만 보고 빔을 고르는 k-최근접 이웃 24개. 가까운 학습 측정 K개(3–80, 8가지)에서
   다수결(최적 빔으로 가장 자주 나온 빔), 평균 전력(평균 수신 전력이 가장 큰 빔), 중앙값(최적 빔 번호의 중앙값)을 고른다.
 실제 순위: 시험 측정에서 최적 빔보다 잃은 수신 전력(dB)의 평균.
-채점 규칙: 최적 빔을 정확히 아는 채점기(같은 시점의 측정)와의 일치율과, 최적 빔과 1 dB 이내를 모두 정답으로 본 비율.
-  비교로 같은 주행의 직전 측정을 채점기로 쓴 일치율, 1 dB 이내, 평균 손실도 출력한다.
+채점 규칙: 최적 빔 하나만 인정하는 일치율(Top-1)과, 최적 빔과 1 dB 이내를 모두 정답으로 본 비율(3GPP TR 38.843의 허용 기준).
+  평균 손실을 같은 측정으로 재면 실제 순위와 정의상 같으므로, 같은 주행의 직전 측정으로 채점한 일치율, 1 dB 이내, 평균 손실도 비교한다.
+명제 1의 조건: 최적 빔과 1 dB 이내인 빔을 정답으로 보면 Top-1의 채점기는 틀리지 않는다. 두 예측기가 서로 다른 정답을 낸 비율이
+  정답률의 차이보다 큰 쌍을 센다. 허용 기준을 0.5 dB와 2 dB로 바꾸어도 센다.
 사전 기준 없이 나중에 더한 사후 확인이다.
 """
 
@@ -23,6 +25,7 @@ from pathlib import Path
 import numpy as np
 
 SCENARIOS, KS, TOLERANCE, TRAIN = range(1, 10), (3, 5, 8, 13, 20, 30, 50, 80), 1.0, 0.6
+TOLERANCES = (0.5, TOLERANCE, 2.0)  # 명제 1의 조건을 확인하는 허용 기준(dB)
 STORE = Path(__file__).resolve().parent.parent / "data" / "beam"
 EXAMPLE = 1011  # 그림 1(b)에 쓴 시나리오 1의 측정
 RULES = ("직전 측정, 일치", "직전 측정, 1 dB 이내", "직전 측정, 평균 손실", "현재 측정, 일치", "현재 측정, 1 dB 이내")
@@ -68,6 +71,20 @@ def grade(now, before, chosen):
     return [a.mean(), (b == 0).mean(), (b <= TOLERANCE).mean(), -b.mean(), (a == 0).mean(), (a <= TOLERANCE).mean()]
 
 
+def condition(now, chosen):
+    """허용 기준마다, 명제 1의 조건 d > δ가 성립하는 예측기 쌍의 비율(정답률이 다른 쌍 가운데)
+    d: 두 예측기가 서로 다른 정답을 낸 측정의 수, δ: 두 예측기가 맞힌 측정 수의 차이"""
+    row, (i, j) = np.arange(len(now)), np.triu_indices(len(chosen), 1)
+    lost = np.array([10 * np.log10(now.max(1) / now[row, c]) for c in chosen])
+    other, out = np.array([chosen[a] != chosen[b] for a, b in zip(i, j)]), []
+    for tolerance in TOLERANCES:
+        right = lost <= tolerance
+        count = right.sum(1)
+        apart, different = np.abs(count[i] - count[j]), (right[i] & right[j] & other).sum(1)
+        out.append((different > apart)[apart > 0].mean())
+    return out
+
+
 def pairs(score, loss, clear=0.0):
     """예측기 쌍 가운데 실제 손실의 순서를 맞힌 비율(%)"""
     i, j = np.triu_indices(len(score), 1)
@@ -77,17 +94,19 @@ def pairs(score, loss, clear=0.0):
 
 
 def run(folder, s, seeds, by_drive=False):
-    """나눔 × 예측기 × (실제 손실, 규칙 다섯 개의 점수)"""
+    """나눔 × 예측기 × (실제 손실, 규칙 다섯 개의 점수)와, 나눔 × 허용 기준의 명제 1이 성립하는 쌍의 비율"""
     power, place, drive = load(folder, s)
     follows = np.r_[False, drive[1:] == drive[:-1]]  # 같은 주행에 직전 측정이 있는 측정만 채점한다
-    out = []
+    scores, held = [], []
     for seed in range(seeds):
         train, test = split(drive, 1000 * s + seed, by_drive)
         low, high = place[train].min(0), place[train].max(0)
         x = (place - low) / (high - low)
         test = test[follows[test]]
-        out.append([grade(power[test], power[test - 1], c) for c in neighbours(x, power, train, test)])
-    return np.array(out)
+        chosen = neighbours(x, power, train, test)
+        scores.append([grade(power[test], power[test - 1], c) for c in chosen])
+        held.append(condition(power[test], chosen))
+    return np.array(scores), np.array(held)
 
 
 def share(data, clear=0.0):
@@ -113,28 +132,44 @@ def report(title, data, clear=0.0):
     return table
 
 
+def report_condition(title, held):
+    table = 100 * np.array([h.mean(0) for h in held])
+    low, high = interval(table)
+    print(f"{title}: " + " | ".join(f"{t:g} dB {m:.1f} [{a:.0f}, {b:.0f}]" for t, m, a, b in zip(TOLERANCES, table.mean(0), low, high)))
+
+
 def main():
     folder = sys.argv[1]
     print("시나리오: 측정 수, 최적과 1 dB 이내인 빔이 둘 이상인 비율과 그 평균 개수(잡음을 뺀 값), 직전 최적 빔이 지금도 최적인 비율과 1 dB 이내인 비율")
-    counts, several = [], []
+    counts, several, gap, stays = [], [], [], []
     for s in SCENARIOS:
         power, _, drive = load(folder, s)
         counts.append(len(power))
         near = lambda p: (10 * np.log10(p / p.max(1, keepdims=True)) >= -TOLERANCE).sum(1)
         a, b = near(power), near(np.maximum(power - power.min(1).mean(), 1e-12))
         several.append((a > 1).mean())
+        ranked = np.sort(power, 1)
+        gap.append(np.median(10 * np.log10(ranked[:, -1] / ranked[:, -2])))
         k = np.where(drive[1:] == drive[:-1])[0] + 1
         before = power[k - 1].argmax(1)
         lost = 10 * np.log10(power[k].max(1) / power[k, before])
+        stays.append([(lost == 0).mean(), (lost <= TOLERANCE).mean()])
         print(f"  {s}: {len(power):,}, {100 * (a > 1).mean():.0f}%, {a.mean():.1f}개({100 * (b > 1).mean():.0f}%, {b.mean():.1f}개), {100 * (lost == 0).mean():.0f}%, {100 * (lost <= TOLERANCE).mean():.0f}%")
     print(f"  모두 {sum(counts):,}개")
 
-    data = [run(folder, s, 20) for s in SCENARIOS]
+    print("  1위와 2위 빔의 전력 차이(중앙값): 시나리오별 " + ", ".join(f"{x:.2f}" for x in gap) + f" dB, 평균 {np.mean(gap):.2f} dB")
+    print("  직전의 최적 빔이 지금도 최적인 비율과 1 dB 이내인 비율의 평균: %.0f%%, %.0f%%" % tuple(100 * np.mean(stays, 0)))
+
+    data, held = zip(*(run(folder, s, 20) for s in SCENARIOS))
     STORE.mkdir(exist_ok=True)
-    np.savez_compressed(STORE / "knn_scores.npz", scores=np.array(data), measurements=counts, several=several, example=load(folder, 1)[0][EXAMPLE])
+    np.savez_compressed(STORE / "knn_scores.npz", scores=np.array(data), measurements=counts, several=several, gap=gap, stays=stays,
+                        condition=np.array(held), example=load(folder, 1)[0][EXAMPLE])
+    report_condition("\n명제 1의 조건이 성립하는 예측기 쌍(%)", held)
     report("논문의 숫자: 실제 손실의 순서를 맞힌 예측기 쌍(%), 학습과 시험을 무작위로 나눔 20회", data)
     report("실제 손실의 차이가 0.1 dB를 넘는 쌍만", data, 0.1)
-    report("주행 단위로 나눔 20회", [run(folder, s, 20, by_drive=True) for s in SCENARIOS])
+    data, held = zip(*(run(folder, s, 20, by_drive=True) for s in SCENARIOS))
+    report("주행 단위로 나눔 20회", data)
+    report_condition("  명제 1의 조건이 성립하는 예측기 쌍(%)", held)
 
 
 if __name__ == "__main__":
