@@ -6,7 +6,7 @@
 >
 > Sanghyeon An: *Even a Judge That Is Never Wrong Can Reverse the Ranking of AI Models: Agreement Bias and a Mean-Loss Remedy in Chess and 60 GHz Beam Prediction.*
 
-AI 모델은 흔히 강한 AI나 정답표가 고른 답과 일치하는 비율로 평가된다. 정답이 여럿이면 이 점수는 실력뿐 아니라 채점기와 취향이 얼마나 비슷한지도 재므로, 한 번도 틀리지 않는 채점기도 모델의 순위를 뒤집을 수 있다. 같은 채점기가 모델이 낸 답을 하나씩 따로 평가해 평균 손실로 비교하면 순위가 복원된다. 논문은 이것을 정답을 아는 체스 엔드게임, 12,000판의 대국으로 실력을 잰 체스 AI 16개, 실측 60 GHz 빔 예측에서 확인한다.
+AI 모델은 흔히 강한 AI나 정답표가 고른 답과 일치하는 비율로 평가된다. 정답이 여럿인데 하나만 인정하면, 한 번도 틀리지 않는 채점기도 모델의 순위를 뒤집을 수 있다. 논문은 그 조건을 증명하고 두 분야에서 확인한다. 체스는 정답이나 실력을 따로 알 수 있는 시험대이고, 60 GHz 빔 예측은 거의 같은 정답이 여럿인 실제 통신 문제이다. 같은 채점기가 모델이 낸 답을 하나씩 따로 평가해 평균 손실로 비교하면 순위가 복원된다.
 
 <img src="figures/kics2027_fig1.png" width="560" alt="동등한 답이 둘인 두 문제. 커넥트포 국면에서 a와 b는 모두 이기지만 일치율은 b를 오답으로 본다. 60 GHz 실측에서 빔 a와 b의 전력 차이는 0.03 dB뿐이지만 Top-1 일치율은 b를 오답으로 본다. 손실은 두 답을 거의 같게 본다.">
 
@@ -29,7 +29,7 @@ python code/kics2027.py
 | 일반 체스: 표 1, 그림 2(a)와 (b), 12,000판의 대국 | `python code/chess_full_board.py report`, `python code/chess_full_board_checks.py table` |
 | 한계: 탐색하는 신경망을 평가할 때의 62%와 94% 이상 | `python code/chess_searching_checks.py` |
 | 빔 예측: 표 1, 그림 1(b), 그림 2(c)와 (d), Ⅱ장 4절 | `python code/beam_prediction.py 데이터_폴더` |
-| 빔 예측: 신경망 예측기의 81%와 89% | `python code/beam_prediction_nn.py 데이터_폴더`(코어 2개로 5분 안팎) |
+| 빔 예측: 신경망 예측기의 78%, 81%, 89% | `python code/beam_prediction_nn.py 데이터_폴더`(코어 2개로 5분 안팎) |
 
 빔 예측의 실측 데이터(DeepSense 6G)는 들어 있지 않으며, 받는 법은 `code/beam_prediction.py`의 첫머리에 있다.
 
