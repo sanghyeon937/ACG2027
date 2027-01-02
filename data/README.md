@@ -1,5 +1,7 @@
 # Data formats
 
+> Note: Section, Figure, and Table numbers below refer to the unpublished English draft. For the KITPA 2027 Korean paper, see the root [`README.md`](../README.md).
+
 `code/two_games.py` and `code/chess_data.py` read these files.
 
 ## networks/
