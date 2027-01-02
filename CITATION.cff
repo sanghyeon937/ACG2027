@@ -1,8 +1,7 @@
 cff-version: 1.2.0
-message: If you use this code or these data, please cite the paper.
-title: "Who Judges the Player? Code, networks, positions and results"
+message: "이 코드나 데이터를 쓰면 아래 논문을 인용해 주십시오."
+title: "틀리지 않는 심판도 AI의 순위를 뒤집는다: 코드, 신경망, 국면, 대국, 결과"
 type: software
-version: "2.1"
 license: MIT
 repository-code: https://github.com/sanghyeon937/ACG2027
 authors:
@@ -11,10 +10,10 @@ authors:
     affiliation: Seoil University
 preferred-citation:
   type: unpublished
-  title: "Who Judges the Player? Even a Perfect Judge Can Reverse the Ranking of Game Agents"
+  title: "틀리지 않는 심판도 AI의 순위를 뒤집는다: 일치율 평가의 편향과 대안"
   authors:
     - family-names: An
       given-names: Sanghyeon
       affiliation: Seoil University
-  year: 2026
-  notes: Manuscript for Advances in Computer Games (ACG) 2027
+  year: 2027
+  notes: 2027 동계 대학생 IT논문경진대회(한국정보기술진흥원) 투고 원고
