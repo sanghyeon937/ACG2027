@@ -1,19 +1,20 @@
 cff-version: 1.2.0
-message: "이 코드나 데이터를 쓰면 아래 논문을 인용해 주십시오."
-title: "틀리지 않는 채점기도 AI 모델의 순위를 뒤집는다: 코드, 신경망, 국면, 대국, 결과"
+message: If you use this code or these data, please cite the paper.
+title: "Who Judges the Player? Code, networks, positions and results"
 type: software
+version: "2.1"
 license: MIT
-repository-code: https://github.com/sanghyeon937/KICS2027
+repository-code: https://github.com/sanghyeon937/ACG2027
 authors:
   - family-names: An
     given-names: Sanghyeon
     affiliation: Seoil University
 preferred-citation:
   type: unpublished
-  title: "틀리지 않는 채점기도 AI 모델의 순위를 뒤집는다: 체스와 60 GHz 빔 예측에서 본 일치율 평가의 편향과 평균 손실 기반 해법"
+  title: "Who Judges the Player? Even a Perfect Judge Can Reverse the Ranking of Game Agents"
   authors:
     - family-names: An
       given-names: Sanghyeon
       affiliation: Seoil University
-  year: 2027
-  notes: 2027년도 한국통신학회 동계종합학술발표회 학부논문경진대회 투고 원고
+  year: 2026
+  notes: Manuscript for Advances in Computer Games (ACG) 2027
