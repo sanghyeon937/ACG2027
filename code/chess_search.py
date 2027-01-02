@@ -21,8 +21,7 @@ SET is A, B, C or D; the results go to data/chess/. Options:
 """
 
 import argparse, gzip, math, struct, zlib
-import chess, numpy as np, onnxruntime
-from onnx import TensorProto, helper, numpy_helper
+import chess, numpy as np
 from chess_data import HERE, NETWORKS, load_moves, load_positions, save_moves, save_table, write
 
 WEIGHTS = HERE / "chess_networks"
@@ -92,6 +91,10 @@ class Network:
     """Maps the input planes (see encode) to scores of 1,858 moves and the value for the side to move, from -1 to 1."""
 
     def __init__(self, name):
+        import onnxruntime
+        from onnx import TensorProto, helper, numpy_helper
+
+        self._helper, self._numpy_helper = helper, numpy_helper
         with gzip.open(WEIGHTS / f"{name}.pb.gz") as h:
             w = fields(fields(h.read())[10][0])
         self.nodes, self.constants = [], []
@@ -131,11 +134,11 @@ class Network:
         )
 
     def constant(self, a):
-        self.constants.append(numpy_helper.from_array(np.ascontiguousarray(a), f"c{len(self.constants)}"))
+        self.constants.append(self._numpy_helper.from_array(np.ascontiguousarray(a), f"c{len(self.constants)}"))
         return self.constants[-1].name
 
     def op(self, kind, *inputs, **attributes):
-        self.nodes.append(helper.make_node(kind, list(inputs), [f"t{len(self.nodes)}"], **attributes))
+        self.nodes.append(self._helper.make_node(kind, list(inputs), [f"t{len(self.nodes)}"], **attributes))
         return self.nodes[-1].output[0]
 
     def conv(self, x, b, size):

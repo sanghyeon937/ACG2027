@@ -8,13 +8,13 @@ Pairs are all pairs of the 13 networks whose accuracies differ. Gap: Leela minus
 The yardsticks: a move keeps the result of the position; it is a right move with the shortest distance to a capture, pawn
 move or mate (Syzygy DTZ); the number of wins against Stockfish from 120 won positions.
 
-  python code/perfect_judges.py      (about two minutes; fetches the endgame tables once)
+  python code/perfect_judges.py               (about two minutes; fetches the endgame tables once for the yardsticks)
+  python code/perfect_judges.py --table-only  (about 5 seconds; needs no download and no python-chess)
 """
 
-import warnings
+import sys, warnings
 from itertools import combinations
 
-import chess, chess.syzygy
 import numpy as np
 from scipy import stats
 
@@ -55,6 +55,8 @@ def text(score, truth):
 
 def fastest(S, dtz):
     """right moves with the shortest distance; where the best result is no win, all right moves"""
+    import chess
+
     credit = []
     for p, r in zip(S.positions, S.results):
         board, far = chess.Board(p.fen), np.full(len(r), np.inf)
@@ -120,6 +122,8 @@ def table1():
 
 
 def yardsticks():
+    import chess.syzygy
+
     games = R.read("games_won")
     wins = np.array([sum(r["network"] == x and r["result"] == "win" for r in games) for x in NETWORKS])
     dtz = chess.syzygy.open_tablebase(str(FOLDER / "syzygy"))
@@ -141,11 +145,12 @@ def yardsticks():
 
 
 if __name__ == "__main__":
-    (FOLDER / "syzygy").mkdir(parents=True, exist_ok=True)
-    for name in tables():
-        for file in (name, name.replace(".rtbw", ".rtbz")):  # results and distances
-            path = FOLDER / "syzygy" / file
-            if not path.exists():
-                path.write_bytes(get(f"{RAW}/niklasf/python-chess/master/data/syzygy/regular/{file}").read())
     table1()
-    yardsticks()
+    if "--table-only" not in sys.argv:
+        (FOLDER / "syzygy").mkdir(parents=True, exist_ok=True)
+        for name in tables():
+            for file in (name, name.replace(".rtbw", ".rtbz")):  # results and distances
+                path = FOLDER / "syzygy" / file
+                if not path.exists():
+                    path.write_bytes(get(f"{RAW}/niklasf/python-chess/master/data/syzygy/regular/{file}").read())
+        yardsticks()
