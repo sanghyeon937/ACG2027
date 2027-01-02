@@ -19,8 +19,8 @@
 ## 논문의 숫자 확인하기
 
 ```
-git clone --depth 1 https://github.com/sanghyeon937/ACG2027
-cd ACG2027
+git clone --depth 1 https://github.com/sanghyeon937/perfect-judge
+cd perfect-judge
 pip install -r requirements.txt
 python code/perfect_judges.py
 ```
@@ -41,7 +41,7 @@ python code/perfect_judges.py
 
 명령은 저장된 점수, 탐색 결과, 대국을 읽으며 하나에 길어야 1~2분 걸린다. Python 3.12 이상이면 되고 GPU는 필요 없다. `requirements.txt`에는 숫자를 확인한 버전이 있다. 그림 1은 탐색을 다시 하므로 gcc가 필요하다(Windows에서는 WSL).
 
-스크립트의 설명과 출력, `data/README.md`, `criteria/`에 나오는 *the paper*와 Sect., Fig., Table 번호는 이 논문이 아니라, 같은 실험을 더 길게 정리했으나 투고하지 않은 영문 원고의 것이다. 저장소 이름의 ACG2027도 그 원고를 준비할 때 붙인 이름이다. `figures/`의 그림과 `remedies.py`, `direct_games.py`도 그 원고의 것이다.
+스크립트의 설명과 출력, `data/README.md`, `criteria/`에 나오는 *the paper*와 Sect., Fig., Table 번호는 이 논문이 아니라, 같은 실험을 더 길게 정리했으나 투고하지 않은 영문 원고의 것이다. `figures/`의 그림과 `remedies.py`, `direct_games.py`도 그 원고의 것이다.
 
 ## 사전 기준과 사후 분석
 
@@ -74,7 +74,7 @@ python code/perfect_judges.py
 | 체스 전체: 옛 엔진(코어 1개로 2시간 안팎) | `code/chess_old_programs.py`, 명령은 [계획 10](criteria/plans_english/plan10_old_programs.md)의 끝에 있다 |
 | 체스 전체: 탐색하는 신경망의 리그전과 채점(코어 1개로 20시간 안팎) | `code/chess_searching_networks.py`, 명령은 [계획 11](criteria/plans_english/plan11_searching_networks.md)의 끝에 있다 |
 
-사용법은 각 프로그램의 첫머리에 있다. 학습은 반올림의 작은 차이도 키우므로 프로세서나 컴파일러가 다르면 같은 시드에서도 신경망이 조금 달라진다. 논문의 숫자는 저장된 신경망으로 확인한다. 처음에 쓴 프로그램과 첫 체스 실험은 [이 저장소의 이전 상태](https://github.com/sanghyeon937/ACG2027/tree/02f825c9d5f5fc663f8aca044c8b6d2eea6de996)에 있다.
+사용법은 각 프로그램의 첫머리에 있다. 학습은 반올림의 작은 차이도 키우므로 프로세서나 컴파일러가 다르면 같은 시드에서도 신경망이 조금 달라진다. 논문의 숫자는 저장된 신경망으로 확인한다. 처음에 쓴 프로그램과 첫 체스 실험은 [이 저장소의 이전 상태](https://github.com/sanghyeon937/perfect-judge/tree/02f825c9d5f5fc663f8aca044c8b6d2eea6de996)에 있다.
 
 ## 인용
 
