@@ -27,7 +27,7 @@ python code/perfect_judges.py --table-only
 
 | 논문의 위치 | 명령 |
 |---|---|
-| Ⅰ장 1절: 그림 1, *b*를 둔 에이전트 11개 | `python code/figures_kr.py` (영문 원고 그림은 `python code/figures.py`) |
+| Ⅰ장 1절·Ⅱ장 5·6절: 그림 1~3, *b*를 둔 에이전트 11개 | `python code/figures_kr.py` (영문 초안 그림은 `python code/figures.py`) |
 | Ⅱ장 4절: 실수를 없앤 심판, 표 2의 종반전 열 | `python code/perfect_judges.py --table-only` (전체 지표는 `--table-only` 없이 실행) |
 | Ⅱ장 4절: Maia 심판의 정답률 98~99%, 하나도 맞히지 못한 36쌍 | `python code/chess_results.py` |
 | Ⅱ장 4절: 따름정리 1의 조건 | `python code/corollary_check.py` |
@@ -70,9 +70,9 @@ python code/perfect_judges.py --table-only
 | 종반전 국면 | `code/chess_positions.py` |
 | 체스 신경망의 수와 탐색 | `code/chess_search.py` |
 | 종반전의 Stockfish: 최선수, 가치, 대국 | `code/chess_stockfish.py`, `code/chess_replay.py` |
-| 체스 전체: 리그전, 국면, 채점, 대국(코어 1개로 4시간 안팎) | `code/chess_full_board.py`, 명령은 [계획 9](criteria/plans_english/plan9_full_board_again.md)의 끝에 있다 |
-| 체스 전체: 옛 엔진(코어 1개로 2시간 안팎) | `code/chess_old_programs.py`, 명령은 [계획 10](criteria/plans_english/plan10_old_programs.md)의 끝에 있다 |
-| 체스 전체: 탐색하는 신경망의 리그전과 채점(코어 1개로 20시간 안팎) | `code/chess_searching_networks.py`, 명령은 [계획 11](criteria/plans_english/plan11_searching_networks.md)의 끝에 있다 |
+| 체스 전체: 리그전, 국면, 채점, 대국(코어 1개로 4시간 안팎) | `code/chess_full_board.py`, 명령은 [계획 9](criteria/plans/plan9_full_board_again.md)의 끝에 있다 |
+| 체스 전체: 옛 엔진(코어 1개로 2시간 안팎) | `code/chess_old_programs.py`, 명령은 [계획 10](criteria/plans/plan10_old_programs.md)의 끝에 있다 |
+| 체스 전체: 탐색하는 신경망의 리그전과 채점(코어 1개로 20시간 안팎) | `code/chess_searching_networks.py`, 명령은 [계획 11](criteria/plans/plan11_searching_networks.md)의 끝에 있다 |
 
 사용법은 각 프로그램의 첫머리에 있다. 학습은 반올림의 작은 차이도 키우므로 프로세서나 컴파일러가 다르면 같은 시드에서도 신경망이 조금 달라진다. 논문의 숫자는 저장된 신경망으로 확인한다. 처음에 쓴 프로그램과 첫 체스 실험은 [이 저장소의 이전 상태](https://github.com/sanghyeon937/perfect-judge/tree/02f825c9d5f5fc663f8aca044c8b6d2eea6de996)에 있다.
 
