@@ -1,10 +1,12 @@
 # The versions with which the numbers of the paper were checked, on Python 3.13.
-# Others work, too: pip install numpy scipy matplotlib
+# Others work, too: pip install numpy scipy matplotlib chess
 numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.2
 
-# only for the full board, perfect_judges.py and making the chess data again
+# for the full-board reports, perfect_judges.py (without --table-only), and regenerating chess data
 chess==1.11.2
+
+# only for regenerating the chess network searches from scratch
 onnx==1.24.0
 onnxruntime==1.29.0

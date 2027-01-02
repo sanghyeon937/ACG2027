@@ -12,7 +12,7 @@
 - **평균 손실:** 둔 수를 하나씩 따로 탐색해 비교하면 Maia, Leela, Stockfish 심판이 각각 97%, 94%, 96%를 바른 순서로 놓았다.
 - **한계:** 채점받는 신경망도 둘 때마다 탐색하면 Maia 심판은 평균 손실로도 62%에 그쳤다(Leela 95%, Stockfish 94%).
 
-<img src="figures/fig1_position.png" width="640" alt="이기는 수가 a와 b 둘인 Connect Four 국면. 심판은 두 수의 가치를 거의 같게 보지만 a를 더 많이 방문해 b를 오답으로 채점한다.">
+<img src="figures/kr/fig1_position.png" width="640" alt="이기는 수가 a와 b 둘인 Connect Four 국면. 심판은 두 수의 가치를 거의 같게 보지만 a를 더 많이 방문해 b를 오답으로 채점한다.">
 
 이기는 수는 *a*와 *b*뿐이다. 심판은 두 수의 가치를 거의 같게 보지만, 신경망이 *a*를 선호해 *b*를 오답으로 채점한다.
 
@@ -21,27 +21,27 @@
 ```
 git clone --depth 1 https://github.com/sanghyeon937/perfect-judge
 cd perfect-judge
-pip install -r requirements.txt
-python code/perfect_judges.py
+pip install numpy scipy matplotlib chess
+python code/perfect_judges.py --table-only
 ```
 
 | 논문의 위치 | 명령 |
 |---|---|
-| Ⅰ장 2절: 그림 1, *b*를 둔 에이전트 11개 | `python code/figures.py` |
-| Ⅱ장 4절: 실수를 없앤 심판, 표 2의 종반전 열 | `python code/perfect_judges.py` |
+| Ⅰ장 1절: 그림 1, *b*를 둔 에이전트 11개 | `python code/figures_kr.py` (영문 원고 그림은 `python code/figures.py`) |
+| Ⅱ장 4절: 실수를 없앤 심판, 표 2의 종반전 열 | `python code/perfect_judges.py --table-only` (전체 지표는 `--table-only` 없이 실행) |
 | Ⅱ장 4절: Maia 심판의 정답률 98~99%, 하나도 맞히지 못한 36쌍 | `python code/chess_results.py` |
 | Ⅱ장 4절: 따름정리 1의 조건 | `python code/corollary_check.py` |
 | Ⅱ장 5절: 우승자 14위, Leela 심판의 13.1점, Maia 1900의 76%와 8위. Ⅱ장 7절: Maia 1100의 94%와 11%, 국면당 탐색 77회 | `python code/chess_full_board.py report` |
-| Ⅱ장 5절: 28%, 36%와 95%, 승점 90%. Ⅱ장 7절: 표 2의 '16개 전부' 열 | `python code/chess_full_board_checks.py table` |
+| Ⅱ장 5절: 28%, 36%와 95%, 승점 90%, 표 2의 '16개 전부' 열 | `python code/chess_full_board_checks.py table` |
 | Ⅱ장 6절: 엔트로피 계수, 그림 3 | `python code/entropy.py` |
 | Ⅱ장 6절: 200쌍의 자기 채점과 공통 심판 | `python code/own_search.py` |
 | Ⅱ장 7절: 국면 100개의 84%와 26% | `python code/chess_full_board_checks.py smaller` |
 | Ⅱ장 7절: 표 2의 '탐색형 12개' 열 | `python code/chess_searching_checks.py` |
-| Ⅱ장 7절: 옛 엔진의 85% | `python code/chess_old_programs.py report` |
+| Ⅱ장 7절: 옛 엔진(21개 에이전트)의 85% | `python code/chess_old_programs.py report` |
 
-명령은 저장된 점수, 탐색 결과, 대국을 읽으며 하나에 길어야 1~2분 걸린다. Python 3.12 이상이면 되고 GPU는 필요 없다. `requirements.txt`에는 숫자를 확인한 버전이 있다. 그림 1은 탐색을 다시 하므로 gcc가 필요하다(Windows에서는 WSL).
+위 명령은 모두 저장된 점수, 탐색 결과, 대국만 읽으므로 GPU와 `onnx`/`onnxruntime`이 필요 없으며, 하나에 몇 초에서 길어야 1~2분 걸린다(`python code/perfect_judges.py`를 `--table-only` 없이 처음 실행할 때만 GitHub에서 종반전 정답표 70개 파일을 한 번 내려받는다). Python 3.12 이상이면 되고, `requirements.txt`에는 숫자를 확인한 패키지 버전이 있다. 그림 1은 탐색을 다시 하므로 gcc가 필요하다(Windows에서는 WSL).
 
-스크립트의 설명과 출력, `data/README.md`, `criteria/`에 나오는 *the paper*와 Sect., Fig., Table 번호는 이 논문이 아니라, 같은 실험을 더 길게 정리했으나 투고하지 않은 영문 원고의 것이다. `figures/`의 그림과 `remedies.py`, `direct_games.py`도 그 원고의 것이다.
+스크립트의 설명과 출력, `data/README.md`, `criteria/`에 나오는 *the paper*와 Sect., Fig., Table 번호는 이 논문이 아니라, 같은 실험을 더 길게 정리했으나 투고하지 않은 영문 초안의 것이다. `figures/`의 영문 그림과 `remedies.py`, `direct_games.py`도 그 초안의 것이며, 한국어 논문에 실린 그림 1~3은 `code/figures_kr.py`로 `figures/kr/`에 다시 그릴 수 있다. 저장소의 과거 커밋 기록이나 이전 릴리스(v1.0~v2.1)에 등장하는 다른 학회명(ACG 2027, KICS 2027)은 모두 실제로 투고하거나 발표하지 않은 초안 작업 당시의 임시 명칭이다.
 
 ## 사전 기준과 사후 분석
 
@@ -57,7 +57,7 @@ python code/perfect_judges.py
 | `code/` | 위의 스크립트와 데이터를 만든 프로그램 |
 | `data/` | 학습한 신경망 218개, 모든 수의 정확한 결과가 적힌 국면, 체스 탐색 결과, Stockfish의 가치, 리그전의 모든 대국([형식](data/README.md)) |
 | `results/` | 에이전트의 점수 |
-| `figures/` | 영문 원고의 그림 |
+| `figures/` | 영문 초안의 그림과 한국어 논문 그림(`figures/kr/`) |
 | `criteria/` | 사전 기준과 계획서 |
 
 ## 데이터 다시 만들기
